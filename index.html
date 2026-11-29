@@ -860,7 +860,7 @@ async function askGroqAI() {
     const rawText = await res.text();
     const data = rawText ? JSON.parse(rawText) : { error: "Phan hoi rong tu may chu" };
     const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || ("Lỗi phản hồi: " + JSON.stringify(data.error || data));
-    chatBox.innerHTML += `<div class="msg msg-bot">${reply.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")}</div>`;
+    chatBox.innerHTML += `<div class="msg msg-bot">${reply}</div>`;
   } catch (e) {
     chatBox.innerHTML += `<div class="msg msg-bot">❌ Lỗi kết nối Worker: ${e.message}</div>`;
   }
