@@ -857,8 +857,11 @@ async function askGroqAI() {
         ]
       })
     });
-    const data = await res.json();
-    const reply = data.choices?.[0]?.message?.content || ("Lỗi phản hồi: " + JSON.stringify(data.error || data));
+    const rawText = await res.text();
+    const data = rawText ? JSON.parse(rawText) : { error: "Phan hoi rong tu may chu" };
+
+    const reply = (data.choices && data.choices && data.choices.message && data.choices.message.content)
+  || ("Lỗi: " + JSON.stringify(data.error || data));
     chatBox.innerHTML += `<div class="msg msg-bot">${reply}</div>`;
   } catch (e) {
     chatBox.innerHTML += `<div class="msg msg-bot">❌ Lỗi kết nối Worker: ${e.message}</div>`;
