@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Từ Đường Gia Tộc Hoàng Văn · Chi 2</title>
+<style>
+  :root {
+    --gold: #d4af37;
+    --gold-light: #ffe08a;
+    --red-dark: #5c0a0a;
+    --red-main: #8b1a1a;
+    --paper: #f6eedc;
+    --ink: #2c1810;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    background-color: var(--paper);
+    background-image: radial-gradient(#dfd0b2 0.9px, transparent 0);
+    background-size: 24px 24px;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+  }
+
+  /* Màn hình chọn chế độ */
+  #modeScreen {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 20px; text-align: center;
+  }
+  .mode-card {
+    max-width: 460px; width: 100%; background: #fcf7ec;
+    border: 2px solid var(--gold); border-radius: 12px; padding: 28px 22px;
+    box-shadow: 0 10px 30px rgba(44,24,16,0.18);
+  }
+  .btn-main {
+    display: block; width: 100%; padding: 13px 18px; margin-top: 12px;
+    font-family: inherit; font-size: 15px; font-weight: bold; cursor: pointer;
+    border-radius: 8px; border: 2px solid var(--gold);
+    background: linear-gradient(180deg, #9e1b14, #630a07); color: var(--gold-light);
+    transition: transform 0.15s;
+  }
+  .btn-main:hover { filter: brightness(1.08); }
+  .btn-sub {
+    background: #fffdf8; color: var(--red-main); border: 1.5px solid var(--red-main);
+  }
+
+  /* Cổng Từ Đường */
+  #gateScreen {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: radial-gradient(circle at 50% 45%, #3d120a 0%, #140402 100%);
+    color: #ffe08a; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; text-align: center; overflow-y: auto;
+  }
+  .gate-box {
+    max-width: 580px; width: 100%;
+    border: 3px solid var(--gold); border-radius: 12px;
+    background: linear-gradient(180deg, #7a110a 0%, #470604 100%);
+    padding: 28px 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+  }
+  .gate-plaque {
+    border: 2px solid var(--gold); padding: 12px; border-radius: 8px;
+    background: rgba(0,0,0,0.25); margin-bottom: 18px;
+  }
+  .gate-couplets {
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 14px; color: #fceabb; margin: 16px 0; font-style: italic;
+  }
+  .prayer-box {
+    background: var(--paper); color: var(--ink); border: 2px solid var(--gold);
+    border-radius: 8px; padding: 16px; margin-top: 16px; font-style: italic;
+    line-height: 1.6; font-size: 14.5px; display: none;
+  }
+
+  /* Giao diện chính */
+  #mainApp { display: none; max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
+  .hoanh-phi {
+    background: linear-gradient(180deg, #8f1610 0%, #660b07 55%, #470503 100%);
+    border: 3.5px solid var(--gold); border-radius: 12px;
+    padding: 18px 20px; text-align: center; color: #ffd700;
+    box-shadow: 0 8px 22px rgba(44,22,12,0.35); margin-bottom: 16px;
+  }
+  .hoanh-phi h1 { margin: 4px 0; font-size: clamp(20px, 4vw, 28px); text-transform: uppercase; letter-spacing: 1.5px; }
+  .hoanh-phi .sub { color: #fceabb; font-size: 14px; font-style: italic; }
+  .cau-doi {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(212,175,55,0.4);
+    font-size: 13.5px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; background: rgba(139,69,19,0.08);
+    padding: 6px; border-radius: 10px; border: 1px solid var(--gold); margin-bottom: 16px;
+  }
+  .tab-btn {
+    flex: 1; min-width: 140px; padding: 10px 12px; border: none; border-radius: 6px;
+    background: transparent; color: #5c3a21; font-family: inherit;
+    font-weight: bold; font-size: 14px; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--red-main); color: #ffd700; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Card & Form */
+  .card {
+    background: #fffdf8; border: 1px solid #d4af37; border-radius: 10px;
+    padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  input, select, textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid #c59b27; border-radius: 6px;
+    font-family: inherit; font-size: 14px; background: #fff; color: var(--ink);
+  }
+  label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px; color: #5c3a21; }
+
+  /* Bảng */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid #e0d0b0; padding: 8px 10px; text-align: left; }
+  th { background: #8b1a1a; color: #ffd700; }
+  tr:nth-child(even) { background: #faf4e6; }
+
+  /* Cây Phả Hệ SVG nội bộ */
+  #treeWrap {
+    width: 100%; height: 640px; border: 1.5px solid var(--gold);
+    border-radius: 10px; background: #fdfbf7; position: relative; overflow: hidden;
+    cursor: grab; user-select: none;
+  }
+  #treeWrap:active { cursor: grabbing; }
+  .tree-toolbar {
+    position: absolute; top: 10px; left: 10px; z-index: 10;
+    background: rgba(255,255,255,0.94); padding: 6px 10px; border-radius: 8px;
+    border: 1px solid #d4af37; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    font-size: 12px;
+  }
+  .tree-toolbar button {
+    background: #8b4513; color: #fff; border: none; padding: 5px 9px;
+    border-radius: 5px; cursor: pointer; font-size: 12px;
+  }
+  .node-card { cursor: pointer; }
+  .node-nam rect { fill: #eef6ff; stroke: #2b6cb0; stroke-width: 1.8px; }
+  .node-nu rect { fill: #fff0f6; stroke: #b83280; stroke-width: 1.8px; }
+  .node-other rect { fill: #fefcbf; stroke: #b7791f; stroke-width: 1.8px; }
+  .node-title { font-size: 12px; font-weight: bold; fill: #1a202c; }
+  .node-sub { font-size: 10.5px; fill: #4a5568; }
+  .link-path { fill: none; stroke: #cbd5e0; stroke-width: 1.8px; }
+  #tooltip {
+    position: fixed; background: rgba(26,32,44,0.95); color: #fff;
+    padding: 10px 14px; border-radius: 8px; font-size: 12.5px; line-height: 1.5;
+    pointer-events: none; opacity: 0; z-index: 999; max-width: 280px;
+  }
+
+  /* Chat AI */
+  .chat-box {
+    height: 360px; overflow-y: auto; border: 1px solid #d4af37;
+    background: #fff; border-radius: 8px; padding: 12px; margin-bottom: 10px;
+  }
+  .msg { margin-bottom: 10px; padding: 10px 12px; border-radius: 8px; line-height: 1.55; white-space: pre-wrap; }
+  .msg-user { background: #f2e5c8; margin-left: 15%; border-left: 3px solid #8b1a1a; }
+  .msg-bot { background: #fdfbf7; margin-right: 10%; border: 1px solid #e0d0b0; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- MÀN HÌNH 0: CHỌN CHẾ ĐỘ -->
+<div id="modeScreen">
+  <div class="mode-card">
+    <h2 style="color:#7a1212; margin-top:0;">🌳 Gia Phả Hoàng Văn · Chi 2</h2>
+    <p style="font-size:14px; color:#5c3a21;">Thôn Thống Nhất · Xã Bắc Đông Hưng · Tỉnh Hưng Yên</p>
+    <button class="btn-main" onclick="enterApp('lite')">⚡ Bản rút gọn — Vào thẳng tra cứu</button>
+    <button class="btn-main btn-sub" onclick="openGateScreen()">🏛️ Bản đầy đủ — Nghi thức Cổng Từ Đường</button>
+  </div>
+</div>
+
+<!-- MÀN HÌNH 1: CỔNG TỪ ĐƯỜNG -->
+<div id="gateScreen">
+  <div class="gate-box">
+    <div class="gate-plaque">
+      <div style="font-size:26px; font-weight:bold; letter-spacing:0.3em;">黃 族 祠 堂</div>
+      <div style="font-size:13px; margin-top:4px;">TỪ ĐƯỜNG GIA TỘC HOÀNG VĂN · CHI 2</div>
+    </div>
+    <div class="gate-couplets">
+      <span>📜 Hoàng tộc lưu phương quang tổ đức</span>
+      <span>🏮 Văn tôn kế thế chấn gia thanh</span>
+    </div>
+    <button class="btn-main" id="btnIncense" onclick="showPrayer()">🙏 Dâng hương &amp; Khấn nguyện</button>
+
+    <div class="prayer-box" id="prayerBox">
+      “Con cháu họ Hoàng Văn (Chi 2) thành tâm dâng nén tâm hương, kính lạy Thủy tổ cùng các bậc Tiên linh.<br>
+      Cúi xin Tổ tiên chứng giám lòng thành, độ trì cho con cháu được thỉnh mở cuốn Gia phả để tường minh cội nguồn, giữ trọn đạo hiếu.”
+      <button class="btn-main" style="margin-top:14px;" onclick="enterApp('full')">🙏 Thành Tâm Vái Tạ &amp; Mở Gia Phả</button>
+    </div>
+  </div>
+</div>
+
+<!-- MÀN HÌNH 2: ỨNG DỤNG CHÍNH -->
+<div id="mainApp">
+  <div class="hoanh-phi" id="hoanhPhiBanner">
+    <div style="font-size:24px; font-weight:bold; letter-spacing:0.35em;">德 流 光</div>
+    <h1>Từ Đường Gia Tộc Hoàng Văn · Chi 2</h1>
+    <div class="sub">Thôn Thống Nhất · Xã Bắc Đông Hưng · Tỉnh Hưng Yên</div>
+    <div class="cau-doi">
+      <span>📜 Tổ tông công đức thiên niên thịnh</span>
+      <span>🏮 Tử hiếu tôn hiền vạn đại vinh</span>
+    </div>
+  </div>
+
+  <div class="top-bar">
+    <span id="memberCountLabel">⏳ Đang tải dữ liệu gia phả...</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <label for="jsonUploadInput" style="background:#8b4513; color:#fff; padding:5px 10px; border-radius:5px; cursor:pointer; font-size:12px; margin:0;">📂 Chọn file JSON thủ công</label>
+      <input type="file" id="jsonUploadInput" accept=".json" style="display:none;" onchange="handleManualJsonUpload(event)">
+      <button onclick="resetMode()" style="background:#5c3a21; color:#fff; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; font-size:12px;">🔄 Chọn lại chế độ</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tabSearch', this)">🔍 Tra cứu &amp; Hỏi đáp AI</button>
+    <button class="tab-btn" onclick="switchTab('tabTree', this)">🌳 Sơ đồ Cây Phả Hệ</button>
+    <button class="tab-btn" onclick="switchTab('tabGio', this)">🕯️ Sổ Kỵ Nhật (Ngày Giỗ)</button>
+    <button class="tab-btn" onclick="switchTab('tabContribute', this)">✍️ Đề xuất Bổ sung</button>
+  </div>
+
+  <!-- TAB 1: TRA CỨU & AI -->
+  <div id="tabSearch" class="tab-panel active">
+    <div class="card">
+      <h3 style="margin-top:0; color:#7a1212;">📊 Thống kê nhanh theo từng Đời</h3>
+      <div class="table-wrap" id="statsTableWrap"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:#7a1212;">🔎 Tra cứu thành viên nhanh (Hỗ trợ gõ không dấu)</h3>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <input type="text" id="quickSearchInput" placeholder="Nhập họ tên, vợ/chồng, ghi chú..." oninput="renderQuickSearch()">
+        </div>
+        <div>
+          <select id="genFilterSelect" onchange="renderQuickSearch()">
+            <option value="">-- Tất cả các Đời --</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap" id="quickSearchResults"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:#7a1212;">💬 Trợ lý AI Tra cứu Gia phả (Tùy chọn Groq API Key)</h3>
+      <p style="font-size:12.5px; color:#6e4f3a; margin-top:0;">
+        * Vì chạy trên GitHub Pages (web tĩnh), nếu muốn dùng AI trả lời tự nhiên, bạn nhập <b>Groq API Key</b> cá nhân vào ô dưới (key chỉ lưu trên trình duyệt của bạn).
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <input type="password" id="groqApiKey" placeholder="Dán Groq API Key (gsk_...) nếu muốn hỏi AI">
+        <button onclick="saveApiKey()" style="background:#8b1a1a; color:#ffd700; border:1px solid #d4af37; border-radius:6px; padding:0 14px; cursor:pointer; font-weight:bold;">Lưu Key</button>
+      </div>
+      <div class="chat-box" id="chatBox">
+        <div class="msg msg-bot">Kính chào con cháu họ Hoàng Văn! Xin mời đặt câu hỏi về tổ tiên, thứ bậc hoặc ngày giỗ.</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="chatInput" placeholder="Ví dụ: Đời thứ 4 có những ai? Ngày giỗ cụ Thủy tổ?" onkeydown="if(event.key==='Enter') askGroqAI()">
+        <button onclick="askGroqAI()" style="background:#8b1a1a; color:#ffd700; border:1px solid #d4af37; border-radius:6px; padding:0 18px; cursor:pointer; font-weight:bold;">Gửi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SƠ ĐỒ CÂY PHẢ HỆ -->
+  <div id="tabTree" class="tab-panel">
+    <div class="card">
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label>🔍 Chọn gốc hiển thị:</label>
+          <select id="treeRootSelect" onchange="drawFamilyTree()"></select>
+        </div>
+        <div>
+          <label>🚻 Lọc theo Giới tính:</label>
+          <select id="treeGenderSelect" onchange="drawFamilyTree()">
+            <option value="all">Tất cả (Nam &amp; Nữ)</option>
+            <option value="nam">Chỉ Nam</option>
+            <option value="nu">Chỉ Nữ</option>
+          </select>
+        </div>
+      </div>
+      <div id="treeWrap">
+        <div class="tree-toolbar">
+          <button onclick="treeExpandAll()">Mở rộng tất cả</button>
+          <button onclick="treeCollapse()">Thu gọn (3 đời đầu)</button>
+          <button onclick="treeResetZoom()">Căn giữa</button>
+          <span>💡 <i>Bấm thẻ để đóng/mở • Kéo để di chuyển • Cuộn chuột để thu phóng</i></span>
+        </div>
+        <svg id="treeSvg" width="100%" height="640"></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: SỔ KỴ NHẬT -->
+  <div id="tabGio" class="tab-panel">
+    <div class="card">
+      <h3 style="margin-top:0; color:#7a1212;">🕯️ Sổ Kỵ Nhật - Lịch Giỗ Tổ Tiên</h3>
+      <p style="font-size:13.5px; background:#f2e5c8; padding:10px; border-radius:6px;">
+        📍 <b>Từ đường Chi 2:</b> Tư gia Trưởng chi Hoàng Văn Mòi (Thôn Thống Nhất, Xã Bắc Đông Hưng, Tỉnh Hưng Yên)
+      </p>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label>📅 Lọc theo Tháng / Tiết lễ:</label>
+          <select id="gioMonthFilter" onchange="renderMemorialList()"></select>
+        </div>
+        <div>
+          <label>🔍 Tìm theo tên Cụ hoặc ghi chú:</label>
+          <input type="text" id="gioSearchInput" placeholder="Ví dụ: Cương Nghị, 15/06..." oninput="renderMemorialList()">
+        </div>
+      </div>
+      <div id="memorialListWrap"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: ĐỀ XUẤT BỔ SUNG -->
+  <div id="tabContribute" class="tab-panel">
+    <div class="card">
+      <h3 style="margin-top:0; color:#7a1212;">✍️ Đề xuất Bổ sung / Cập nhật Thông tin Gia Phả</h3>
+      <p style="font-size:13px; color:#5c3a21;">
+        Sau khi điền thông tin, bạn bấm <b>Tải file JSON đề xuất</b> hoặc <b>Copy nội dung</b> để gửi qua Zalo cho Quản trị viên cập nhật lên GitHub.
+      </p>
+      <div class="grid-2">
+        <div>
+          <label>Loại đề xuất:</label>
+          <select id="reqType" onchange="toggleEditMemberSelect()">
+            <option value="add">Thêm thành viên mới vào phả hệ</option>
+            <option value="edit">Bổ sung / Sửa thông tin thành viên đã có</option>
+          </select>
+        </div>
+        <div id="editMemberDiv" style="display:none;">
+          <label>Chọn thành viên cần cập nhật (giữ ID cũ):</label>
+          <select id="editMemberSelect" onchange="prefillEditForm()"></select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div><label>Họ và tên thành viên (*):</label><input type="text" id="fName"></div>
+        <div><label>Đời thứ (*):</label><input type="number" id="fGen" value="7" min="0" max="20"></div>
+        <div>
+          <label>Giới tính (*):</label>
+          <select id="fGender"><option value="Nam">Nam</option><option value="Nữ">Nữ</option></select>
+        </div>
+        <div><label>Ngành / Nhánh:</label><input type="text" id="fBranch"></div>
+        <div><label>Thuộc con của Cha:</label><select id="fFather"></select></div>
+        <div><label>Thuộc con của Mẹ:</label><select id="fMother"></select></div>
+        <div><label>Họ tên Vợ / Chồng:</label><input type="text" id="fSpouse"></div>
+        <div><label>Năm sinh:</label><input type="text" id="fBirth"></div>
+        <div><label>Ngày giỗ Âm lịch:</label><input type="text" id="fDeath"></div>
+        <div><label>Họ tên &amp; SĐT người gửi (*):</label><input type="text" id="fSender"></div>
+      </div>
+      <div style="margin-top:12px;">
+        <label>Ghi chú thêm:</label>
+        <textarea id="fNote" rows="3"></textarea>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <button class="btn-main" style="flex:1; margin-top:0;" onclick="generateProposal(true)">⬇️ Tải file JSON đề xuất để gửi Admin</button>
+        <button class="btn-main btn-sub" style="flex:1; margin-top:0;" onclick="generateProposal(false)">📋 Copy nội dung gửi Zalo</button>
+      </div>
+      <pre id="proposalPreview" style="display:none; background:#f4ede0; padding:12px; border-radius:6px; overflow-x:auto; font-size:12.5px; margin-top:12px;"></pre>
+    </div>
+  </div>
+</div>
+
+<div id="tooltip"></div>
+
+<script>
+let rawData = null;
+let membersList = [];
+let memorialRecords = [];
+let appMode = "lite";
+
+function boDau(str) {
+  if (!str) return "";
+  return String(str).toLowerCase().trim()
+    .replace(/đ/g, "d")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+function getVal(obj, ...keys) {
+  if (!obj || typeof obj !== "object") return null;
+  const normMap = {};
+  for (const k of Object.keys(obj)) normMap[boDau(k)] = obj[k];
+  for (const k of keys) {
+    if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") return obj[k];
+    const nk = boDau(k);
+    if (normMap[nk] !== undefined && normMap[nk] !== null && String(normMap[nk]).trim() !== "") return normMap[nk];
+  }
+  return null;
+}
+
+function openGateScreen() {
+  document.getElementById("modeScreen").style.display = "none";
+  document.getElementById("gateScreen").style.display = "flex";
+}
+
+function showPrayer() {
+  document.getElementById("btnIncense").style.display = "none";
+  document.getElementById("prayerBox").style.display = "block";
+}
+
+function enterApp(mode) {
+  appMode = mode;
+  document.getElementById("modeScreen").style.display = "none";
+  document.getElementById("gateScreen").style.display = "none";
+  document.getElementById("mainApp").style.display = "block";
+  document.getElementById("hoanhPhiBanner").style.display = (mode === "lite") ? "none" : "block";
+  if (membersList.length > 0) drawFamilyTree();
+}
+
+function resetMode() {
+  document.getElementById("mainApp").style.display = "none";
+  document.getElementById("modeScreen").style.display = "flex";
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+  btn.classList.add("active");
+  if (tabId === "tabTree") drawFamilyTree();
+}
+
+function processLoadedData(data) {
+  rawData = data;
+  if (Array.isArray(rawData)) {
+    membersList = rawData;
+  } else {
+    membersList = getVal(rawData, "thanh_vien", "thành_viên", "members", "data", "danh_sach") || [];
+  }
+
+  document.getElementById("memberCountLabel").innerHTML =
+    `📊 Đang lưu trữ dữ liệu của <b>${membersList.length}</b> thành viên.`;
+
+  buildStats();
+  populateSelectors();
+  renderQuickSearch();
+  buildMemorialRecords();
+  renderMemorialList();
+  if (document.getElementById("tabTree").classList.contains("active")) {
+    drawFamilyTree();
+  }
+}
+
+function handleManualJsonUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      processLoadedData(parsed);
+      alert("Đã nạp thành công dữ liệu từ file: " + file.name);
+    } catch (err) {
+      alert("File JSON không hợp lệ: " + err.message);
+    }
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+async function initData() {
+  const savedKey = localStorage.getItem("GROQ_API_KEY");
+  if (savedKey) document.getElementById("groqApiKey").value = savedKey;
+
+  try {
+    const res = await fetch("./du_lieu_gia_pha.json");
+    if (!res.ok) throw new Error("Không tìm thấy file du_lieu_gia_pha.json trên máy chủ");
+    const json = await res.json();
+    processLoadedData(json);
+  } catch (err) {
+    document.getElementById("memberCountLabel").innerHTML =
+      `<span style="color:#8b1a1a;">⚠️ Chưa tự động tải được <b>du_lieu_gia_pha.json</b> (${err.message}). Nếu mở file trực tiếp trên máy tính, hãy bấm nút <b>📂 Chọn file JSON thủ công</b> bên phải.</span>`;
+  }
+}
+
+function buildStats() {
+  const stats = {};
+  membersList.forEach(m => {
+    const d = getVal(m, "đời_thứ", "doi_thu", "đời", "doi");
+    if (d === null) return;
+    if (!stats[d]) stats[d] = { doi: d, tong: 0, nam: 0, nu: 0, names: [] };
+    stats[d].tong++;
+    const gt = boDau(getVal(m, "giới_tính", "gioi_tinh"));
+    if (gt === "nam") stats[d].nam++;
+    else if (gt === "nu") stats[d].nu++;
+    stats[d].names.push(getVal(m, "họ_tên", "ho_ten") || "Không rõ");
+  });
+
+  const sorted = Object.values(stats).sort((a, b) => Number(a.doi) - Number(b.doi));
+  let html = `<table><thead><tr><th>Thế hệ</th><th>Tổng</th><th>Nam</th><th>Nữ</th><th>Danh sách thành viên</th></tr></thead><tbody>`;
+  const genSelect = document.getElementById("genFilterSelect");
+  genSelect.innerHTML = `<option value="">-- Tất cả các Đời --</option>`;
+
+  sorted.forEach(s => {
+    html += `<tr><td><b>Đời ${s.doi}</b></td><td>${s.tong}</td><td>${s.nam}</td><td>${s.nu}</td><td>${s.names.join(", ")}</td></tr>`;
+    const opt = document.createElement("option");
+    opt.value = s.doi;
+    opt.textContent = `Đời ${s.doi} (${s.tong} người)`;
+    genSelect.appendChild(opt);
+  });
+  html += `</tbody></table>`;
+  document.getElementById("statsTableWrap").innerHTML = html;
+}
+
+function populateSelectors() {
+  const treeRoot = document.getElementById("treeRootSelect");
+  const editSel = document.getElementById("editMemberSelect");
+  const fFather = document.getElementById("fFather");
+  const fMother = document.getElementById("fMother");
+
+  treeRoot.innerHTML = `<option value="">Toàn bộ Phả hệ (Từ Thủy tổ)</option>`;
+  editSel.innerHTML = "";
+  fFather.innerHTML = `<option value="">-- Không chọn --</option>`;
+  fMother.innerHTML = `<option value="">-- Không chọn --</option>`;
+
+  membersList.forEach(m => {
+    const id = getVal(m, "id");
+    const name = getVal(m, "họ_tên", "ho_ten");
+    const doi = getVal(m, "đời_thứ", "doi_thu");
+    const gt = boDau(getVal(m, "giới_tính", "gioi_tinh"));
+    if (id === null || !name) return;
+
+    const label = doi !== null ? `Đời ${doi} - ${name} (ID: ${id})` : `${name} (ID: ${id})`;
+    treeRoot.add(new Option(label, id));
+    editSel.add(new Option(label, id));
+    if (gt === "nam") fFather.add(new Option(label, id));
+    else if (gt === "nu") fMother.add(new Option(label, id));
+    else {
+      fFather.add(new Option(label, id));
+      fMother.add(new Option(label, id));
+    }
+  });
+}
+
+function renderQuickSearch() {
+  const kw = boDau(document.getElementById("quickSearchInput").value);
+  const genVal = document.getElementById("genFilterSelect").value;
+  const idMap = {};
+  membersList.forEach(m => { idMap[getVal(m, "id")] = getVal(m, "họ_tên", "ho_ten"); });
+
+  const filtered = membersList.filter(m => {
+    const doi = String(getVal(m, "đời_thứ", "doi_thu") ?? "");
+    if (genVal !== "" && doi !== genVal) return false;
+    if (!kw) return true;
+    const blob = boDau(JSON.stringify(m));
+    return blob.includes(kw);
+  });
+
+  let html = `<table><thead><tr><th>ID</th><th>Đời</th><th>Họ tên</th><th>Giới tính</th><th>Cha</th><th>Vợ/Chồng</th><th>Ngày giỗ / Ghi chú</th></tr></thead><tbody>`;
+  filtered.slice(0, 150).forEach(m => {
+    const chaName = idMap[getVal(m, "cha_id")] || "";
+    const note = [getVal(m, "ngày_giỗ_âm", "ngay_gio_am"), getVal(m, "ghi_chú", "ghi_chu")].filter(Boolean).join(" • ");
+    html += `<tr>
+      <td>${getVal(m, "id") ?? ""}</td>
+      <td>${getVal(m, "đời_thứ", "doi_thu") ?? ""}</td>
+      <td><b>${getVal(m, "họ_tên", "ho_ten") ?? ""}</b></td>
+      <td>${getVal(m, "giới_tính", "gioi_tinh") ?? ""}</td>
+      <td>${chaName}</td>
+      <td>${getVal(m, "vợ_chồng", "vo_chong") ?? ""}</td>
+      <td>${note}</td>
+    </tr>`;
+  });
+  html += `</tbody></table>`;
+  document.getElementById("quickSearchResults").innerHTML = html;
+}
+
+function buildMemorialRecords() {
+  memorialRecords = [];
+  const seen = new Set();
+  const lichGio = getVal(rawData, "lich_gio_to", "lịch_giỗ_tổ") || [];
+
+  lichGio.forEach(item => {
+    const nv = String(getVal(item, "nhân_vật", "nhan_vat") || "");
+    memorialRecords.push({
+      thang: String(getVal(item, "tháng_âm_lịch", "thang_am_lich") || "Khác"),
+      ngay: String(getVal(item, "ngày", "ngay") || ""),
+      nhan_vat: nv,
+      thu_bac: String(getVal(item, "thứ_bậc", "thu_bac") || ""),
+      ghi_chu: String(getVal(item, "ghi_chú", "ghi_chu") || "")
+    });
+    seen.add(boDau(nv));
+  });
+
+  membersList.forEach(m => {
+    const ng = getVal(m, "ngày_giỗ_âm", "ngay_gio_am");
+    if (ng) {
+      const ht = String(getVal(m, "họ_tên", "ho_ten") || "");
+      const doi = getVal(m, "đời_thứ", "doi_thu");
+      if (![...seen].some(s => s.includes(boDau(ht)))) {
+        memorialRecords.push({
+          thang: "Theo phả hệ thành viên",
+          ngay: String(ng),
+          nhan_vat: ht,
+          thu_bac: doi !== null ? `Đời thứ ${doi}` : "",
+          ghi_chu: String(getVal(m, "ghi_chú", "ghi_chu") || "")
+        });
+      }
+    }
+  });
+
+  const sel = document.getElementById("gioMonthFilter");
+  sel.innerHTML = `<option value="ALL">Tất cả các dịp (${memorialRecords.length})</option>`;
+  [...new Set(memorialRecords.map(r => r.thang))].forEach(t => {
+    sel.add(new Option(t, t));
+  });
+}
+
+function renderMemorialList() {
+  const monthVal = document.getElementById("gioMonthFilter").value;
+  const kw = boDau(document.getElementById("gioSearchInput").value);
+  const list = memorialRecords.filter(r => {
+    if (monthVal !== "ALL" && r.thang !== monthVal) return false;
+    if (kw && !boDau(`${r.ngay} ${r.nhan_vat} ${r.thu_bac} ${r.ghi_chu}`).includes(kw)) return false;
+    return true;
+  });
+
+  document.getElementById("memorialListWrap").innerHTML = list.map(r => `
+    <div style="border:1px solid #d4af37; background:#fff; border-radius:8px; padding:12px; margin-bottom:10px;">
+      <div style="font-size:17px; font-weight:bold; color:#8b1a1a;">🗓️ ${r.ngay} <span style="font-size:12px; color:#6e4f3a; font-weight:normal;">(${r.thang})</span></div>
+      <div style="font-weight:bold; margin-top:4px;">${r.nhan_vat}</div>
+      ${r.thu_bac ? `<div style="font-size:13px;">🏷️ ${r.thu_bac}</div>` : ""}
+      ${r.ghi_chu ? `<div style="font-size:13px; font-style:italic; color:#5c3a21;">📝 ${r.ghi_chu}</div>` : ""}
+    </div>
+  `).join("") || "<p>Không tìm thấy ngày giỗ phù hợp.</p>";
+}
+
+/* SƠ ĐỒ CÂY PHẢ HỆ SVG NỘI BỘ (KHÔNG PHỤ THUỘC THƯ VIỆN NGOÀI) */
+let treeRootNode = null;
+let panX = 60, panY = 320, scale = 0.85;
+let isDragging = false, startDragX = 0, startDragY = 0;
+
+function buildTreeData() {
+  const rootId = document.getElementById("treeRootSelect").value;
+  const genderFilter = document.getElementById("treeGenderSelect").value;
+  const nodes = {};
+
+  membersList.forEach(m => {
+    const id = getVal(m, "id");
+    if (id === null) return;
+    nodes[String(id)] = {
+      id: String(id),
+      name: String(getVal(m, "họ_tên", "ho_ten") || "Không rõ"),
+      doi: getVal(m, "đời_thứ", "doi_thu"),
+      gt: boDau(getVal(m, "giới_tính", "gioi_tinh")),
+      spouse: String(getVal(m, "vợ_chồng", "vo_chong") || ""),
+      birth: String(getVal(m, "năm_sinh", "nam_sinh") || ""),
+      death: String(getVal(m, "ngày_giỗ_âm", "ngay_gio_am") || ""),
+      note: String(getVal(m, "ghi_chú", "ghi_chu") || ""),
+      cha_id: getVal(m, "cha_id") !== null ? String(getVal(m, "cha_id")) : null,
+      me_id: getVal(m, "mẹ_id", "me_id") !== null ? String(getVal(m, "mẹ_id", "me_id")) : null,
+      children: [],
+      collapsed: false
+    };
+  });
+
+  const roots = [];
+  Object.values(nodes).forEach(n => {
+    const pid = (n.cha_id && nodes[n.cha_id]) ? n.cha_id : ((n.me_id && nodes[n.me_id]) ? n.me_id : null);
+    if (pid && pid !== n.id) nodes[pid].children.push(n);
+    else roots.push(n);
+  });
+
+  let treeRoot = rootId && nodes[rootId] ? nodes[rootId] :
+    (roots.length === 1 ? roots[0] : { id: "ROOT", name: "Phả Hệ Hoàng Văn - Chi 2", doi: "", gt: "", children: roots, collapsed: false });
+
+  function filterNode(node) {
+    if (!node || genderFilter === "all") return node;
+    const kids = (node.children || []).map(filterNode).filter(Boolean);
+    if (node.id === "ROOT" || node.gt === genderFilter || kids.length > 0) {
+      return { ...node, children: kids };
+    }
+    return null;
+  }
+  return filterNode(treeRoot);
+}
+
+function drawFamilyTree() {
+  treeRootNode = buildTreeData();
+  if (!treeRootNode) {
+    document.getElementById("treeSvg").innerHTML = `<text x="30" y="80" fill="#5c3a21">Không có dữ liệu khớp bộ lọc.</text>`;
+    return;
+  }
+  let count = 0;
+  function countNodes(n) { count++; (n.children || []).forEach(countNodes); }
+  countNodes(treeRootNode);
+  if (count > 40) {
+    function collapseDeep(n, d) {
+      if (d >= 3 && n.children && n.children.length > 0) n.collapsed = true;
+      (n.children || []).forEach(c => collapseDeep(c, d + 1));
+    }
+    collapseDeep(treeRootNode, 0);
+  }
+  renderTreeSvg();
+}
+
+function renderTreeSvg() {
+  const svg = document.getElementById("treeSvg");
+  if (!treeRootNode) return;
+
+  const boxW = 220, boxH = 54, gapY = 16, gapX = 65;
+  let leafIndex = 0;
+  const allNodes = [];
+  const allLinks = [];
+
+  function layout(node, depth) {
+    node._depth = depth;
+    node._x = depth * (boxW + gapX);
+    const visibleChildren = (!node.collapsed && node.children) ? node.children : [];
+    if (visibleChildren.length === 0) {
+      node._y = leafIndex * (boxH + gapY);
+      leafIndex++;
+    } else {
+      visibleChildren.forEach(c => layout(c, depth + 1));
+      const firstY = visibleChildren[0]._y;
+      const lastY = visibleChildren[visibleChildren.length - 1]._y;
+      node._y = (firstY + lastY) / 2;
+      visibleChildren.forEach(c => allLinks.push({ source: node, target: c }));
+    }
+    allNodes.push(node);
+  }
+
+  layout(treeRootNode, 0);
+
+  const tooltip = document.getElementById("tooltip");
+  let svgHtml = `<g id="treeViewport" transform="translate(${panX},${panY}) scale(${scale})">`;
+
+  allLinks.forEach(l => {
+    const sx = l.source._x + boxW;
+    const sy = l.source._y;
+    const tx = l.target._x;
+    const ty = l.target._y;
+    const mx = (sx + tx) / 2;
+    svgHtml += `<path class="link-path" d="M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ty}, ${tx} ${ty}" />`;
+  });
+
+  allNodes.forEach((n, idx) => {
+    const cls = n.gt === "nam" ? "node-nam" : (n.gt === "nu" ? "node-nu" : "node-other");
+    const title = n.name.length > 22 ? n.name.slice(0, 21) + "…" : n.name;
+    let sub = (n.doi !== "" && n.doi !== null) ? `Đời ${n.doi}` : "";
+    if (n.spouse) sub += (sub ? " • " : "") + n.spouse.slice(0, 15);
+    const badge = (n.collapsed && n.children && n.children.length > 0) ? `+${n.children.length}` : "";
+
+    svgHtml += `
+      <g class="node-card ${cls}" data-idx="${idx}" transform="translate(${n._x},${n._y})">
+        <rect width="${boxW}" height="${boxH}" y="${-boxH / 2}" rx="8" ry="8"></rect>
+        <text class="node-title" x="10" y="-5">${escapeHtml(title)}</text>
+        <text class="node-sub" x="10" y="14">${escapeHtml(sub)}</text>
+        <text x="${boxW - 26}" y="4" font-size="11" font-weight="bold" fill="#8b4513">${badge}</text>
+      </g>`;
+  });
+
+  svgHtml += `</g>`;
+  svg.innerHTML = svgHtml;
+
+  svg.querySelectorAll(".node-card").forEach(el => {
+    const n = allNodes[Number(el.getAttribute("data-idx"))];
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (n.children && n.children.length > 0) {
+        n.collapsed = !n.collapsed;
+        renderTreeSvg();
+      }
+    });
+    el.addEventListener("mouseenter", (e) => {
+      let html = `<b>${escapeHtml(n.name)}</b>`;
+      if (n.doi !== "" && n.doi !== null) html += `<br>📌 Đời thứ: ${escapeHtml(String(n.doi))}`;
+      if (n.spouse) html += `<br>💍 Vợ/Chồng: ${escapeHtml(n.spouse)}`;
+      if (n.birth) html += `<br>🎂 Năm sinh: ${escapeHtml(n.birth)}`;
+      if (n.death) html += `<br>🕯️ Ngày giỗ: ${escapeHtml(n.death)}`;
+      if (n.note) html += `<br>📝 Ghi chú: ${escapeHtml(n.note)}`;
+      tooltip.innerHTML = html;
+      tooltip.style.opacity = 1;
+      tooltip.style.left = (e.clientX + 12) + "px";
+      tooltip.style.top = (e.clientY - 16) + "px";
+    });
+    el.addEventListener("mouseleave", () => { tooltip.style.opacity = 0; });
+  });
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+function treeExpandAll() {
+  if (!treeRootNode) return;
+  function exp(n) { n.collapsed = false; (n.children || []).forEach(exp); }
+  exp(treeRootNode);
+  renderTreeSvg();
+}
+
+function treeCollapse() {
+  if (!treeRootNode) return;
+  function col(n, d) {
+    n.collapsed = (d >= 2 && n.children && n.children.length > 0);
+    (n.children || []).forEach(c => col(c, d + 1));
+  }
+  col(treeRootNode, 0);
+  renderTreeSvg();
+}
+
+function treeResetZoom() {
+  panX = 50; panY = 320; scale = 0.85;
+  renderTreeSvg();
+}
+
+const treeWrapEl = document.getElementById("treeWrap");
+treeWrapEl.addEventListener("mousedown", (e) => {
+  if (e.target.closest(".node-card") || e.target.closest(".tree-toolbar")) return;
+  isDragging = true;
+  startDragX = e.clientX - panX;
+  startDragY = e.clientY - panY;
+});
+window.addEventListener("mousemove", (e) => {
+  if (!isDragging) return;
+  panX = e.clientX - startDragX;
+  panY = e.clientY - startDragY;
+  const vp = document.getElementById("treeViewport");
+  if (vp) vp.setAttribute("transform", `translate(${panX},${panY}) scale(${scale})`);
+});
+window.addEventListener("mouseup", () => { isDragging = false; });
+treeWrapEl.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.1 : 0.9;
+  scale = Math.min(2.5, Math.max(0.15, scale * factor));
+  const vp = document.getElementById("treeViewport");
+  if (vp) vp.setAttribute("transform", `translate(${panX},${panY}) scale(${scale})`);
+}, { passive: false });
+
+/* HỎI ĐÁP GROQ AI TRỰC TIẾP TỪ TRÌNH DUYỆT */
+function saveApiKey() {
+  const k = document.getElementById("groqApiKey").value.trim();
+  localStorage.setItem("GROQ_API_KEY", k);
+  alert("Đã lưu Groq API Key trên trình duyệt của bạn!");
+}
+
+async function askGroqAI() {
+  const input = document.getElementById("chatInput");
+  const q = input.value.trim();
+  const apiKey = document.getElementById("groqApiKey").value.trim();
+  if (!q) return;
+  if (!apiKey) { alert("Vui lòng nhập Groq API Key hoặc dùng ô Tra cứu nhanh phía trên!"); return; }
+
+  const chatBox = document.getElementById("chatBox");
+  chatBox.innerHTML += `<div class="msg msg-user">${escapeHtml(q)}</div>`;
+  input.value = "";
+  chatBox.scrollTop = chatBox.scrollHeight;
+
+  const compactMembers = membersList.slice(0, 120).map(m =>
+    `ID:${getVal(m,"id")}|Tên:${getVal(m,"họ_tên","ho_ten")}|Đời:${getVal(m,"đời_thứ","doi_thu")}|GT:${getVal(m,"giới_tính","gioi_tinh")}|ChaID:${getVal(m,"cha_id")}|VC:${getVal(m,"vợ_chồng","vo_chong")}|Giỗ:${getVal(m,"ngày_giỗ_âm","ngay_gio_am")}|GhiChú:${getVal(m,"ghi_chú","ghi_chu")}`
+  ).join("\n");
+
+  try {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "openai/gpt-oss-120b",
+        temperature: 0.2,
+        messages: [
+          { role: "system", content: "Bạn là Trợ lý AI Gia phả Hoàng Văn - Chi 2. Trả lời lễ phép, chính xác chỉ dựa vào dữ liệu sau:\n" + compactMembers },
+          { role: "user", content: q }
+        ]
+      })
+    });
+    const data = await res.json();
+    const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || ("Lỗi: " + JSON.stringify(data.error));
+    chatBox.innerHTML += `<div class="msg msg-bot">${escapeHtml(reply)}</div>`;
+  } catch (e) {
+    chatBox.innerHTML += `<div class="msg msg-bot">❌ Lỗi kết nối Groq: ${escapeHtml(e.message)}</div>`;
+  }
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+/* ĐỀ XUẤT BỔ SUNG */
+function toggleEditMemberSelect() {
+  const isEdit = document.getElementById("reqType").value === "edit";
+  document.getElementById("editMemberDiv").style.display = isEdit ? "block" : "none";
+  if (isEdit) prefillEditForm();
+}
+
+function prefillEditForm() {
+  const id = document.getElementById("editMemberSelect").value;
+  const m = membersList.find(x => String(getVal(x, "id")) === String(id));
+  if (!m) return;
+  document.getElementById("fName").value = getVal(m, "họ_tên", "ho_ten") || "";
+  document.getElementById("fGen").value = getVal(m, "đời_thứ", "doi_thu") ?? 7;
+  document.getElementById("fGender").value = boDau(getVal(m, "giới_tính", "gioi_tinh")) === "nu" ? "Nữ" : "Nam";
+  document.getElementById("fBranch").value = getVal(m, "ngành_nhánh", "nganh_nhanh") || "";
+  document.getElementById("fFather").value = getVal(m, "cha_id") ?? "";
+  document.getElementById("fMother").value = getVal(m, "mẹ_id", "me_id") ?? "";
+  document.getElementById("fSpouse").value = getVal(m, "vợ_chồng", "vo_chong") || "";
+  document.getElementById("fBirth").value = getVal(m, "năm_sinh", "nam_sinh") || "";
+  document.getElementById("fDeath").value = getVal(m, "ngày_giỗ_âm", "ngay_gio_am") || "";
+  document.getElementById("fNote").value = getVal(m, "ghi_chú", "ghi_chu") || "";
+}
+
+function generateProposal(downloadFile) {
+  const name = document.getElementById("fName").value.trim();
+  const sender = document.getElementById("fSender").value.trim();
+  if (!name || !sender) { alert("Vui lòng nhập Họ tên thành viên và Thông tin người gửi!"); return; }
+
+  const isEdit = document.getElementById("reqType").value === "edit";
+  const payload = {
+    thoi_gian: new Date().toLocaleString("vi-VN"),
+    loai_yeu_cau: isEdit ? "Sửa thành viên đã có" : "Thêm thành viên mới",
+    target_id: isEdit ? document.getElementById("editMemberSelect").value : null,
+    nguoi_gui: sender,
+    du_lieu_thanh_vien: {
+      "họ_tên": name,
+      "đời_thứ": Number(document.getElementById("fGen").value),
+      "giới_tính": document.getElementById("fGender").value,
+      "cha_id": document.getElementById("fFather").value || null,
+      "mẹ_id": document.getElementById("fMother").value || null,
+      "ngành_nhánh": document.getElementById("fBranch").value.trim() || null,
+      "vợ_chồng": document.getElementById("fSpouse").value.trim() || null,
+      "năm_sinh": document.getElementById("fBirth").value.trim() || null,
+      "ngày_giỗ_âm": document.getElementById("fDeath").value.trim() || null,
+      "ghi_chú": document.getElementById("fNote").value.trim() || null
+    }
+  };
+
+  const jsonStr = JSON.stringify(payload, null, 2);
+  const pre = document.getElementById("proposalPreview");
+  pre.style.display = "block";
+  pre.textContent = jsonStr;
+
+  if (downloadFile) {
+    const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `de_xuat_${boDau(name).replace(/\s+/g, "_")}.json`;
+    a.click();
+  } else {
+    navigator.clipboard.writeText(jsonStr);
+    alert("Đã copy nội dung đề xuất! Bạn có thể dán gửi qua Zalo cho Quản trị viên.");
+  }
+}
+
+initData();
+</script>
+</body>
+</html>
