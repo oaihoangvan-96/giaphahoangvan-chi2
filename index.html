@@ -247,18 +247,11 @@
 
     <div class="card">
       <h3 style="margin-top:0; color:#7a1212;">💬 Trợ lý AI Tra cứu Gia phả (Tùy chọn Groq API Key)</h3>
-      <p style="font-size:12.5px; color:#6e4f3a; margin-top:0;">
-        * Vì chạy trên GitHub Pages (web tĩnh), nếu muốn dùng AI trả lời tự nhiên, bạn nhập <b>Groq API Key</b> cá nhân vào ô dưới (key chỉ lưu trên trình duyệt của bạn).
-      </p>
-      <div style="display:flex; gap:8px; margin-bottom:10px;">
-        <input type="password" id="groqApiKey" placeholder="Dán Groq API Key (gsk_...) nếu muốn hỏi AI">
-        <button onclick="saveApiKey()" style="background:#8b1a1a; color:#ffd700; border:1px solid #d4af37; border-radius:6px; padding:0 14px; cursor:pointer; font-weight:bold;">Lưu Key</button>
-      </div>
       <div class="chat-box" id="chatBox">
         <div class="msg msg-bot">Kính chào con cháu họ Hoàng Văn! Xin mời đặt câu hỏi về tổ tiên, thứ bậc hoặc ngày giỗ.</div>
       </div>
       <div style="display:flex; gap:8px;">
-        <input type="text" id="chatInput" placeholder="Ví dụ: Đời thứ 4 có những ai? Ngày giỗ cụ Thủy tổ?" onkeydown="if(event.key==='Enter') askGroqAI()">
+        <input type="text" id="chatInput" placeholder="Ví dụ: Đời thứ 4 có những ai? Ngày giỗ cụ Thủy tổ?" onkeydown="if(event.key==='Enter') ()">
         <button onclick="askGroqAI()" style="background:#8b1a1a; color:#ffd700; border:1px solid #d4af37; border-radius:6px; padding:0 18px; cursor:pointer; font-weight:bold;">Gửi</button>
       </div>
     </div>
