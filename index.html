@@ -838,7 +838,7 @@ async function askGroqAI() {
   chatBox.scrollTop = chatBox.scrollHeight;
 
   const compactMembers = membersList.slice(0, 120).map(m =>
-    `ID:${getVal(m,"id")}|Tên:${getVal(m,"họ_tên","ho_ten")}|Đời:${getVal(m,"đời_thứ","doi_thu")}|GT:${getVal(m,"giới_tính","gioi_tinh")}|ChaID:${getVal(m,"cha_id")}|VC:${getVal(m,"vợ_chồng","vo_chong")}|Giỗ:${getVal(m,"ngày_giỗ_âm","ngay_gio_am")}|GhiChú:${getVal(m,"ghi_chú","ghi_chu")}`
+    `ID:${getVal(m,"id")} | HọTên:${getVal(m,"họ_tên","ho_ten")} | Đời:${getVal(m,"đời_thứ","doi_thu")} | GiớiTính:${getVal(m,"giới_tính","gioi_tinh")} | ChaID:${getVal(m,"cha_id") ?? "Không rõ"} | MẹID:${getVal(m,"mẹ_id","me_id") ?? "Không rõ"} | VợHoặcChồng:${getVal(m,"vợ_chồng","vo_chong") || "Chưa ghi"} | NgàyGiỗ:${getVal(m,"ngày_giỗ_âm","ngay_gio_am") || "Chưa ghi"} | GhiChú:${getVal(m,"ghi_chú","ghi_chu") || ""}`
   ).join("\n");
 
   try {
@@ -847,17 +847,18 @@ async function askGroqAI() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         model: "openai/gpt-oss-120b",
-        temperature: 0.2,
+        temperature: 0.1,
         reasoning_effort: "low",
         messages: [
           {
             role: "system",
-            content: "Bạn là Trợ lý AI Gia phả Hoàng Văn - Chi 2. Trả lời trang trọng, lễ phép, chính xác chỉ dựa vào dữ liệu sau:\n" + compactMembers
+            content: "Bạn là Trợ lý AI Gia phả Hoàng Văn - Chi 2. Trả lời trang trọng, lễ phép, TUYỆT ĐỐI CHÍNH XÁC theo từng trường dữ liệu dưới đây. Lưu ý: 'VợHoặcChồng' là vợ/chồng của người đó (tuyệt đối không nhầm là Mẹ hay Cha); 'ChaID' là ID của người cha; trường nào ghi 'Không rõ' hoặc 'Chưa ghi' thì báo chưa có thông tin, không tự suy diễn:\n" + compactMembers
           },
           { role: "user", content: q }
         ]
       })
     });
+
     const rawText = await res.text();
     const data = rawText ? JSON.parse(rawText) : { error: "Phan hoi rong tu may chu" };
     const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || ("Lỗi phản hồi: " + JSON.stringify(data.error || data));
