@@ -836,38 +836,49 @@ async function askGroqAI() {
   chatBox.innerHTML += `<div class="msg msg-user">${q}</div>`;
   input.value = "";
   chatBox.scrollTop = chatBox.scrollHeight;
-
-  // Lọc thông minh: Chỉ lấy người khớp từ khóa + gia đình trực hệ + Tổ tiên Đời 0-2
+  // Lọc thông minh có tính điểm ưu tiên người khớp tên chính xác
   const qNorm = boDau(q);
-  const words = qNorm.split(/\s+/).filter(w => w.length >= 2 && !["cho", "hoi", "ve", "la", "ai", "cua", "nhung", "nguoi", "doi", "thu", "ngay", "gio"].includes(w));
+  const stopWords = new Set(["cho", "hoi", "ve", "la", "ai", "cua", "nhung", "nguoi", "doi", "thu", "ngay", "gio", "hoang", "van", "thi", "cu", "ong", "ba"]);
+  const words = qNorm.split(/\s+/).filter(w => w.length >= 2 && !stopWords.has(w));
+  const specificPhrase = qNorm.replace(/^(cho|hoi|ve|thong|tin|cua|la|ai|ngay|gio|cu|ong|ba)\s+/g, "").trim();
 
-  const matchedIds = new Set();
-  membersList.forEach(m => {
+  const scored = membersList.map(m => {
+    const id = String(getVal(m, "id"));
     const doi = Number(getVal(m, "đời_thứ", "doi_thu") ?? 99);
-    const textBlob = boDau(`${getVal(m,"họ_tên","ho_ten")} ${getVal(m,"vợ_chồng","vo_chong")} ${getVal(m,"ghi_chú","ghi_chu")} ${getVal(m,"ngày_giỗ_âm","ngay_gio_am")}`);
-    if (doi <= 2 || words.some(w => textBlob.includes(w))) {
-      matchedIds.add(String(getVal(m, "id")));
-    }
+    const fullName = boDau(getVal(m, "họ_tên", "ho_ten") || "");
+    const textBlob = boDau(`${fullName} ${getVal(m,"vợ_chồng","vo_chong")} ${getVal(m,"ghi_chú","ghi_chu")} ${getVal(m,"ngày_giỗ_âm","ngay_gio_am")}`);
+
+    let score = 0;
+    if (specificPhrase.length >= 3 && fullName.includes(specificPhrase)) score += 100; // Khớp cả họ tên (vd: "hoang van oai")
+    words.forEach(w => {
+      if (fullName.includes(w)) score += 30; // Khớp tên riêng (vd: "oai")
+      else if (textBlob.includes(w)) score += 10;
+    });
+    if (doi <= 1) score += 5; // Luôn giữ Thủy tổ Đời 0-1
+    return { m, id, score };
   });
 
-  // Mở rộng thêm Cha, Mẹ, Con của những người vừa tìm thấy
-  const relatedIds = new Set(matchedIds);
+  // Lấy top 25 người điểm cao nhất
+  const topMatches = scored.filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 25);
+  const relatedIds = new Set(topMatches.map(x => x.id));
+
+  // Mở rộng thêm Cha, Mẹ, Con của những người điểm cao
   membersList.forEach(m => {
     const id = String(getVal(m, "id"));
     const cha = String(getVal(m, "cha_id") ?? "");
     const me = String(getVal(m, "mẹ_id", "me_id") ?? "");
-    if (matchedIds.has(id)) {
-      if (cha) relatedIds.add(cha);
-      if (me) relatedIds.add(me);
+    if (relatedIds.has(id)) {
+      if (cha && cha !== "null") relatedIds.add(cha);
+      if (me && me !== "null") relatedIds.add(me);
     }
-    if (matchedIds.has(cha) || matchedIds.has(me)) {
+    if (topMatches.some(t => t.id === cha || t.id === me)) {
       relatedIds.add(id);
     }
   });
 
-  let selectedMembers = membersList.filter(m => relatedIds.has(String(getVal(m, "id"))));
+  let selectedMembers = membersList.filter(m => relatedIds.has(String(getVal(m, "id")))).slice(0, 50);
   if (selectedMembers.length === 0) selectedMembers = membersList.slice(0, 45);
-  selectedMembers = selectedMembers.slice(0, 50);
+
 
   const compactMembers = selectedMembers.map(m =>
     `ID:${getVal(m,"id")}|Tên:${getVal(m,"họ_tên","ho_ten")}|Đời:${getVal(m,"đời_thứ","doi_thu")}|GT:${getVal(m,"giới_tính","gioi_tinh")}|ChaID:${getVal(m,"cha_id") ?? "-"}|MẹID:${getVal(m,"mẹ_id","me_id") ?? "-"}|VợHoặcChồng:${getVal(m,"vợ_chồng","vo_chong") || "-"}|Giỗ:${getVal(m,"ngày_giỗ_âm","ngay_gio_am") || "-"}|GhiChú:${getVal(m,"ghi_chú","ghi_chu") || "-"}`
