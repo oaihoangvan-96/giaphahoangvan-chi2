@@ -842,7 +842,7 @@ async function askGroqAI() {
   ).join("\n");
 
   try {
-    const res = await fetch("https://workers.dev", {
+    const res = await fetch("https://groq-proxy-giapha.oaihv96.workers.dev", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
