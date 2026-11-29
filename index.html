@@ -837,12 +837,10 @@ function saveApiKey() {
 async function askGroqAI() {
   const input = document.getElementById("chatInput");
   const q = input.value.trim();
-  const apiKey = document.getElementById("groqApiKey").value.trim();
   if (!q) return;
-  if (!apiKey) { alert("Vui lòng nhập Groq API Key hoặc dùng ô Tra cứu nhanh phía trên!"); return; }
 
   const chatBox = document.getElementById("chatBox");
-  chatBox.innerHTML += `<div class="msg msg-user">${escapeHtml(q)}</div>`;
+  chatBox.innerHTML += `<div class="msg msg-user">${q}</div>`;
   input.value = "";
   chatBox.scrollTop = chatBox.scrollHeight;
 
@@ -851,9 +849,10 @@ async function askGroqAI() {
   ).join("\n");
 
   try {
-    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    // Thay link bên dưới bằng URL Cloudflare Worker của bạn
+    const res = await fetch("https://workers.dev", {
       method: "POST",
-      headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         model: "openai/gpt-oss-120b",
         temperature: 0.2,
@@ -864,13 +863,14 @@ async function askGroqAI() {
       })
     });
     const data = await res.json();
-    const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || ("Lỗi: " + JSON.stringify(data.error));
-    chatBox.innerHTML += `<div class="msg msg-bot">${escapeHtml(reply)}</div>`;
+    const reply = data.choices?.[0]?.message?.content || ("Lỗi: " + JSON.stringify(data.error));
+    chatBox.innerHTML += `<div class="msg msg-bot">${reply}</div>`;
   } catch (e) {
-    chatBox.innerHTML += `<div class="msg msg-bot">❌ Lỗi kết nối Groq: ${escapeHtml(e.message)}</div>`;
+    chatBox.innerHTML += `<div class="msg msg-bot">❌ Lỗi kết nối AI: ${e.message}</div>`;
   }
   chatBox.scrollTop = chatBox.scrollHeight;
 }
+
 
 /* ĐỀ XUẤT BỔ SUNG */
 function toggleEditMemberSelect() {
