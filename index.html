@@ -842,7 +842,6 @@ async function askGroqAI() {
   ).join("\n");
 
   try {
-    // Thay link bên dưới bằng URL Cloudflare Worker của bạn
     const res = await fetch("https://workers.dev", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -850,19 +849,23 @@ async function askGroqAI() {
         model: "openai/gpt-oss-120b",
         temperature: 0.2,
         messages: [
-          { role: "system", content: "Bạn là Trợ lý AI Gia phả Hoàng Văn - Chi 2. Trả lời lễ phép, chính xác chỉ dựa vào dữ liệu sau:\n" + compactMembers },
+          {
+            role: "system",
+            content: "Bạn là Trợ lý AI Gia phả Hoàng Văn - Chi 2. Trả lời trang trọng, lễ phép, chính xác chỉ dựa vào dữ liệu sau:\n" + compactMembers
+          },
           { role: "user", content: q }
         ]
       })
     });
     const data = await res.json();
-    const reply = data.choices?.[0]?.message?.content || ("Lỗi: " + JSON.stringify(data.error));
+    const reply = data.choices?.[0]?.message?.content || ("Lỗi phản hồi: " + JSON.stringify(data.error || data));
     chatBox.innerHTML += `<div class="msg msg-bot">${reply}</div>`;
   } catch (e) {
-    chatBox.innerHTML += `<div class="msg msg-bot">❌ Lỗi kết nối AI: ${e.message}</div>`;
+    chatBox.innerHTML += `<div class="msg msg-bot">❌ Lỗi kết nối Worker: ${e.message}</div>`;
   }
   chatBox.scrollTop = chatBox.scrollHeight;
 }
+
 
 
 /* ĐỀ XUẤT BỔ SUNG */
