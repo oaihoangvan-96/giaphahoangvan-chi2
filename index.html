@@ -2180,31 +2180,65 @@ async function guiDeXuatTrucTuyen() {
   const fatherEl = document.getElementById("fFather");
   const motherEl = document.getElementById("fMother");
 
-  // Lấy thông tin hiển thị của Cha/Mẹ nếu người dùng có chọn
+  const hoTen = document.getElementById("fName").value.trim();
+  const doiThu = document.getElementById("fGen").value;
+  const gioiTinh = document.getElementById("fGender").value;
+  const nganhNhanh = document.getElementById("fBranch").value.trim();
+  const voChong = document.getElementById("fSpouse").value.trim();
+  const namSinh = document.getElementById("fBirth").value.trim();
+  const ngayGio = document.getElementById("fDeath").value.trim();
+  const nguoiGui = document.getElementById("fSender").value.trim();
+  const ghiChu = document.getElementById("fNote").value.trim();
+
+  // Kiểm tra các trường bắt buộc (*)
+  if (!hoTen || !doiThu || !nguoiGui) {
+    alert("⚠️ Vui lòng điền đầy đủ: Họ và tên thành viên (*), Đời thứ (*) và Họ tên & SĐT người gửi (*)!");
+    return;
+  }
+
+  // 1. Tạo cấu trúc JSON chuẩn để Admin copy dán vào file dữ liệu trên GitHub
+  const jsonMember = {
+    id: reqTypeEl.value === "edit" ? (editSelectEl.value || "") : ("HV_" + Date.now()),
+    name: hoTen,
+    gen: Number(doiThu),
+    gender: gioiTinh,
+    branch: nganhNhanh,
+    fatherId: fatherEl ? fatherEl.value : "",
+    motherId: motherEl ? motherEl.value : "",
+    spouse: voChong,
+    birth: namSinh,
+    death: ngayGio,
+    note: ghiChu
+  };
+  const jsonString = JSON.stringify(jsonMember, null, 2);
+
+  // Hiển thị luôn đoạn mã JSON ra khung xem trước bên dưới nút bấm
+  const previewEl = document.getElementById("proposalPreview");
+  if (previewEl) {
+    previewEl.style.display = "block";
+    previewEl.textContent = "// Mã JSON đề xuất (Admin copy dán vào GitHub):\n" + jsonString;
+  }
+
+  // 2. Đóng gói dữ liệu gửi sang Google Sheets
   const chaText = (fatherEl && fatherEl.value) ? `${fatherEl.options[fatherEl.selectedIndex].text} (ID: ${fatherEl.value})` : "";
   const meText = (motherEl && motherEl.value) ? `${motherEl.options[motherEl.selectedIndex].text} (ID: ${motherEl.value})` : "";
 
   const payload = {
     loaiDeXuat: reqTypeEl.value === "add" ? "Thêm mới" : "Cập nhật/Sửa",
-    idCu: reqTypeEl.value === "edit" ? (editSelectEl.value || "") : "",
-    hoTen: document.getElementById("fName").value.trim(),
-    doiThu: document.getElementById("fGen").value,
-    gioiTinh: document.getElementById("fGender").value,
-    nganhNhanh: document.getElementById("fBranch").value.trim(),
+    idCu: jsonMember.id,
+    hoTen: hoTen,
+    doiThu: doiThu,
+    gioiTinh: gioiTinh,
+    nganhNhanh: nganhNhanh,
     cha: chaText,
     me: meText,
-    voChong: document.getElementById("fSpouse").value.trim(),
-    namSinh: document.getElementById("fBirth").value.trim(),
-    ngayGio: document.getElementById("fDeath").value.trim(),
-    nguoiGui: document.getElementById("fSender").value.trim(),
-    ghiChu: document.getElementById("fNote").value.trim()
+    voChong: voChong,
+    namSinh: namSinh,
+    ngayGio: ngayGio,
+    nguoiGui: nguoiGui,
+    ghiChu: ghiChu,
+    jsonChuan: JSON.stringify(jsonMember) // Gửi kèm JSON gọn vào cột O
   };
-
-  // Kiểm tra các trường bắt buộc (*)
-  if (!payload.hoTen || !payload.doiThu || !payload.nguoiGui) {
-    alert("⚠️ Vui lòng điền đầy đủ: Họ và tên thành viên (*), Đời thứ (*) và Họ tên & SĐT người gửi (*)!");
-    return;
-  }
 
   const btnGui = document.getElementById("btnGuiTrucTuyen");
   btnGui.disabled = true;
@@ -2218,7 +2252,7 @@ async function guiDeXuatTrucTuyen() {
       body: JSON.stringify(payload)
     });
 
-    alert("✅ Đã gửi đề xuất thành công! Quản trị viên sẽ kiểm duyệt và cập nhật lên gia phả.");
+    alert("✅ Đã gửi thành công lên Google Sheets và xuất mã JSON bên dưới!");
     document.getElementById("fName").value = "";
     document.getElementById("fSpouse").value = "";
     document.getElementById("fBirth").value = "";
@@ -2226,7 +2260,6 @@ async function guiDeXuatTrucTuyen() {
     document.getElementById("fNote").value = "";
   } catch (error) {
     alert("❌ Lỗi kết nối mạng: " + error.message);
-    console.error(error);
   } finally {
     btnGui.disabled = false;
     btnGui.innerText = "🚀 Gửi đề xuất trực tuyến";
