@@ -284,7 +284,9 @@
         <div class="tree-toolbar">
           <button onclick="treeExpandAll()">Mở rộng tất cả</button>
           <button onclick="treeCollapse()">Thu gọn (3 đời đầu)</button>
-          <button onclick="treeResetZoom()">Căn giữa</button>
+          <button type="button" onclick="zoomTree(0.15)">➕ Phóng to</button>
+          <button type="button" onclick="zoomTree(-0.15)">➖ Thu nhỏ</button>
+          <button type="button" onclick="resetTreeView()">🎯 Căn giữa</button> <!-- Nút có sẵn của bạn -->
           <span>💡 <i>Bấm thẻ để đóng/mở • Kéo để di chuyển • Cuộn chuột để thu phóng</i></span>
         </div>
         <svg id="treeSvg" width="100%" height="640"></svg>
@@ -709,6 +711,15 @@ function drawFamilyTree() {
   }
   renderTreeSvg();
 }
+
+function zoomTree(delta) {
+  // Giới hạn thu nhỏ tối thiểu 0.2 (20%) và phóng to tối đa 2.5 (250%)
+  treeScale = Math.min(Math.max(0.2, treeScale + delta), 2.5);
+  
+  // Gọi lại hàm cập nhật transform (vị trí & tỷ lệ) đang có sẵn trong code của bạn
+  updateTreeTransform(); 
+}
+
 
 function renderTreeSvg() {
   const svg = document.getElementById("treeSvg");
