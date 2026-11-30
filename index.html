@@ -52,11 +52,11 @@
     background: #fffdf8; color: var(--red-main); border: 1.5px solid var(--red-main);
   }
 
-  /* ===== CỔNG TỪ ĐƯỜNG - Phong tục Việt Nam ===== */
+  /* ===== CỔNG TỪ ĐƯỜNG · Cổng gỗ lim cổ (phong tục Việt) ===== */
   #gateScreen {
     display: none;
     position: fixed; inset: 0; z-index: 100;
-    background: #0d0402;
+    background: #080302;
     color: #ffe08a;
     flex-direction: column; align-items: center;
     justify-content: flex-start;
@@ -67,430 +67,608 @@
     overscroll-behavior-y: contain;
   }
 
-  /* Khung cảnh cổng */
   .gate-scene {
     position: relative;
     width: 100%;
-    max-width: 560px;
+    max-width: 620px;
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 0 0 32px 0;
+    padding: 0 0 26px 0;
     box-sizing: border-box;
     background:
-      radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255,140,40,0.12), transparent 60%),
-      linear-gradient(180deg, #1a0a05 0%, #0f0503 30%, #0a0302 100%);
+      radial-gradient(ellipse 78% 34% at 50% 0%, rgba(255,140,40,0.10), transparent 62%),
+      radial-gradient(ellipse 60% 30% at 50% 100%, rgba(140,80,20,0.08), transparent 70%),
+      linear-gradient(180deg, #150a05 0%, #0b0503 30%, #060302 100%);
   }
 
-  /* ===== MÁI NGÓI CONG (hình chữ Thiên) ===== */
+  /* ---------- MÁI NGÓI CỔ ---------- */
   .gate-roof-wrap {
     position: relative;
-    width: 104%;
+    width: 96%;
     max-width: 580px;
-    z-index: 3;
+    z-index: 10;
+    margin-top: 10px;
+  }
+  .gate-roof-ridge {
+    position: absolute;
+    top: -6px; left: 50%;
+    transform: translateX(-50%);
+    width: clamp(72px, 19vw, 116px);
+    height: clamp(12px, 3.4vw, 19px);
+    background: linear-gradient(90deg, #33260f, #7a5c24, #b8942a, #7a5c24, #33260f);
+    border-radius: 50% 50% 4px 4px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.55);
+    z-index: 12;
   }
   .gate-roof {
     position: relative;
     width: 100%;
-    height: clamp(50px, 13vw, 78px);
+    height: clamp(46px, 11.5vw, 70px);
     background:
-      radial-gradient(ellipse 95% 100% at 50% 100%, #3d5c4a 5%, #2a4535 25%, #1a3022 55%, #0f1a14 100%);
+      repeating-linear-gradient(90deg,
+        rgba(0,0,0,0.22) 0 1px,
+        transparent 1px 7px),
+      radial-gradient(ellipse 96% 100% at 50% 100%, #3f5b4a 4%, #2b4535 26%, #1a3022 56%, #0e1a14 100%);
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
     box-shadow:
-      inset 0 8px 16px rgba(0,0,0,0.5),
-      0 6px 20px rgba(0,0,0,0.6);
+      inset 0 8px 18px rgba(0,0,0,0.55),
+      0 6px 20px rgba(0,0,0,0.55);
   }
-  /* Đường viền mái ngói */
   .gate-roof::after {
     content: '';
     position: absolute;
-    left: 3%; right: 3%; bottom: 6px;
+    left: 4%; right: 4%; bottom: 6px;
     height: 3px;
     background: linear-gradient(90deg, transparent, #c9a43c, #e8cc68, #c9a43c, transparent);
-    opacity: 0.8;
+    opacity: 0.85;
   }
   .gate-roof-edge {
     position: absolute;
     bottom: 0; left: 0; right: 0;
     height: 5px;
-    background: linear-gradient(90deg, #4a3510, #b8942a, #d4af37, #e8cc68, #d4af37, #b8942a, #4a3510);
-    box-shadow: 0 2px 8px rgba(212,175,55,0.3);
-  }
-  /* Đỉnh mái (gờ nóc) */
-  .gate-roof-ridge {
-    position: absolute;
-    top: -4px; left: 50%;
-    transform: translateX(-50%);
-    width: clamp(60px, 16vw, 100px);
-    height: clamp(10px, 3vw, 16px);
-    background: linear-gradient(90deg, #3d2e15, #8a6e2c, #b8942a, #8a6e2c, #3d2e15);
-    border-radius: 50% 50% 3px 3px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
-    z-index: 4;
+    background: linear-gradient(90deg, #453210, #b8942a, #d4af37, #e8cc68, #d4af37, #b8942a, #453210);
+    box-shadow: 0 2px 8px rgba(212,175,55,0.22);
   }
 
-  /* ===== CỘT GỖ VÂN GỤ (mahogany wood grain) ===== */
-  .gate-pillar {
-    position: absolute;
-    top: 0;
-    width: clamp(34px, 9vw, 56px);
-    height: 100%;
-    z-index: 2;
-    /* Vân gỗ gụ đa lớp */
-    background:
-      /* Lớp vân xoắn */
-      repeating-linear-gradient(
-        88deg,
-        transparent 0px,
-        transparent 2px,
-        rgba(30,8,4,0.35) 2px,
-        rgba(30,8,4,0.35) 3px,
-        transparent 3px,
-        transparent 7px
-      ),
-      repeating-linear-gradient(
-        -85deg,
-        transparent 0px,
-        transparent 1px,
-        rgba(60,18,8,0.25) 1px,
-        rgba(60,18,8,0.25) 2px,
-        transparent 2px,
-        transparent 9px
-      ),
-      /* Lớp nền gỗ đỏ sẫm */
-      linear-gradient(180deg,
-        #5c1810 0%,
-        #7a2218 12%,
-        #5c1810 25%,
-        #6e1e14 38%,
-        #4a120a 50%,
-        #5c1810 62%,
-        #7a2218 75%,
-        #5c1810 88%,
-        #4a120a 100%
-      );
-    box-shadow:
-      inset 4px 0 18px rgba(0,0,0,0.65),
-      inset -3px 0 12px rgba(0,0,0,0.5),
-      0 0 16px rgba(0,0,0,0.4);
-  }
-  /* Đường chỉ sáng chạy dọc cột (hiệu ứng gỗ bóng) */
-  .gate-pillar::before {
-    content: '';
-    position: absolute;
-    top: 5%; left: 22%;
-    width: 18%;
-    height: 70%;
-    background: linear-gradient(180deg,
-      rgba(255,200,100,0.10) 0%,
-      rgba(255,200,100,0.22) 20%,
-      rgba(255,200,100,0.08) 50%,
-      rgba(255,200,100,0.18) 75%,
-      rgba(255,200,100,0.05) 100%
-    );
-    filter: blur(1.5px);
-    border-radius: 4px;
-  }
-  /* Đường chỉ tối (vân gỗ sẫm) */
-  .gate-pillar::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 55%;
-    width: 8%;
-    height: 100%;
-    background: linear-gradient(180deg,
-      rgba(30,6,2,0.4) 0%,
-      rgba(30,6,2,0.15) 30%,
-      rgba(30,6,2,0.45) 60%,
-      rgba(30,6,2,0.2) 100%
-    );
-    filter: blur(2px);
-  }
-  .gate-pillar-left {
-    left: 0;
-    border-right: 2px solid rgba(212,175,55,0.35);
-    border-radius: 0 4px 0 0;
-  }
-  .gate-pillar-right {
-    right: 0;
-    border-left: 2px solid rgba(212,175,55,0.35);
-    border-radius: 4px 0 0 0;
-  }
-  /* Đế cột (chân tảng) */
-  .gate-pillar-base {
-    position: absolute;
-    bottom: 0;
-    width: clamp(42px, 11vw, 68px);
-    height: clamp(14px, 4vw, 22px);
-    background: linear-gradient(180deg, #5a4a3a, #3d3026 50%, #1f1814);
-    border-top: 2px solid rgba(212,175,55,0.4);
-    z-index: 2;
-  }
-  .gate-pillar-base.left { left: 0; border-radius: 0 4px 0 0; }
-  .gate-pillar-base.right { right: 0; border-radius: 4px 0 0 0; }
-
-  /* ===== CÂU ĐỐI DỌC HAI BÊN TRỤ ===== */
-  .gate-couplet-v {
-    position: absolute;
-    top: clamp(90px, 26vw, 150px);
-    z-index: 4;
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-    background: linear-gradient(180deg, #8a1e14, #5c1008);
-    border: 2px solid #d4af37;
-    border-radius: 5px;
-    padding: 14px 7px;
-    box-shadow:
-      inset 0 0 10px rgba(0,0,0,0.4),
-      0 4px 12px rgba(0,0,0,0.4),
-      0 0 8px rgba(212,175,55,0.15);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-  .gate-couplet-v.left {
-    left: clamp(6px, 2.5vw, 14px);
-  }
-  .gate-couplet-v.right {
-    right: clamp(6px, 2.5vw, 14px);
-  }
-  /* Chữ Hán dọc */
-  .couplet-han-v {
-    font-size: clamp(13px, 3.6vw, 18px);
-    font-weight: bold;
-    color: #ffd700;
-    letter-spacing: 0.35em;
-    line-height: 1.9;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.8), 0 0 6px rgba(255,200,60,0.3);
-  }
-  /* Đường kẻ ngang nhỏ phân cách */
-  .couplet-divider {
-    width: 60%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #d4af37, transparent);
-    opacity: 0.5;
-  }
-  /* Chữ Nôm/Quốc ngữ dọc */
-  .couplet-nom-v {
-    font-size: clamp(9px, 2.4vw, 12px);
-    color: #ffdf90;
-    opacity: 0.88;
-    letter-spacing: 0.15em;
-    line-height: 1.7;
-  }
-
-  /* ===== HOÀNH PHI ===== */
+  /* ---------- HOÀNH PHI ---------- */
   .gate-plaque-vn {
     position: relative;
-    width: 78%;
-    max-width: 340px;
-    margin: 18px auto 10px;
-    padding: 14px 14px 12px;
+    width: 74%;
+    max-width: 330px;
+    margin: 16px auto 12px;
+    padding: 12px 14px 10px;
     background:
-      radial-gradient(ellipse 70% 55% at 50% 28%, rgba(255,150,50,0.20), transparent 72%),
-      linear-gradient(155deg, #b8241a, #96130d 42%, #680806 100%);
+      radial-gradient(ellipse 70% 55% at 50% 28%, rgba(255,150,50,0.18), transparent 72%),
+      linear-gradient(155deg, #b8241a, #96130d 42%, #660806 100%);
     border: 2.5px solid #d4af37;
     border-radius: 10px;
     box-shadow:
       0 10px 28px rgba(0,0,0,0.55),
-      inset 0 0 0 1.5px rgba(255,226,152,0.22),
-      inset 0 0 26px rgba(60,4,2,0.55),
-      0 0 22px rgba(212,175,55,0.12);
-    z-index: 3;
+      inset 0 0 0 1.5px rgba(255,226,152,0.20),
+      inset 0 0 26px rgba(60,4,2,0.50),
+      0 0 20px rgba(212,175,55,0.10);
+    z-index: 10;
   }
   .gate-plaque-vn::before {
     content: '';
     position: absolute;
     inset: 4px;
     border-radius: 6px;
-    border: 1px solid rgba(240,200,110,0.32);
+    border: 1px solid rgba(240,200,110,0.28);
     pointer-events: none;
   }
 
-  /* ===== ĐÈN LỒNG TREO ===== */
-  .gate-lantern {
-    position: absolute;
-    top: clamp(52px, 16vw, 92px);
-    width: clamp(30px, 8.5vw, 48px);
-    z-index: 5;
-    animation: lanternSway 4.2s ease-in-out infinite alternate;
-    transform-origin: top center;
-  }
-  .gate-lantern.left { left: clamp(18px, 7vw, 55px); animation-delay: -2.1s; }
-  .gate-lantern.right { right: clamp(18px, 7vw, 55px); }
-  .lantern-cord {
-    display: block;
-    width: 2px;
-    height: clamp(12px, 3.5vw, 22px);
-    margin: 0 auto;
-    background: linear-gradient(180deg, #c9a227, #7d5c14);
-  }
-  .lantern-body {
+  /* ---------- KHUNG CỔNG ---------- */
+  .gate-frame {
     position: relative;
-    width: 100%;
-    aspect-ratio: 56/46;
-    border-radius: 50% / 38%;
-    background: radial-gradient(circle at 34% 32%, #ff8a5c 0%, #e0261a 40%, #97110b 76%, #4d0503 100%);
-    box-shadow: 0 0 28px rgba(255,96,32,0.55), inset -4px -4px 10px rgba(0,0,0,0.4);
-    display: flex; align-items: center; justify-content: center;
+    width: 94%;
+    max-width: 540px;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    margin: 6px auto 0;
+    min-height: clamp(348px, 92vw, 500px);
+    transition: min-height 0.9s ease;
+    z-index: 5;
   }
-  .lantern-char {
-    font-size: clamp(11px, 3vw, 18px);
-    font-weight: bold;
-    color: #ffd76a;
-    text-shadow: 0 0 10px rgba(255,180,60,0.95);
-  }
-  .lantern-tassel {
-    display: block;
-    width: 5px;
-    height: clamp(10px, 3vw, 18px);
-    margin: 2px auto 0;
-    border-radius: 0 0 4px 4px;
-    background: linear-gradient(180deg, #ffd76a, #c9a227);
-  }
-  @keyframes lanternSway {
-    from { transform: rotate(-3deg); }
-    to { transform: rotate(3deg); }
-  }
+  .gate-scene.opened .gate-frame { min-height: clamp(378px, 108vw, 566px); }
 
-  /* ===== KHÓI HƯƠNG ===== */
-  .gate-smoke {
+  /* ---------- TRỤ CỔNG GỖ LIM + CÂU ĐỐI KHẮC ---------- */
+  .gate-pillar {
+    position: relative;
+    width: clamp(72px, 20vw, 104px);
+    flex-shrink: 0;
+    /* xếp dọc: chữ Hán ở trên · phiên âm ở dưới */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 4.4vw, 26px) 0 clamp(18px, 4.8vw, 28px);
+    border-radius: 4px 4px 0 0;
+    background:
+      /* vân gỗ dọc mảnh (lim) */
+      repeating-linear-gradient(90deg,
+        transparent 0 3px,
+        rgba(52,30,8,0.20) 3px 4px,
+        transparent 4px 9px,
+        rgba(120,80,30,0.10) 9px 10px,
+        transparent 10px 15px),
+      /* vân ngang thớ */
+      repeating-linear-gradient(0deg,
+        transparent 0 26px,
+        rgba(70,42,12,0.13) 26px 27px,
+        transparent 27px 58px),
+      /* sắc gỗ lim */
+      linear-gradient(180deg,
+        #7c5a1c 0%, #a87c2a 9%, #c69a44 20%, #a87c2a 33%,
+        #8a6522 46%, #b8883a 58%, #9a7028 70%,
+        #7c5a1c 82%, #5d4114 100%);
+    box-shadow:
+      inset 6px 0 22px rgba(0,0,0,0.55),
+      inset -4px 0 16px rgba(0,0,0,0.45),
+      inset 0 -30px 40px rgba(0,0,0,0.28),
+      0 0 18px rgba(0,0,0,0.4);
+    border-top: 3px solid rgba(212,175,55,0.45);
+    z-index: 6;
+  }
+  /* ánh bóng dọc trụ */
+  .gate-pillar::before {
+    content: '';
     position: absolute;
-    left: 50%;
-    bottom: 22%;
-    width: 140px;
-    height: 200px;
-    transform: translateX(-50%);
+    top: 3%; left: 14%;
+    width: 13%; height: 66%;
+    background: linear-gradient(180deg,
+      rgba(255,225,150,0.12) 0%, rgba(255,225,150,0.26) 18%,
+      rgba(255,225,150,0.08) 46%, rgba(255,225,150,0.20) 70%,
+      rgba(255,225,150,0.05) 100%);
+    filter: blur(1.6px);
+    border-radius: 5px;
     pointer-events: none;
-    opacity: 0;
-    transition: opacity 1.8s ease;
-    z-index: 4;
+    z-index: 0;
   }
-  .gate-smoke.active { opacity: 1; }
-  .smoke-puff {
+  /* mắt gỗ */
+  .gate-pillar::after {
+    content: '';
     position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: 22px; height: 48px;
-    background: radial-gradient(ellipse, rgba(255,200,120,0.38), transparent 72%);
+    top: 74%; right: 10%;
+    width: 24%; height: 7%;
+    background: radial-gradient(ellipse 52% 44% at 46% 50%,
+      rgba(88,54,16,0.50) 0%, rgba(70,42,12,0.26) 48%, transparent 76%);
     border-radius: 50%;
-    filter: blur(7px);
-    animation: smokeUp 3.2s ease-out infinite;
-  }
-  .smoke-puff:nth-child(2) { animation-delay: 0.7s; left: 45%; }
-  .smoke-puff:nth-child(3) { animation-delay: 1.4s; left: 55%; }
-  @keyframes smokeUp {
-    0% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.5; }
-    100% { transform: translateX(-50%) translateY(-140px) scale(2.8); opacity: 0; }
+    filter: blur(1.2px);
+    pointer-events: none;
+    z-index: 0;
   }
 
-  /* ===== BẬC THỀM ĐÁ ===== */
-  .gate-step {
-    width: 102%;
-    max-width: 570px;
-    height: clamp(16px, 4.5vw, 26px);
-    background: linear-gradient(180deg, #6e5c4e, #4a3d32 45%, #2e2520);
-    border-top: 2px solid rgba(212,175,55,0.45);
-    border-radius: 3px 3px 0 0;
-    margin-top: auto;
-    box-shadow: 0 -5px 14px rgba(0,0,0,0.45);
+  /* ô khắc chìm chứa câu đối */
+  .pillar-couplet {
+    position: relative;
+    width: 94%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: clamp(6px, 1.8vw, 10px) 0 clamp(6px, 1.8vw, 10px);
+    border-radius: 3px;
+    background:
+      linear-gradient(180deg,
+        rgba(34,11,1,0.56) 0%,
+        rgba(20,6,0,0.72) 48%,
+        rgba(34,11,1,0.56) 100%);
+    border: 1px solid rgba(150,112,32,0.34);
+    box-shadow:
+      inset 0 3px 9px rgba(0,0,0,0.80),
+      inset 0 -2px 7px rgba(0,0,0,0.60),
+      inset 2px 0 7px rgba(0,0,0,0.55),
+      inset -2px 0 7px rgba(0,0,0,0.55),
+      0 1px 0 rgba(255,214,130,0.14);
     z-index: 2;
   }
 
-  /* ===== NÚT DÂNG HƯƠNG ===== */
-  .gate-btn-incense {
+  /* 1 ô = 1 chữ Hán + phiên âm nhỏ ngay dưới chân chữ ấy */
+  .han-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding: clamp(0.5px, 0.25vw, 1.5px) 0;
+  }
+
+  /* chữ Hán khắc chìm — cỡ lớn */
+  .han-ch {
+    display: block;
+    font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+    font-size: clamp(24px, 6.4vw, 34px);
+    font-weight: 700;
+    line-height: 1;
+    color: #f2d580;
+    text-align: center;
+    letter-spacing: 0;
+    text-shadow:
+      0 -1px 0 rgba(26,8,0,0.95),
+      0 1px 0 rgba(255,238,178,0.32),
+      0 0 10px rgba(255,190,70,0.26);
+  }
+
+  /* phiên âm Hán - Việt nhỏ, sát ngay dưới chữ Hán của nó */
+  .phien-ch {
+    display: block;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: clamp(9px, 2.5vw, 12px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #e2c489;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: nowrap;
+    margin-top: clamp(1px, 0.5vw, 3px);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.92);
+  }
+
+  /* vạch ngăn đôi giữa câu đối (4 chữ trên · 3 chữ dưới) */
+  .couplet-bar {
+    width: 64%;
+    height: 1px;
+    margin: clamp(3px, 1.1vw, 6px) 0;
+    background: linear-gradient(90deg, transparent, rgba(201,164,60,0.60), transparent);
+    opacity: 0.75;
+  }
+
+  /* đầu trụ + chân tảng */
+  .pillar-cap {
+    position: absolute;
+    top: -9px; left: 50%;
+    transform: translateX(-50%);
+    width: 116%; height: clamp(9px, 2.6vw, 13px);
+    background: linear-gradient(180deg, #9a7028, #5d4114);
+    border-radius: 4px 4px 2px 2px;
+    border-top: 2px solid rgba(212,175,55,0.55);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+    z-index: 7;
+  }
+  .pillar-base {
+    position: absolute;
+    bottom: -12px; left: 50%;
+    transform: translateX(-50%);
+    width: 124%; height: clamp(14px, 4vw, 22px);
+    background: linear-gradient(180deg, #74655a, #4a3d32 48%, #2b221c);
+    border-radius: 3px;
+    border-top: 2px solid rgba(212,175,55,0.35);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    z-index: 7;
+  }
+
+  /* ---------- KHU CỬA ---------- */
+  .gate-doors {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    perspective: 1100px;
+    perspective-origin: 50% 50%;
+    background:
+      radial-gradient(ellipse 68% 52% at 50% 42%, #2a1206 0%, #120703 62%, #060201 100%);
+    overflow: hidden;
+    border-top: 2px solid rgba(212,175,55,0.28);
+  }
+  /* ngạch cửa trên & ngưỡng dưới */
+  .gate-doors::before,
+  .gate-doors::after {
+    content: '';
+    position: absolute; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(180deg, #8a6522, #5d4114 55%, #3a2708);
+    z-index: 8;
+    pointer-events: none;
+  }
+  .gate-doors::before { top: 0; }
+  .gate-doors::after { bottom: 0; }
+
+  /* ---------- CÁNH CỔNG GỖ LIM ---------- */
+  .gate-leaf {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+    transition: transform 1.7s cubic-bezier(0.36, 1.04, 0.3, 1);
+    z-index: 7;
+    background:
+      /* thớ gỗ dọc */
+      repeating-linear-gradient(90deg,
+        transparent 0 4px,
+        rgba(92,58,18,0.16) 4px 5px,
+        transparent 5px 13px,
+        rgba(140,96,40,0.10) 13px 14px,
+        transparent 14px 21px),
+      /* thớ ngang */
+      repeating-linear-gradient(0deg,
+        transparent 0 34px,
+        rgba(110,70,24,0.09) 34px 35px,
+        transparent 35px 78px),
+      linear-gradient(180deg,
+        #a07830 0%, #bd9147 10%, #a87c30 22%, #c9a055 34%,
+        #a07830 46%, #b4893c 58%, #96702a 70%,
+        #b4893c 82%, #7e5c1e 100%);
+    box-shadow:
+      inset 0 0 34px rgba(0,0,0,0.45),
+      inset 0 2px 0 rgba(255,220,140,0.10);
+    border: 1.5px solid rgba(180,146,60,0.32);
+    backface-visibility: visible;
+  }
+  .gate-leaf-left {
+    transform-origin: left center;
+    border-right: 2px solid rgba(120,86,26,0.75);
+    border-radius: 0 2px 2px 0;
+  }
+  .gate-leaf-right {
+    transform-origin: right center;
+    border-left: 2px solid rgba(120,86,26,0.75);
+    border-radius: 2px 0 0 2px;
+  }
+  /* đinh đồng trên cánh cổng */
+  .leaf-studs {
+    position: absolute;
+    inset: 14px 12px;
+    background-image: radial-gradient(circle at 50% 50%,
+      #ffeaa8 0 1.6px, #cfaa42 2.3px, #7d5c14 3.1px, rgba(0,0,0,0.35) 3.5px, transparent 3.9px);
+    background-size: clamp(19px, 5.4vw, 27px) clamp(26px, 7.6vw, 38px);
+    background-repeat: repeat;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  /* thanh giằng ngang */
+  .leaf-batten {
+    position: absolute;
+    left: 0; right: 0;
+    height: clamp(9px, 2.6vw, 13px);
+    background: linear-gradient(180deg, #c69a44, #8a6522 55%, #4e3510);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,225,150,0.18);
+    pointer-events: none;
+  }
+  .leaf-batten.b1 { top: 24%; }
+  .leaf-batten.b2 { bottom: 24%; }
+  /* vòng khuyên (nắm cửa) */
+  .leaf-ring {
+    position: absolute;
+    top: 50%;
+    width: clamp(20px, 5.6vw, 28px);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    border: clamp(2.5px, 0.7vw, 3.5px) solid #c9a43c;
+    box-shadow:
+      inset 0 0 6px rgba(0,0,0,0.55),
+      0 2px 6px rgba(0,0,0,0.55),
+      0 0 10px rgba(212,175,55,0.18);
+    pointer-events: none;
+  }
+  .gate-leaf-left .leaf-ring { right: clamp(6px, 2vw, 11px); }
+  .gate-leaf-right .leaf-ring { left: clamp(6px, 2vw, 11px); }
+
+  /* ---------- KHÓA CỔNG (trên) ---------- */
+  .gate-door-ui {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 3vw, 16px);
+    padding: 16px 12px;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .gate-scene.opened .gate-door-ui {
+    opacity: 0;
+    transform: scale(0.92);
+    pointer-events: none;
+  }
+
+  .gate-lock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .lock-plate {
+    position: relative;
+    width: clamp(52px, 14vw, 70px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 36% 30%, #fff2c0 0%, #e0c060 22%, #b8912f 52%, #7d5c14 78%, #4e3a0c 100%);
+    box-shadow:
+      0 0 0 2px rgba(60,40,8,0.85),
+      inset 0 2px 4px rgba(255,255,220,0.5),
+      inset 0 -4px 10px rgba(0,0,0,0.55),
+      0 6px 18px rgba(0,0,0,0.6),
+      0 0 22px rgba(212,175,55,0.22);
+    display: grid;
+    place-items: center;
+    animation: lockGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes lockGlow {
+    from { box-shadow: 0 0 0 2px rgba(60,40,8,0.85), inset 0 2px 4px rgba(255,255,220,0.5), inset 0 -4px 10px rgba(0,0,0,0.55), 0 6px 18px rgba(0,0,0,0.6), 0 0 14px rgba(212,175,55,0.16); }
+    to   { box-shadow: 0 0 0 2px rgba(60,40,8,0.85), inset 0 2px 4px rgba(255,255,220,0.5), inset 0 -4px 10px rgba(0,0,0,0.55), 0 6px 18px rgba(0,0,0,0.6), 0 0 28px rgba(212,175,55,0.34); }
+  }
+  /* lỗ khóa */
+  .lock-plate::before {
+    content: '';
+    width: 18%; height: 18%;
+    border-radius: 50%;
+    background: #221705;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,220,140,0.35);
+    margin-top: -4px;
+  }
+  .lock-plate::after {
+    content: '';
+    position: absolute;
+    top: 56%; left: 50%;
+    width: 7%; height: 17%;
+    transform: translateX(-50%);
+    background: #221705;
+    border-radius: 0 0 2px 2px;
+    box-shadow: 0 0 0 1px rgba(255,220,140,0.30);
+  }
+  .lock-caption {
+    font-size: clamp(9px, 2.5vw, 11px);
+    letter-spacing: 0.22em;
+    color: #e8c56a;
+    opacity: 0.85;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.85);
+  }
+
+  /* ---------- THIẾP DÂNG HƯƠNG (dưới khóa) ---------- */
+  .gate-incense {
     position: relative;
     display: inline-flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
-    margin: 10px auto 6px;
-    padding: 11px 24px 12px;
+    gap: 1px;
+    padding: 10px 18px 11px;
     min-height: 50px;
     font-family: inherit;
-    font-size: clamp(12px, 3.6vw, 15px);
-    font-weight: 700;
-    color: #ffe08a;
     cursor: pointer;
+    color: #ffe08a;
     white-space: nowrap;
     background:
-      radial-gradient(ellipse 66% 58% at 50% 16%, rgba(255,150,50,0.30), transparent 72%),
-      linear-gradient(180deg, #a8201a 0%, #8a1410 46%, #5e0705 100%);
+      radial-gradient(ellipse 66% 56% at 50% 14%, rgba(255,150,50,0.30), transparent 72%),
+      linear-gradient(180deg, #a8201a 0%, #8a1410 46%, #5a0604 100%);
     border: 2px solid #d4af37;
     border-radius: 10px;
     box-shadow:
-      0 0 0 1px rgba(0,0,0,0.7),
-      inset 0 0 0 1.5px rgba(255,226,152,0.22),
-      inset 0 0 18px rgba(48,3,2,0.6),
-      0 8px 22px rgba(0,0,0,0.6),
-      0 0 18px rgba(212,175,55,0.15);
+      0 0 0 1px rgba(0,0,0,0.75),
+      inset 0 0 0 1.5px rgba(255,226,152,0.20),
+      inset 0 0 18px rgba(48,3,2,0.55),
+      0 10px 26px rgba(0,0,0,0.65),
+      0 0 18px rgba(212,175,55,0.16);
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.2s, box-shadow 0.3s;
-    z-index: 5;
+    transition: transform 0.18s ease, box-shadow 0.3s ease;
   }
-  .gate-btn-incense:active { transform: scale(0.97); }
-  .gate-btn-incense .line1 { font-size: clamp(12px, 3.4vw, 16px); letter-spacing: 0.04em; }
-  .gate-btn-incense .line2 { font-size: clamp(10px, 2.9vw, 13px); opacity: 0.92; letter-spacing: 0.09em; }
+  .gate-incense:active {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.75), inset 0 0 18px rgba(48,3,2,0.7), 0 4px 14px rgba(0,0,0,0.6);
+  }
+  .gate-incense .ic-1 {
+    font-size: clamp(12px, 3.5vw, 15.5px);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.75);
+  }
+  .gate-incense .ic-2 {
+    font-size: clamp(9.5px, 2.8vw, 11.5px);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    opacity: 0.92;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+  }
+  /* dây treo thiếp */
+  .gate-incense::before {
+    content: '';
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    width: 1.5px; height: 14px;
+    background: linear-gradient(180deg, rgba(201,164,60,0.15), #c9a43c);
+  }
 
-  /* ===== HỘP LỜI KHẤN ===== */
-  .gate-prayer-box {
-    display: none;
-    width: 88%;
-    max-width: 400px;
-    margin: 10px auto 14px;
-    padding: 18px 16px;
-    background: #f6eedc;
-    color: #2c1810;
+  /* ---------- THÔNG ĐIỆP TRONG CỔNG ---------- */
+  .gate-inner-message {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 8px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    transform: scale(0.94);
+    pointer-events: none;
+    transition: opacity 1.1s ease, transform 1.1s ease;
+    background: radial-gradient(ellipse 62% 54% at 50% 52%, rgba(255,170,70,0.07), transparent 72%);
+  }
+  .gate-scene.opened .gate-inner-message {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+    transition-delay: 0.75s;
+  }
+  .message-paper {
+    position: relative;
+    width: 100%;
+    max-width: 330px;
+    padding: 14px 14px 12px;
+    background: linear-gradient(180deg, #faf3e0, #efe4c9);
     border: 2px solid #d4af37;
     border-radius: 10px;
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.55),
+      inset 0 0 0 1px rgba(212,175,55,0.30),
+      0 0 34px rgba(255,170,60,0.10);
+    text-align: center;
+  }
+  .message-paper::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(180,150,60,0.20);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .message-title {
+    font-weight: bold;
+    color: #7a1212;
+    font-size: clamp(12px, 3.4vw, 14px);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .message-body {
+    color: #3d2010;
     font-style: italic;
-    line-height: 1.75;
-    font-size: clamp(13px, 3.6vw, 15px);
-    box-shadow: 0 6px 22px rgba(0,0,0,0.35);
-    position: relative;
-    z-index: 5;
+    line-height: 1.72;
+    font-size: clamp(11.5px, 3.2vw, 13.5px);
   }
-  .gate-prayer-box.active { display: block; animation: fadeInUp 0.6s ease; }
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ===== BA NGỌN NẾN ===== */
-  .gate-candles {
+  .message-candles {
     display: flex;
     justify-content: center;
-    gap: clamp(12px, 4.5vw, 26px);
-    margin: 16px 0 10px;
+    gap: clamp(12px, 4.5vw, 24px);
+    margin: 12px 0 8px;
   }
   .gate-candle {
     position: relative;
-    width: clamp(14px, 4vw, 22px);
-    height: clamp(52px, 15vw, 95px);
+    width: clamp(11px, 3.2vw, 16px);
+    height: clamp(38px, 11vw, 62px);
   }
   .gate-candle .wax {
     position: absolute;
-    inset: 0 0 6px 0;
-    border-radius: 6px 6px 3px 3px;
+    inset: 0 0 5px 0;
+    border-radius: 5px 5px 3px 3px;
     background: linear-gradient(90deg, #d4b896 0%, #fff9e6 30%, #f2dfb9 70%, #c4a67a 100%);
-    box-shadow: inset 0 -8px 12px rgba(150,96,44,0.35), inset 0 2px 3px rgba(255,255,255,0.6);
+    box-shadow: inset 0 -7px 10px rgba(150,96,44,0.35), inset 0 2px 3px rgba(255,255,255,0.6);
   }
   .gate-candle .flame {
     position: absolute;
     left: 50%;
     bottom: calc(100% - 2px);
-    width: clamp(10px, 3.2vw, 17px);
-    height: clamp(20px, 6.5vw, 34px);
+    width: clamp(8px, 2.6vw, 13px);
+    height: clamp(16px, 5.4vw, 27px);
     transform: translateX(-50%);
     transform-origin: bottom center;
     border-radius: 50% 50% 44% 44% / 70% 70% 30% 30%;
-    background: radial-gradient(ellipse 56% 62% at 50% 76%, #fffdf0 0%, #fff0b4 24%, #ffc84e 50%, #ff7d1a 74%, rgba(255,86,0,0.3) 92%, transparent 100%);
-    filter: drop-shadow(0 0 10px rgba(255,160,50,0.95));
+    background: radial-gradient(ellipse 56% 62% at 50% 76%,
+      #fffdf0 0%, #fff0b4 24%, #ffc84e 50%, #ff7d1a 74%, rgba(255,86,0,0.3) 92%, transparent 100%);
+    filter: drop-shadow(0 0 8px rgba(255,160,50,0.9));
     animation: flameDance 1.4s ease-in-out infinite alternate;
   }
   @keyframes flameDance {
@@ -499,33 +677,100 @@
     70% { transform: translateX(-49%) scale(1.04, 0.95) skewX(2deg); }
     100% { transform: translateX(-50%) scale(1, 1.04) skewX(-1deg); }
   }
+  .gate-enter-btn {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px 12px 11px;
+    font-family: inherit;
+    cursor: pointer;
+    color: #ffe08a;
+    background:
+      radial-gradient(ellipse 66% 58% at 50% 16%, rgba(255,150,50,0.28), transparent 72%),
+      linear-gradient(180deg, #a8201a 0%, #8a1410 46%, #5e0705 100%);
+    border: 2px solid #d4af37;
+    border-radius: 9px;
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.7),
+      inset 0 0 0 1.5px rgba(255,226,152,0.20),
+      0 6px 18px rgba(0,0,0,0.5);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.18s ease;
+  }
+  .gate-enter-btn:active { transform: scale(0.97); }
+  .gate-enter-btn .eb-1 {
+    display: block;
+    font-size: clamp(11.5px, 3.3vw, 14px);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .gate-enter-btn .eb-2 {
+    display: block;
+    font-size: clamp(9px, 2.6vw, 10.5px);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    opacity: 0.9;
+    margin-top: 1px;
+  }
 
-  /* ===== ĐỊA CHỈ ===== */
+  /* ---------- HIỆU ỨNG MỞ CỔNG VÀO TRONG ---------- */
+  .gate-scene.opened .gate-leaf-left {
+    transform: rotateY(104deg);
+    box-shadow: inset 0 0 44px rgba(0,0,0,0.75);
+  }
+  .gate-scene.opened .gate-leaf-right {
+    transform: rotateY(-104deg);
+    box-shadow: inset 0 0 44px rgba(0,0,0,0.75);
+  }
+
+  /* ---------- THỀM ĐÁ · ĐỊA CHỈ ---------- */
+  .gate-step {
+    width: 90%;
+    max-width: 500px;
+    height: clamp(16px, 4.2vw, 24px);
+    margin-top: 14px;
+    background: linear-gradient(180deg, #74655a, #4a3d32 45%, #2b221c);
+    border-top: 2px solid rgba(212,175,55,0.40);
+    border-radius: 3px 3px 0 0;
+    box-shadow: 0 -5px 14px rgba(0,0,0,0.40);
+    z-index: 5;
+  }
   .gate-address {
     margin-top: 10px;
-    padding: 8px 12px 18px;
-    font-size: clamp(10px, 2.9vw, 12px);
+    padding: 8px 12px 16px;
+    font-size: clamp(9.5px, 2.8vw, 11.5px);
     color: #d4af37;
-    opacity: 0.72;
+    opacity: 0.68;
     letter-spacing: 0.04em;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
-    z-index: 2;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.85);
+    z-index: 5;
   }
 
-  /* ===== RESPONSIVE ===== */
-  @media (max-height: 640px) {
-    .gate-scene { padding-bottom: 20px; }
-    .gate-lantern { top: 44px; }
-    .gate-couplet-v { top: 80px; padding: 10px 5px; }
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-height: 660px) {
+    .han-ch { font-size: clamp(21px, 5.6vw, 29px); }
+    .phien-ch { font-size: clamp(8.5px, 2.3vw, 11px); }
+    .gate-frame { min-height: clamp(320px, 86vw, 440px); }
+    .gate-scene.opened .gate-frame { min-height: clamp(348px, 100vw, 500px); }
+    .pillar-couplet { padding: 5px 0 6px; }
+    .message-candles { margin: 8px 0 6px; }
   }
   @media (max-width: 360px) {
-    .gate-couplet-v { padding: 10px 5px; gap: 7px; }
-    .couplet-han-v { font-size: 12px; letter-spacing: 0.28em; }
-    .couplet-nom-v { font-size: 8.5px; }
-    .gate-plaque-vn { width: 74%; padding: 10px 10px 9px; }
+    .gate-frame { width: 98%; }
+    .han-ch { font-size: clamp(21px, 6vw, 25px); }
+    .phien-ch { font-size: clamp(8px, 2.4vw, 9.5px); }
+    .pillar-couplet { width: 92%; }
+    .gate-plaque-vn { width: 70%; padding: 9px 10px 8px; }
+    .gate-incense { padding: 9px 12px 10px; }
+    .message-paper { padding: 12px 11px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gate-leaf, .gate-door-ui, .gate-inner-message { transition-duration: 0.35s; }
+    .lock-plate, .gate-candle .flame { animation: none; }
   }
 
-/* Giao diện chính */
+  /* Giao diện chính */
   #mainApp { display: none; max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
   .hoanh-phi {
     background: linear-gradient(180deg, #8f1610 0%, #660b07 55%, #470503 100%);
@@ -629,7 +874,7 @@
 
 <!-- ===== MÀN HÌNH 1: CỔNG TỪ ĐƯỜNG ===== -->
 <div id="gateScreen">
-  <div class="gate-scene">
+  <div class="gate-scene" id="gateScene">
 
     <!-- Mái ngói -->
     <div class="gate-roof-wrap">
@@ -639,83 +884,101 @@
       </div>
     </div>
 
-    <!-- Cột gỗ vân gụ -->
-    <div class="gate-pillar gate-pillar-left"></div>
-    <div class="gate-pillar gate-pillar-right"></div>
-    <!-- Đế cột -->
-    <div class="gate-pillar-base left"></div>
-    <div class="gate-pillar-base right"></div>
-
-    <!-- Câu đối DỌC trái -->
-    <div class="gate-couplet-v left">
-      <div class="couplet-han-v">黃族流芳光祖德</div>
-      <div class="couplet-divider"></div>
-      <div class="couplet-nom-v">Hoàng Tộc Lưu Phương<br>Quang Tổ Đức</div>
-    </div>
-
-    <!-- Câu đối DỌC phải -->
-    <div class="gate-couplet-v right">
-      <div class="couplet-han-v">文孫繼世振家聲</div>
-      <div class="couplet-divider"></div>
-      <div class="couplet-nom-v">Văn Tôn Kế Thế<br>Chấn Gia Thanh</div>
-    </div>
-
-    <!-- Đèn lồng -->
-    <div class="gate-lantern left">
-      <span class="lantern-cord"></span>
-      <div class="lantern-body"><span class="lantern-char">黃</span></div>
-      <span class="lantern-tassel"></span>
-    </div>
-    <div class="gate-lantern right">
-      <span class="lantern-cord"></span>
-      <div class="lantern-body"><span class="lantern-char">文</span></div>
-      <span class="lantern-tassel"></span>
-    </div>
-
     <!-- Hoành phi -->
     <div class="gate-plaque-vn">
-      <div style="font-size: clamp(20px, 6.2vw, 32px); font-weight:bold; letter-spacing:0.30em; color:#ffe08a; text-shadow: 0 1px 0 #8a6414, 0 0 16px rgba(255,178,54,0.65), 0 2px 4px rgba(0,0,0,0.95);">黃 族 祠 堂</div>
-      <div style="font-size: clamp(11px, 3.2vw, 13px); margin-top:5px; color:#ffe9b8; opacity:0.95; letter-spacing:0.09em;">TỪ ĐƯỜNG GIA TỘC HOÀNG VĂN · CHI 2</div>
+      <div style="font-size: clamp(20px, 6.2vw, 32px); font-weight:bold; letter-spacing:0.28em; color:#ffe08a; text-shadow: 0 1px 0 #8a6414, 0 0 16px rgba(255,178,54,0.65), 0 2px 4px rgba(0,0,0,0.95);">黃 族 祠 堂</div>
+      <div style="font-size: clamp(10.5px, 3vw, 12.5px); margin-top:5px; color:#ffe9b8; opacity:0.95; letter-spacing:0.08em;">TỪ ĐƯỜNG GIA TỘC HOÀNG VĂN · CHI 2</div>
     </div>
 
-    <!-- Khói hương -->
-    <div class="gate-smoke" id="gateSmoke">
-      <div class="smoke-puff"></div>
-      <div class="smoke-puff"></div>
-      <div class="smoke-puff"></div>
-    </div>
+    <!-- Khung cổng: trụ trái · hai cánh cửa · trụ phải -->
+    <div class="gate-frame">
 
-    <!-- Nút dâng hương -->
-    <button class="gate-btn-incense" id="btnIncense" onclick="showPrayer()">
-      <span class="line1">🙏 Dâng hương &amp; Khấn nguyện</span>
-      <span class="line2">THÀNH TÂM BÁI TỔ</span>
-    </button>
-
-    <!-- Hộp lời khấn -->
-    <div class="gate-prayer-box" id="prayerBox">
-      <div style="text-align:center; margin-bottom:10px; font-weight:bold; color:#7a1212; font-size:1.05em;">
-        🕯️ LỜI TÁC BẠCH 🕯️
-      </div>
-      "Con cháu họ Hoàng Văn (Chi 2) thành tâm dâng nén tâm hương,<br>
-      kính lạy Thủy tổ cùng các bậc Tiên linh.<br><br>
-      Cúi xin Tổ tiên chứng giám lòng thành,<br>
-      độ trì cho con cháu được thỉnh mở cuốn Gia phả<br>
-      để tường minh cội nguồn, giữ trọn đạo hiếu."
-
-      <!-- Ba ngọn nến -->
-      <div class="gate-candles">
-        <div class="gate-candle"><div class="wax"></div><div class="flame"></div></div>
-        <div class="gate-candle"><div class="wax"></div><div class="flame"></div></div>
-        <div class="gate-candle"><div class="wax"></div><div class="flame"></div></div>
+      <!-- TRỤ TRÁI · chữ Hán khắc dọc, phiên âm nhỏ ngay dưới từng chữ -->
+      <div class="gate-pillar">
+        <div class="pillar-cap"></div>
+        <div class="pillar-couplet" aria-label="Câu đối trái: 黃族流芳光祖德 — Hoàng tộc lưu phương, quang tổ đức">
+          <div class="han-unit"><span class="han-ch">黃</span><span class="phien-ch">Hoàng</span></div>
+          <div class="han-unit"><span class="han-ch">族</span><span class="phien-ch">tộc</span></div>
+          <div class="han-unit"><span class="han-ch">流</span><span class="phien-ch">lưu</span></div>
+          <div class="han-unit"><span class="han-ch">芳</span><span class="phien-ch">phương</span></div>
+          <div class="couplet-bar"></div>
+          <div class="han-unit"><span class="han-ch">光</span><span class="phien-ch">quang</span></div>
+          <div class="han-unit"><span class="han-ch">祖</span><span class="phien-ch">tổ</span></div>
+          <div class="han-unit"><span class="han-ch">德</span><span class="phien-ch">đức</span></div>
+        </div>
+        <div class="pillar-base"></div>
       </div>
 
-      <button class="gate-btn-incense" style="margin-top:12px; width:100%;" onclick="enterApp('full')">
-        <span class="line1">🙏 Thành Tâm Vái Tạ</span>
-        <span class="line2">MỞ GIA PHẢ</span>
-      </button>
+      <!-- CỬA GỖ LIM -->
+      <div class="gate-doors">
+        <div class="gate-leaf gate-leaf-left">
+          <div class="leaf-studs"></div>
+          <div class="leaf-batten b1"></div>
+          <div class="leaf-batten b2"></div>
+          <div class="leaf-ring"></div>
+        </div>
+
+        <div class="gate-leaf gate-leaf-right">
+          <div class="leaf-studs"></div>
+          <div class="leaf-batten b1"></div>
+          <div class="leaf-batten b2"></div>
+          <div class="leaf-ring"></div>
+        </div>
+
+        <!-- KHÓA CỔNG + THIẾP DÂNG HƯƠNG -->
+        <div class="gate-door-ui" id="gateDoorUI">
+          <div class="gate-lock">
+            <div class="lock-plate"></div>
+          </div>
+          <button class="gate-incense" onclick="openGate()">
+            <span class="ic-1">🙏 Dâng hương &amp; Khấn nguyện</span>
+            <span class="ic-2">THÀNH TÂM BÁI TỔ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TRỤ PHẢI · chữ Hán khắc dọc, phiên âm nhỏ ngay dưới từng chữ -->
+      <div class="gate-pillar">
+        <div class="pillar-cap"></div>
+        <div class="pillar-couplet" aria-label="Câu đối phải: 文孫繼世振家聲 — Văn tôn kế thế, chấn gia thanh">
+          <div class="han-unit"><span class="han-ch">文</span><span class="phien-ch">Văn</span></div>
+          <div class="han-unit"><span class="han-ch">孫</span><span class="phien-ch">tôn</span></div>
+          <div class="han-unit"><span class="han-ch">繼</span><span class="phien-ch">kế</span></div>
+          <div class="han-unit"><span class="han-ch">世</span><span class="phien-ch">thế</span></div>
+          <div class="couplet-bar"></div>
+          <div class="han-unit"><span class="han-ch">振</span><span class="phien-ch">chấn</span></div>
+          <div class="han-unit"><span class="han-ch">家</span><span class="phien-ch">gia</span></div>
+          <div class="han-unit"><span class="han-ch">聲</span><span class="phien-ch">thanh</span></div>
+        </div>
+        <div class="pillar-base"></div>
+      </div>
+
+      <!-- THÔNG ĐIỆP TRONG CỔNG -->
+      <div class="gate-inner-message" id="gateInnerMessage">
+        <div class="message-paper">
+          <div class="message-title">🕯️ LỜI TÁC BẠCH 🕯️</div>
+          <div class="message-body">
+            "Con cháu họ Hoàng Văn (Chi 2) thành tâm dâng nén tâm hương,<br>
+            kính lạy Thủy tổ cùng các bậc Tiên linh.<br>
+            Cúi xin Tổ tiên chứng giám lòng thành,<br>
+            độ trì cho con cháu thỉnh mở cuốn Gia phả,<br>
+            để tường minh cội nguồn, giữ trọn đạo hiếu."
+          </div>
+          <div class="message-candles">
+            <div class="gate-candle"><div class="wax"></div><div class="flame"></div></div>
+            <div class="gate-candle"><div class="wax"></div><div class="flame"></div></div>
+            <div class="gate-candle"><div class="wax"></div><div class="flame"></div></div>
+          </div>
+          <button class="gate-enter-btn" onclick="enterApp('full')">
+            <span class="eb-1">🙏 Thành Tâm Vái Tạ</span>
+            <span class="eb-2">MỞ GIA PHẢ</span>
+          </button>
+        </div>
+      </div>
+
     </div>
 
-    <!-- Bậc thềm đá -->
+    <!-- Thềm đá -->
     <div class="gate-step"></div>
 
     <!-- Địa chỉ -->
@@ -927,14 +1190,20 @@ function openGateScreen() {
   document.getElementById("gateScreen").style.display = "flex";
 }
 
-function showPrayer() {
-  document.getElementById("btnIncense").style.display = "none";
-  var box = document.getElementById("prayerBox");
-  box.classList.add("active");
-  document.getElementById("gateSmoke").classList.add("active");
+/* ===== MỞ CỔNG TỪ ĐƯỜNG ===== */
+function openGate() {
+  var scene = document.getElementById("gateScene");
+  if (scene.classList.contains("opened")) return;
+  scene.classList.add("opened");
+  // Hiện thông điệp sau khi cổng mở
   setTimeout(function() {
-    box.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, 300);
+    document.getElementById("gateInnerMessage").classList.add("active");
+  }, 400);
+  // Cuộn xuống để thấy thông điệp trên mobile
+  setTimeout(function() {
+    var msg = document.getElementById("gateInnerMessage");
+    if (msg) msg.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 900);
 }
 
 function enterApp(mode) {
