@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#7a1212">
 <link rel="apple-touch-icon" href="./logo_hoangtoc.jpg">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Từ Đường Gia Tộc Hoàng Văn · Chi 2</title>
 <style>
   #treeSvg {
@@ -65,6 +65,72 @@
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
+  }
+
+  /* ===== CHẾ ĐỘ TOÀN MÀN HÌNH ĐIỆN THOẠI ===== */
+  #gateScreen.gate-fullscreen {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    justify-content: center;
+  }
+  #gateScreen.gate-fullscreen.gate-need-scroll {
+    overflow-y: auto;
+    justify-content: flex-start;
+  }
+  #gateScreen.gate-fullscreen .gate-scene {
+    height: auto;
+    min-height: 0;
+    max-width: 100%;
+    justify-content: center;
+    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    transform: scale(var(--gate-fit, 1));
+    transform-origin: center center;
+    transition: transform 0.32s ease;
+  }
+  #gateScreen.gate-fullscreen .gate-scene .gate-address { display: none; }
+  /* trong chế độ toàn màn hình, gộp khoảng trống cho gọn */
+  #gateScreen.gate-fullscreen .gate-frame { min-height: clamp(300px, 80vw, 430px); }
+  #gateScreen.gate-fullscreen .gate-scene.opened .gate-frame { min-height: clamp(326px, 90vw, 478px); }
+
+  /* nút bật / tắt toàn màn hình */
+  .gate-fs-toggle {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    z-index: 130;
+    width: clamp(34px, 9vw, 40px);
+    height: clamp(34px, 9vw, 40px);
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-family: inherit;
+    font-size: clamp(15px, 4vw, 18px);
+    line-height: 1;
+    color: #f0d27c;
+    cursor: pointer;
+    background:
+      radial-gradient(circle at 50% 32%, rgba(255,150,50,0.22), transparent 70%),
+      linear-gradient(180deg, rgba(120,16,12,0.88), rgba(70,6,4,0.92));
+    border: 1.5px solid rgba(212,175,55,0.62);
+    border-radius: 50%;
+    box-shadow:
+      0 4px 14px rgba(0,0,0,0.55),
+      inset 0 0 0 1px rgba(255,226,152,0.16);
+    opacity: 0.62;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.25s ease, transform 0.18s ease;
+  }
+  .gate-fs-toggle.on { opacity: 0.95; border-color: rgba(255,214,120,0.9); }
+  .gate-fs-toggle:active { transform: scale(0.92); }
+  .gate-fs-toggle:focus-visible {
+    outline: 2px solid rgba(255,214,120,0.95);
+    outline-offset: 3px;
+    opacity: 1;
   }
 
   .gate-scene {
@@ -874,6 +940,13 @@
 
 <!-- ===== MÀN HÌNH 1: CỔNG TỪ ĐƯỜNG ===== -->
 <div id="gateScreen">
+
+  <!-- Nút phóng toàn màn hình (điện thoại) -->
+  <button class="gate-fs-toggle" id="gateFsToggle" onclick="toggleGateFullscreen()"
+          aria-label="Bật hoặc tắt cổng toàn màn hình" title="Toàn màn hình">
+    <span id="gateFsIcon">⛶</span>
+  </button>
+
   <div class="gate-scene" id="gateScene">
 
     <!-- Mái ngói -->
@@ -1188,7 +1261,97 @@ function getVal(obj, ...keys) {
 function openGateScreen() {
   document.getElementById("modeScreen").style.display = "none";
   document.getElementById("gateScreen").style.display = "flex";
+  restoreGateFullscreen();
 }
+
+/* ===== CỔNG TOÀN MÀN HÌNH ĐIỆN THOẠI ===== */
+function gateIsFullscreen() {
+  var g = document.getElementById("gateScreen");
+  return !!(g && g.classList.contains("gate-fullscreen"));
+}
+
+/* Thu nhỏ / phóng vừa khít để cả cổng nằm gọn trong màn hình */
+function fitGateToViewport() {
+  var screen = document.getElementById("gateScreen");
+  var scene = document.getElementById("gateScene");
+  if (!screen || !scene) return;
+
+  scene.style.removeProperty("--gate-fit");
+  screen.classList.remove("gate-need-scroll");
+
+  if (!gateIsFullscreen()) return;
+
+  // Đo chiều cao thật của cổng (đã bỏ scale) so với chiều cao màn hình
+  var avail = screen.clientHeight - parseFloat(getComputedStyle(scene).paddingTop || 0)
+              - parseFloat(getComputedStyle(scene).paddingBottom || 0);
+  var need = scene.scrollHeight;
+
+  if (!avail || !need) return;
+
+  if (need > avail + 1) {
+    var k = Math.max(0.62, Math.min(1, avail / need));
+    scene.style.setProperty("--gate-fit", k.toFixed(4));
+    // Nếu phải thu quá nhiều (màn hình quá thấp) thì cho cuộn dọc
+    if (k <= 0.64) screen.classList.add("gate-need-scroll");
+  }
+}
+
+function applyGateFullscreen(on) {
+  var screen = document.getElementById("gateScreen");
+  var btn = document.getElementById("gateFsToggle");
+  var icon = document.getElementById("gateFsIcon");
+  if (!screen) return;
+
+  screen.classList.toggle("gate-fullscreen", !!on);
+  if (btn) {
+    btn.classList.toggle("on", !!on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  if (icon) icon.textContent = on ? "⤡" : "⛶";
+
+  try { localStorage.setItem("GATE_FULLSCREEN", on ? "1" : "0"); } catch (e) {}
+
+  // Đợi trình duyệt tính lại bố cục rồi mới đo
+  requestAnimationFrame(function () {
+    fitGateToViewport();
+    setTimeout(fitGateToViewport, 260);
+  });
+}
+
+function toggleGateFullscreen() {
+  var turnOn = !gateIsFullscreen();
+  applyGateFullscreen(turnOn);
+
+  // Trên điện thoại: xin vào toàn màn hình thật (ẩn thanh địa chỉ) nếu máy hỗ trợ
+  var screenEl = document.getElementById("gateScreen");
+  try {
+    if (turnOn && screenEl.requestFullscreen) {
+      screenEl.requestFullscreen({ navigationUI: "hide" }).catch(function () {});
+    } else if (!turnOn && document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(function () {});
+    }
+  } catch (e) {}
+}
+
+function restoreGateFullscreen() {
+  var saved = null;
+  try { saved = localStorage.getItem("GATE_FULLSCREEN"); } catch (e) {}
+  // Màn hình điện thoại: lần đầu mở thì mặc định bật cho gọn
+  var small = window.matchMedia("(max-width: 480px)").matches;
+  var on = (saved === "1") || (saved === null && small);
+  applyGateFullscreen(on);
+}
+
+// Đo lại khi xoay máy / đổi kích thước / thanh địa chỉ co giãn
+window.addEventListener("resize", function () {
+  if (gateIsFullscreen()) requestAnimationFrame(fitGateToViewport);
+});
+window.addEventListener("orientationchange", function () {
+  setTimeout(function () { if (gateIsFullscreen()) fitGateToViewport(); }, 320);
+});
+document.addEventListener("fullscreenchange", function () {
+  setTimeout(function () { if (gateIsFullscreen()) fitGateToViewport(); }, 220);
+});
 
 /* ===== MỞ CỔNG TỪ ĐƯỜNG ===== */
 function openGate() {
@@ -1199,15 +1362,25 @@ function openGate() {
   setTimeout(function() {
     document.getElementById("gateInnerMessage").classList.add("active");
   }, 400);
+  // Khung cổng cao lên sau khi mở -> đo lại cho vừa màn hình
+  if (typeof gateIsFullscreen === "function" && gateIsFullscreen()) {
+    setTimeout(fitGateToViewport, 480);
+    setTimeout(fitGateToViewport, 1900);
+  }
   // Cuộn xuống để thấy thông điệp trên mobile
   setTimeout(function() {
     var msg = document.getElementById("gateInnerMessage");
-    if (msg) msg.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (msg && !gateIsFullscreen()) msg.scrollIntoView({ behavior: "smooth", block: "center" });
   }, 900);
 }
 
 function enterApp(mode) {
   appMode = mode;
+  if (typeof gateIsFullscreen === "function" && gateIsFullscreen()) {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
+    } catch (e) {}
+  }
   document.getElementById("modeScreen").style.display = "none";
   document.getElementById("gateScreen").style.display = "none";
   document.getElementById("mainApp").style.display = "block";
