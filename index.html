@@ -2202,7 +2202,7 @@ async function guiDeXuatTrucTuyen() {
     return;
   }
 
-  // 1. Tạo cấu trúc JSON đúng chuẩn file dữ liệu của bạn
+  // 1. Tạo cấu trúc JSON đúng chuẩn file dữ liệu trên GitHub
   const memberId = reqTypeEl.value === "edit" ? parseIdValue(editSelectEl.value) : null;
   const chaId = fatherEl ? parseIdValue(fatherEl.value) : null;
   const meId = motherEl ? parseIdValue(motherEl.value) : null;
@@ -2220,16 +2220,15 @@ async function guiDeXuatTrucTuyen() {
     "ghi_chú": ghiChu
   };
 
-  // 1. Tham số số "2" giúp tự động xuống dòng và thụt lề 2 dấu cách cho mỗi trường thông tin
-  const jsonMultiLine = JSON.stringify(jsonMember, null, 2) + ",";
+  // Định dạng xuống dòng đẹp mắt, kèm dấu phẩy cuối để copy dán thẳng vào file JSON
+  const jsonFormatted = JSON.stringify(jsonMember, null, 2) + ",";
 
+  // Hiển thị đoạn mã JSON ra khung xem trước bên dưới nút bấm
   const previewEl = document.getElementById("proposalPreview");
   if (previewEl) {
     previewEl.style.display = "block";
-    // 2. Ép khung hiển thị giữ nguyên định dạng xuống dòng (không tự động dồn thành 1 hàng ngang)
-    previewEl.style.whiteSpace = "pre-wrap"; 
-    // 3. Ký tự "\n" tạo xuống dòng ngay sau dòng tiêu đề chú thích
-    previewEl.textContent = "// Mã đề xuất :\n" + jsonMultiLine;
+    previewEl.style.whiteSpace = "pre-wrap";
+    previewEl.textContent = "// Mã JSON đề xuất (Admin copy dán vào GitHub):\n" + jsonFormatted;
   }
 
   // 2. Đóng gói dữ liệu gửi sang Google Sheets
@@ -2250,7 +2249,7 @@ async function guiDeXuatTrucTuyen() {
     ngayGio: ngayGio,
     nguoiGui: nguoiGui,
     ghiChu: ghiChu,
-    jsonChuan: jsonSingleLine // Dữ liệu này sẽ ghi vào cột O (ngay bên cạnh cột Ghi chú)
+    jsonChuan: jsonFormatted // Lưu nguyên bản xuống dòng vào cột riêng biệt trên Google Sheet
   };
 
   const btnGui = document.getElementById("btnGuiTrucTuyen");
