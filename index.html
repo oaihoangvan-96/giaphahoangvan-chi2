@@ -8,6 +8,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Từ Đường Gia Tộc Hoàng Văn · Chi 2</title>
 <style>
+  #treeSvg {
+    touch-action: none; /* Chặn cuộn trang web khi đang dùng 2 ngón tay zoom sơ đồ */
+  }
+
   :root {
     --gold: #d4af37;
     --gold-light: #ffe08a;
@@ -810,6 +814,88 @@ function zoomTree(delta) {
     vp.setAttribute("transform", `translate(${panX},${panY}) scale(${scale})`);
   }
 }
+
+// --- BỔ SUNG KÉO 1 NGÓN & THU PHÓNG 2 NGÓN TAY (NẰM BÊN NGOÀI) ---
+(function () {
+  const svg = document.getElementById("treeSvg");
+  if (!svg) return;
+
+  let isTouchDragging = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let initialPinchDist = null;
+  let initialScale = 1;
+
+  function updateViewport() {
+    const vp = document.getElementById("treeViewport");
+    if (vp) {
+      vp.setAttribute("transform", `translate(${panX},${panY}) scale(${scale})`);
+    }
+  }
+
+  function getTouchDistance(t) {
+    const dx = t[0].clientX - t[1].clientX;
+    const dy = t[0].clientY - t[1].clientY;
+    return Math.hypot(dx, dy);
+  }
+
+  function getTouchCenter(t) {
+    return {
+      x: (t[0].clientX + t[1].clientX) / 2,
+      y: (t[0].clientY + t[1].clientY) / 2
+    };
+  }
+
+  svg.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) {
+      isTouchDragging = true;
+      touchStartX = e.touches[0].clientX - panX;
+      touchStartY = e.touches[0].clientY - panY;
+    } else if (e.touches.length === 2) {
+      isTouchDragging = false;
+      initialPinchDist = getTouchDistance(e.touches);
+      initialScale = scale;
+    }
+  }, { passive: true });
+
+  svg.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 1 && isTouchDragging) {
+      e.preventDefault();
+      panX = e.touches[0].clientX - touchStartX;
+      panY = e.touches[0].clientY - touchStartY;
+      updateViewport();
+    } else if (e.touches.length === 2 && initialPinchDist) {
+      e.preventDefault();
+      const currentDist = getTouchDistance(e.touches);
+      const newScale = Math.min(Math.max(0.15, initialScale * (currentDist / initialPinchDist)), 2.5);
+
+      // Thu phóng đúng tâm điểm giữa 2 ngón tay
+      const rect = svg.getBoundingClientRect();
+      const center = getTouchCenter(e.touches);
+      const originX = center.x - rect.left;
+      const originY = center.y - rect.top;
+
+      panX = originX - (originX - panX) * (newScale / scale);
+      panY = originY - (originY - panY) * (newScale / scale);
+      scale = newScale;
+
+      updateViewport();
+    }
+  }, { passive: false });
+
+  svg.addEventListener("touchend", (e) => {
+    if (e.touches.length < 2) {
+      initialPinchDist = null;
+    }
+    if (e.touches.length === 1) {
+      isTouchDragging = true;
+      touchStartX = e.touches[0].clientX - panX;
+      touchStartY = e.touches[0].clientY - panY;
+    } else if (e.touches.length === 0) {
+      isTouchDragging = false;
+    }
+  });
+})();
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
