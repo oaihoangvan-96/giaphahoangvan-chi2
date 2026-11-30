@@ -2228,7 +2228,7 @@ async function guiDeXuatTrucTuyen() {
   if (previewEl) {
     previewEl.style.display = "block";
     previewEl.style.whiteSpace = "pre-wrap";
-    previewEl.textContent = "// Mã JSON đề xuất (Admin copy dán vào GitHub):\n" + jsonFormatted;
+    previewEl.textContent = "// Mã đề xuất :\n" + jsonFormatted;
   }
 
   // 2. Đóng gói dữ liệu gửi sang Google Sheets
@@ -2264,7 +2264,7 @@ async function guiDeXuatTrucTuyen() {
       body: JSON.stringify(payload)
     });
 
-    alert("✅ Đã gửi thành công lên Google Sheets và xuất mã JSON bên dưới!");
+    alert("✅ Đã gửi thành công và mã đề xuất bên dưới!");
     document.getElementById("fName").value = "";
     document.getElementById("fSpouse").value = "";
     document.getElementById("fBirth").value = "";
