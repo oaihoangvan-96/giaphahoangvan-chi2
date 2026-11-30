@@ -1223,7 +1223,8 @@
         <textarea id="fNote" rows="3"></textarea>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-        <button type="button" id="btnGuiTrucTuyen" class="btn-main" style="flex:1; margin-top:0; background-color: #16a34a; border-color: #16a34a;" onclick="guiDeXuatTrucTuyen()">🚀 Gửi đề xuất trực tuyến</button>
+        <!-- <button type="button" id="btnGuiTrucTuyen" class="btn-main" style="flex:1; margin-top:0; background-color: #16a34a; border-color: #16a34a;" onclick="guiDeXuatTrucTuyen()">🚀 Gửi đề xuất trực tuyến</button> -->
+        <button id="btnSubmitOnline" onclick="submitProposalToGitHub()">🚀 Gửi đề xuất trực tuyến</button>
         <button type="button" class="btn-main" style="flex:1; margin-top:0;" onclick="generateProposal(true)">⬇️ Tải file JSON đề xuất</button>
         <button type="button" class="btn-main btn-sub" style="flex:1; margin-top:0;" onclick="generateProposal(false)">📋 Copy nội dung gửi Zalo</button>
       </div>
@@ -2280,7 +2281,7 @@ async function guiDeXuatTrucTuyen() {
 </script>
 <script>
 async function submitProposalToGitHub() {
-  const WORKER_URL = "https://giapha-pr-bot.oaihv96.workers.dev"; // Thay bằng link Worker của bạn
+  const WORKER_URL = "https://giapha-pr-bot.oaihv96.workers.dev "; // Thay bằng link Worker của bạn
 
   // Lấy dữ liệu từ form trên trang web (bạn khớp lại ID các thẻ input cho đúng với HTML hiện tại)
   const mode = document.querySelector('input[name="proposalType"]:checked')?.value || "add"; // 'add' hoặc 'edit'
