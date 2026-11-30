@@ -2281,33 +2281,32 @@ async function guiDeXuatTrucTuyen() {
 </script>
 <script>
 async function submitProposalToGitHub() {
-  const WORKER_URL = "https://giapha-pr-bot.oaihv96.workers.dev "; // Thay bằng link Worker của bạn
+  const WORKER_URL = "https://giapha-pr-bot.oaihv96.workers.dev";
 
-  // Lấy dữ liệu từ form trên trang web (bạn khớp lại ID các thẻ input cho đúng với HTML hiện tại)
-  const mode = document.querySelector('input[name="proposalType"]:checked')?.value || "add"; // 'add' hoặc 'edit'
-  const senderInfo = document.getElementById("senderInfo").value.trim();
-  const fullName = document.getElementById("memberName").value.trim();
-
-  if (!fullName || !senderInfo) {
+  const name = document.getElementById("fName").value.trim();
+  const senderInfo = document.getElementById("fSender").value.trim();
+  if (!name || !senderInfo) {
     alert("⚠️ Vui lòng nhập đầy đủ Họ tên thành viên và Thông tin người gửi!");
     return;
   }
 
+  const isEdit = document.getElementById("reqType").value === "edit";
+  const mode = isEdit ? "edit" : "add";
+
   const memberData = {
-    id: mode === "edit" ? document.getElementById("existingMemberId").value : null,
-    name: fullName,
-    generation: Number(document.getElementById("generation").value),
-    gender: document.querySelector('input[name="gender"]:checked')?.value,
-    branch: document.getElementById("branch").value.trim(),
-    fatherName: document.getElementById("fatherName").value.trim(),
-    motherName: document.getElementById("motherName").value.trim(),
-    spouse: document.getElementById("spouse").value.trim(),
-    birthYear: document.getElementById("birthYear").value.trim(),
-    deathAnniversary: document.getElementById("deathAnniversary").value.trim(),
-    note: document.getElementById("note").value.trim()
+    "id": isEdit ? document.getElementById("editMemberSelect").value : null,
+    "họ_tên": name,
+    "đời_thứ": Number(document.getElementById("fGen").value),
+    "giới_tính": document.getElementById("fGender").value,
+    "cha_id": document.getElementById("fFather").value || null,
+    "mẹ_id": document.getElementById("fMother").value || null,
+    "ngành_nhánh": document.getElementById("fBranch").value.trim() || null,
+    "vợ_chồng": document.getElementById("fSpouse").value.trim() || null,
+    "năm_sinh": document.getElementById("fBirth").value.trim() || null,
+    "ngày_giỗ_âm": document.getElementById("fDeath").value.trim() || null,
+    "ghi_chú": document.getElementById("fNote").value.trim() || null
   };
 
-  // Hiển thị trạng thái đang gửi
   const submitBtn = document.getElementById("btnSubmitOnline");
   const originalText = submitBtn.innerText;
   submitBtn.disabled = true;
@@ -2323,12 +2322,16 @@ async function submitProposalToGitHub() {
     const result = await response.json();
     if (result.success) {
       alert("✅ Đã gửi đề xuất thành công! Quản trị viên sẽ kiểm tra và duyệt cập nhật lên cây phả hệ.");
-      // Reset form nếu cần
+      const pre = document.getElementById("proposalPreview");
+      if (pre) {
+        pre.style.display = "block";
+        pre.textContent = JSON.stringify({ trang_thai: "Đã gửi lên hệ thống chờ duyệt", nguoi_gui: senderInfo, du_lieu: memberData }, null, 2);
+      }
     } else {
       throw new Error(result.error);
     }
   } catch (error) {
-    alert("❌ Có lỗi xảy ra khi gửi trực tuyến: " + error.message + "\nBạn có thể dùng nút Tải file hoặc Copy gửi Zalo.");
+    alert("❌ Có lỗi xảy ra khi gửi trực tuyến: " + error.message + "\nBạn có thể dùng nút Tải file JSON hoặc Copy gửi Zalo.");
   } finally {
     submitBtn.disabled = false;
     submitBtn.innerText = originalText;
