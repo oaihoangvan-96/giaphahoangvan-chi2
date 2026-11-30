@@ -2220,14 +2220,16 @@ async function guiDeXuatTrucTuyen() {
     "ghi_chú": ghiChu
   };
 
-  // Chuỗi JSON 1 dòng kèm dấu phẩy cuối (để lưu gọn vào 1 ô Sheet và copy dán thẳng vào mảng dữ liệu)
-  const jsonSingleLine = JSON.stringify(jsonMember, null, 1).replace(/\n\s*/g, " ") + ",";
+  // 1. Tham số số "2" giúp tự động xuống dòng và thụt lề 2 dấu cách cho mỗi trường thông tin
+  const jsonMultiLine = JSON.stringify(jsonMember, null, 2) + ",";
 
-  // Hiển thị đoạn mã JSON ra khung xem trước bên dưới nút bấm
   const previewEl = document.getElementById("proposalPreview");
   if (previewEl) {
     previewEl.style.display = "block";
-    previewEl.textContent = "// Mã JSON đề xuất (Admin copy dán vào GitHub):\n" + jsonSingleLine;
+    // 2. Ép khung hiển thị giữ nguyên định dạng xuống dòng (không tự động dồn thành 1 hàng ngang)
+    previewEl.style.whiteSpace = "pre-wrap"; 
+    // 3. Ký tự "\n" tạo xuống dòng ngay sau dòng tiêu đề chú thích
+    previewEl.textContent = "// Mã đề xuất :\n" + jsonMultiLine;
   }
 
   // 2. Đóng gói dữ liệu gửi sang Google Sheets
