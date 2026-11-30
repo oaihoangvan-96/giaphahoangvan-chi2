@@ -428,6 +428,9 @@ function processLoadedData(data) {
 
   buildStats();
   populateSelectors();
+
+  // Thêm dòng này (thay đúng ID của thẻ select lọc đời trong code của bạn)
+  document.getElementById("ID_CUA_SELECT_DOI").value = "0"; 
   renderQuickSearch();
   buildMemorialRecords();
   renderMemorialList();
