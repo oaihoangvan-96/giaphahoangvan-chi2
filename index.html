@@ -2211,26 +2211,21 @@ async function guiDeXuatTrucTuyen() {
   btnGui.innerText = "⏳ Đang gửi dữ liệu...";
 
   try {
-    const response = await fetch(SCRIPT_URL, {
+    await fetch(SCRIPT_URL, {
       method: "POST",
+      mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     });
 
-    const result = await response.json();
-    if (result.status === "success") {
-      alert("✅ Đã gửi đề xuất thành công! Quản trị viên sẽ kiểm duyệt và cập nhật lên gia phả.");
-      // Xóa trắng các ô vừa nhập để tránh gửi trùng
-      document.getElementById("fName").value = "";
-      document.getElementById("fSpouse").value = "";
-      document.getElementById("fBirth").value = "";
-      document.getElementById("fDeath").value = "";
-      document.getElementById("fNote").value = "";
-    } else {
-      throw new Error(result.message);
-    }
+    alert("✅ Đã gửi đề xuất thành công! Quản trị viên sẽ kiểm duyệt và cập nhật lên gia phả.");
+    document.getElementById("fName").value = "";
+    document.getElementById("fSpouse").value = "";
+    document.getElementById("fBirth").value = "";
+    document.getElementById("fDeath").value = "";
+    document.getElementById("fNote").value = "";
   } catch (error) {
-    alert("❌ Có lỗi kết nối khi gửi trực tuyến. Bạn vui lòng bấm nút 'Copy nội dung gửi Zalo' bên cạnh nhé!");
+    alert("❌ Lỗi kết nối mạng: " + error.message);
     console.error(error);
   } finally {
     btnGui.disabled = false;
