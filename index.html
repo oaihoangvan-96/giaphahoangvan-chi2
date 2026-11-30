@@ -2174,6 +2174,12 @@ initData();
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAQk3r3f7uVyeuMPv1jbv4vIfwbvBiPTw7Naj4_gbbQDNsvvO6eeloscURgs6sX48/exec";
 
+// Hàm hỗ trợ chuyển đổi ID sang dạng số (hoặc trả về null nếu trống)
+function parseIdValue(val) {
+  if (!val || val === "") return null;
+  return !isNaN(val) ? Number(val) : val;
+}
+
 async function guiDeXuatTrucTuyen() {
   const reqTypeEl = document.getElementById("reqType");
   const editSelectEl = document.getElementById("editMemberSelect");
@@ -2196,27 +2202,32 @@ async function guiDeXuatTrucTuyen() {
     return;
   }
 
-  // 1. Tạo cấu trúc JSON chuẩn để Admin copy dán vào file dữ liệu trên GitHub
-  const jsonMember = {
-    id: reqTypeEl.value === "edit" ? (editSelectEl.value || "") : ("HV_" + Date.now()),
-    name: hoTen,
-    gen: Number(doiThu),
-    gender: gioiTinh,
-    branch: nganhNhanh,
-    fatherId: fatherEl ? fatherEl.value : "",
-    motherId: motherEl ? motherEl.value : "",
-    spouse: voChong,
-    birth: namSinh,
-    death: ngayGio,
-    note: ghiChu
-  };
-  const jsonString = JSON.stringify(jsonMember, null, 2);
+  // 1. Tạo cấu trúc JSON đúng chuẩn file dữ liệu của bạn
+  const memberId = reqTypeEl.value === "edit" ? parseIdValue(editSelectEl.value) : null;
+  const chaId = fatherEl ? parseIdValue(fatherEl.value) : null;
+  const meId = motherEl ? parseIdValue(motherEl.value) : null;
 
-  // Hiển thị luôn đoạn mã JSON ra khung xem trước bên dưới nút bấm
+  const jsonMember = {
+    "id": memberId,
+    "họ_tên": hoTen,
+    "đời_thứ": Number(doiThu),
+    "giới_tính": gioiTinh,
+    "cha_id": chaId,
+    "mẹ_id": meId,
+    "vợ_chồng": voChong,
+    "năm_sinh": namSinh,
+    "ngày_giỗ_âm": ngayGio,
+    "ghi_chú": ghiChu
+  };
+
+  // Chuỗi JSON 1 dòng kèm dấu phẩy cuối (để lưu gọn vào 1 ô Sheet và copy dán thẳng vào mảng dữ liệu)
+  const jsonSingleLine = JSON.stringify(jsonMember, null, 1).replace(/\n\s*/g, " ") + ",";
+
+  // Hiển thị đoạn mã JSON ra khung xem trước bên dưới nút bấm
   const previewEl = document.getElementById("proposalPreview");
   if (previewEl) {
     previewEl.style.display = "block";
-    previewEl.textContent = "// Mã JSON đề xuất (Admin copy dán vào GitHub):\n" + jsonString;
+    previewEl.textContent = "// Mã JSON đề xuất (Admin copy dán vào GitHub):\n" + jsonSingleLine;
   }
 
   // 2. Đóng gói dữ liệu gửi sang Google Sheets
@@ -2225,7 +2236,7 @@ async function guiDeXuatTrucTuyen() {
 
   const payload = {
     loaiDeXuat: reqTypeEl.value === "add" ? "Thêm mới" : "Cập nhật/Sửa",
-    idCu: jsonMember.id,
+    idCu: memberId || "",
     hoTen: hoTen,
     doiThu: doiThu,
     gioiTinh: gioiTinh,
@@ -2237,7 +2248,7 @@ async function guiDeXuatTrucTuyen() {
     ngayGio: ngayGio,
     nguoiGui: nguoiGui,
     ghiChu: ghiChu,
-    jsonChuan: JSON.stringify(jsonMember) // Gửi kèm JSON gọn vào cột O
+    jsonChuan: jsonSingleLine // Dữ liệu này sẽ ghi vào cột O (ngay bên cạnh cột Ghi chú)
   };
 
   const btnGui = document.getElementById("btnGuiTrucTuyen");
