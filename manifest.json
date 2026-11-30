@@ -1,0 +1,17 @@
+{
+  "name": "Gia Phả Hoàng Văn - Chi 2",
+  "short_name": "Gia Phả Hoàng Văn",
+  "description": "Cuốn gia phả điện tử dòng họ Hoàng Văn Chi 2 - Hưng Yên",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdf8f2",
+  "theme_color": "#7a1212",
+  "icons": [
+    {
+      "src": "./logo_hoangtoc.jpg",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

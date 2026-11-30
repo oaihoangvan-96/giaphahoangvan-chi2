@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#7a1212">
+<link rel="apple-touch-icon" href="./logo_hoangtoc.jpg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Từ Đường Gia Tộc Hoàng Văn · Chi 2</title>
@@ -1017,6 +1020,13 @@ function generateProposal(downloadFile) {
 }
 
 initData();
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('Đã kích hoạt chế độ ứng dụng PWA'))
+        .catch((err) => console.log('Lỗi PWA:', err));
+    });
+  }
 </script>
 </body>
 </html>
