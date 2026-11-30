@@ -77,7 +77,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 0 0 26px 0;
+    padding: clamp(10px, 3vw, 22px) 0 22px 0;
     box-sizing: border-box;
     background:
       radial-gradient(ellipse 78% 34% at 50% 0%, rgba(255,140,40,0.10), transparent 62%),
@@ -107,7 +107,7 @@
   .gate-roof {
     position: relative;
     width: 100%;
-    height: clamp(46px, 11.5vw, 70px);
+    height: clamp(42px, 10.5vw, 62px);
     background:
       repeating-linear-gradient(90deg,
         rgba(0,0,0,0.22) 0 1px,
@@ -137,10 +137,10 @@
   /* ---------- HOÀNH PHI ---------- */
   .gate-plaque-vn {
     position: relative;
-    width: 74%;
+    width: 76%;
     max-width: 330px;
-    margin: 16px auto 12px;
-    padding: 12px 14px 10px;
+    margin: 10px auto 8px;
+    padding: 10px 14px 9px;
     background:
       radial-gradient(ellipse 70% 55% at 50% 28%, rgba(255,150,50,0.18), transparent 72%),
       linear-gradient(155deg, #b8241a, #96130d 42%, #660806 100%);
@@ -171,23 +171,23 @@
     align-items: stretch;
     justify-content: center;
     margin: 6px auto 0;
-    min-height: clamp(348px, 92vw, 500px);
+    min-height: clamp(286px, 74vw, 404px);
     transition: min-height 0.9s ease;
     z-index: 5;
   }
-  .gate-scene.opened .gate-frame { min-height: clamp(378px, 108vw, 566px); }
+  .gate-scene.opened .gate-frame { min-height: clamp(312px, 84vw, 452px); }
 
   /* ---------- TRỤ CỔNG GỖ LIM + CÂU ĐỐI KHẮC ---------- */
   .gate-pillar {
     position: relative;
-    width: clamp(72px, 20vw, 104px);
+    width: clamp(50px, 13.5vw, 72px);
     flex-shrink: 0;
     /* xếp dọc: chữ Hán ở trên · phiên âm ở dưới */
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: clamp(16px, 4.4vw, 26px) 0 clamp(18px, 4.8vw, 28px);
+    padding: clamp(12px, 3.4vw, 20px) 0 clamp(12px, 3.4vw, 20px);
     border-radius: 4px 4px 0 0;
     background:
       /* vân gỗ dọc mảnh (lim) */
@@ -252,7 +252,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: clamp(6px, 1.8vw, 10px) 0 clamp(6px, 1.8vw, 10px);
+    padding: clamp(5px, 1.5vw, 8px) 0 clamp(5px, 1.5vw, 8px);
     border-radius: 3px;
     background:
       linear-gradient(180deg,
@@ -283,7 +283,7 @@
   .han-ch {
     display: block;
     font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
-    font-size: clamp(24px, 6.4vw, 34px);
+    font-size: clamp(19px, 5.1vw, 26px);
     font-weight: 700;
     line-height: 1;
     color: #f2d580;
@@ -300,7 +300,7 @@
     display: block;
     font-family: Georgia, "Times New Roman", serif;
     font-style: italic;
-    font-size: clamp(9px, 2.5vw, 12px);
+    font-size: clamp(7.5px, 2vw, 9.5px);
     font-weight: 400;
     line-height: 1.1;
     color: #e2c489;
@@ -315,7 +315,7 @@
   .couplet-bar {
     width: 64%;
     height: 1px;
-    margin: clamp(3px, 1.1vw, 6px) 0;
+    margin: clamp(2px, 0.9vw, 5px) 0;
     background: linear-gradient(90deg, transparent, rgba(201,164,60,0.60), transparent);
     opacity: 0.75;
   }
@@ -728,8 +728,8 @@
   .gate-step {
     width: 90%;
     max-width: 500px;
-    height: clamp(16px, 4.2vw, 24px);
-    margin-top: 14px;
+    height: clamp(14px, 3.8vw, 21px);
+    margin-top: 10px;
     background: linear-gradient(180deg, #74655a, #4a3d32 45%, #2b221c);
     border-top: 2px solid rgba(212,175,55,0.40);
     border-radius: 3px 3px 0 0;
@@ -748,18 +748,18 @@
   }
 
   /* ---------- RESPONSIVE ---------- */
-  @media (max-height: 660px) {
-    .han-ch { font-size: clamp(21px, 5.6vw, 29px); }
-    .phien-ch { font-size: clamp(8.5px, 2.3vw, 11px); }
-    .gate-frame { min-height: clamp(320px, 86vw, 440px); }
-    .gate-scene.opened .gate-frame { min-height: clamp(348px, 100vw, 500px); }
-    .pillar-couplet { padding: 5px 0 6px; }
+  @media (max-height: 700px) {
+    .han-ch { font-size: clamp(17px, 4.6vw, 22px); }
+    .phien-ch { font-size: clamp(7px, 1.9vw, 8.5px); }
+    .gate-frame { min-height: clamp(260px, 68vw, 350px); }
+    .gate-scene.opened .gate-frame { min-height: clamp(286px, 78vw, 396px); }
+    .pillar-couplet { padding: 4px 0 5px; }
     .message-candles { margin: 8px 0 6px; }
   }
   @media (max-width: 360px) {
     .gate-frame { width: 98%; }
-    .han-ch { font-size: clamp(21px, 6vw, 25px); }
-    .phien-ch { font-size: clamp(8px, 2.4vw, 9.5px); }
+    .han-ch { font-size: clamp(17px, 5vw, 20px); }
+    .phien-ch { font-size: clamp(7px, 1.95vw, 8px); }
     .pillar-couplet { width: 92%; }
     .gate-plaque-vn { width: 70%; padding: 9px 10px 8px; }
     .gate-incense { padding: 9px 12px 10px; }
