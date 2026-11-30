@@ -2278,5 +2278,61 @@ async function guiDeXuatTrucTuyen() {
   }
 }
 </script>
+<script>
+async function submitProposalToGitHub() {
+  const WORKER_URL = "https://giapha-pr-bot.oaihv96.workers.dev"; // Thay bằng link Worker của bạn
+
+  // Lấy dữ liệu từ form trên trang web (bạn khớp lại ID các thẻ input cho đúng với HTML hiện tại)
+  const mode = document.querySelector('input[name="proposalType"]:checked')?.value || "add"; // 'add' hoặc 'edit'
+  const senderInfo = document.getElementById("senderInfo").value.trim();
+  const fullName = document.getElementById("memberName").value.trim();
+
+  if (!fullName || !senderInfo) {
+    alert("⚠️ Vui lòng nhập đầy đủ Họ tên thành viên và Thông tin người gửi!");
+    return;
+  }
+
+  const memberData = {
+    id: mode === "edit" ? document.getElementById("existingMemberId").value : null,
+    name: fullName,
+    generation: Number(document.getElementById("generation").value),
+    gender: document.querySelector('input[name="gender"]:checked')?.value,
+    branch: document.getElementById("branch").value.trim(),
+    fatherName: document.getElementById("fatherName").value.trim(),
+    motherName: document.getElementById("motherName").value.trim(),
+    spouse: document.getElementById("spouse").value.trim(),
+    birthYear: document.getElementById("birthYear").value.trim(),
+    deathAnniversary: document.getElementById("deathAnniversary").value.trim(),
+    note: document.getElementById("note").value.trim()
+  };
+
+  // Hiển thị trạng thái đang gửi
+  const submitBtn = document.getElementById("btnSubmitOnline");
+  const originalText = submitBtn.innerText;
+  submitBtn.disabled = true;
+  submitBtn.innerText = "⏳ Đang gửi lên hệ thống...";
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode, memberData, senderInfo })
+    });
+
+    const result = await response.json();
+    if (result.success) {
+      alert("✅ Đã gửi đề xuất thành công! Quản trị viên sẽ kiểm tra và duyệt cập nhật lên cây phả hệ.");
+      // Reset form nếu cần
+    } else {
+      throw new Error(result.error);
+    }
+  } catch (error) {
+    alert("❌ Có lỗi xảy ra khi gửi trực tuyến: " + error.message + "\nBạn có thể dùng nút Tải file hoặc Copy gửi Zalo.");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerText = originalText;
+  }
+}
+</script>
 </body>
 </html>
