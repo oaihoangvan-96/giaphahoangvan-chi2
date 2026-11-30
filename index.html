@@ -1188,6 +1188,7 @@
       <h3 style="margin-top:0; color:#7a1212;">✍️ Đề xuất Bổ sung / Cập nhật Thông tin Gia Phả</h3>
       <p style="font-size:13px; color:#5c3a21;">
         Sau khi điền thông tin, bạn bấm <b>Tải file JSON đề xuất</b> hoặc <b>Copy nội dung</b> để gửi qua Zalo cho Quản trị viên cập nhật lên GitHub.
+        <button type="button" id="btnGuiTrucTuyen" onclick="guiDeXuatTrucTuyen()" style="background-color: #16a34a; color: white; padding: 10px 16px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">🚀 Gửi đề xuất trực tuyến</button>
       </p>
       <div class="grid-2">
         <div>
@@ -2169,6 +2170,61 @@ initData();
   closeBtn.addEventListener('click', () => {
     installBanner.style.display = 'none';
   });
+</script>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAQk3r3f7uVyeuMPv1jbv4vIfwbvBiPTw7Naj4_gbbQDNsvvO6eeloscURgs6sX48/exec";
+
+async function guiDeXuatTrucTuyen() {
+  // 1. Lấy dữ liệu từ các ô input trên form hiện tại của bạn
+  // (Lưu ý: thay đổi các ID bên dưới cho khớp với ID thẻ input thực tế trong code của bạn)
+  const payload = {
+    loaiDeXuat: document.getElementById("loaiDeXuat").value,
+    idCu: document.getElementById("idCu")?.value || "",
+    hoTen: document.getElementById("hoTen").value.trim(),
+    doiThu: document.getElementById("doiThu").value,
+    gioiTinh: document.querySelector('input[name="gioiTinh"]:checked')?.value || "",
+    nganhNhanh: document.getElementById("nganhNhanh").value.trim(),
+    cha: document.getElementById("cha").value.trim(),
+    me: document.getElementById("me").value.trim(),
+    voChong: document.getElementById("voChong").value.trim(),
+    namSinh: document.getElementById("namSinh").value.trim(),
+    ngayGio: document.getElementById("ngayGio").value.trim(),
+    nguoiGui: document.getElementById("nguoiGui").value.trim(),
+    ghiChu: document.getElementById("ghiChu").value.trim()
+  };
+
+  // Kiểm tra các trường bắt buộc (*)
+  if (!payload.hoTen || !payload.doiThu || !payload.nguoiGui) {
+    alert("Vui lòng điền đầy đủ Họ tên thành viên, Đời thứ và Thông tin người gửi!");
+    return;
+  }
+
+  const btnGui = document.getElementById("btnGuiTrucTuyen");
+  btnGui.disabled = true;
+  btnGui.innerText = "⏳ Đang gửi dữ liệu...";
+
+  try {
+    // Dùng text/plain để tránh lỗi CORS khi gọi Google Apps Script từ GitHub Pages
+    const response = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+    if (result.status === "success") {
+      alert("✅ Đã gửi đề xuất thành công! Quản trị viên sẽ kiểm duyệt và cập nhật lên gia phả.");
+    } else {
+      throw new Error(result.message);
+    }
+  } catch (error) {
+    alert("❌ Có lỗi xảy ra khi gửi trực tuyến. Bạn vui lòng dùng nút Copy gửi Zalo nhé!");
+    console.error(error);
+  } finally {
+    btnGui.disabled = false;
+    btnGui.innerText = "🚀 Gửi đề xuất trực tuyến";
+  }
+}  
 </script>
 </body>
 </html>
