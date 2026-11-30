@@ -1028,76 +1028,88 @@ initData();
     });
   }
 </script>
-<!-- Thanh thông báo cài đặt & mở ứng dụng PWA -->
-<div id="pwa-install-banner" style="display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; background: #8b1e1e; color: #fff8e7; padding: 12px 20px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.35); border: 2px solid #d4af37; font-family: sans-serif; align-items: center; gap: 12px; width: max-content; max-width: 92vw;">
-  <span id="pwa-banner-text" style="font-size: 14px; font-weight: bold;">📲 Tải Gia Phả về máy</span>
-  <button id="pwa-install-btn" style="background: #d4af37; color: #4a0e0e; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap;">Cài đặt ngay</button>
-  <button id="pwa-close-btn" style="background: transparent; color: #fff8e7; border: none; font-size: 18px; cursor: pointer; padding: 0 4px;">&times;</button>
+<!-- Thanh thông báo cài đặt & hướng dẫn đa thiết bị PWA -->
+<div id="pwa-install-banner" style="display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; background: #8b1e1e; color: #fff8e7; padding: 12px 18px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); border: 2px solid #d4af37; font-family: sans-serif; align-items: center; gap: 10px; width: max-content; max-width: 92vw;">
+  <span id="pwa-banner-text" style="font-size: 13.5px; font-weight: bold; line-height: 1.45;">📲 Tải Gia Phả về máy</span>
+  <button id="pwa-install-btn" style="display: none; background: #d4af37; color: #4a0e0e; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap;">Cài đặt ngay</button>
+  <button id="pwa-close-btn" style="background: transparent; color: #fff8e7; border: none; font-size: 22px; cursor: pointer; padding: 0 4px; line-height: 1;">&times;</button>
 </div>
 
 <script>
-  // 1. Đăng ký Service Worker
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW lỗi:', err));
-    });
-  }
-
   let deferredPrompt;
   const installBanner = document.getElementById('pwa-install-banner');
   const bannerText = document.getElementById('pwa-banner-text');
   const installBtn = document.getElementById('pwa-install-btn');
   const closeBtn = document.getElementById('pwa-close-btn');
 
-  // Kiểm tra xem người dùng đang mở bằng App hay mở bằng Trình duyệt web
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  // Kiểm tra xem người dùng đã mở từ App ngoài màn hình chính chưa
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
-  // Nếu đã mở trong App rồi thì ẩn hoàn toàn thanh thông báo
-  if (isStandalone) {
-    installBanner.style.display = 'none';
+  // Nhận diện thiết bị và trình duyệt
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isZalo = /Zalo/i.test(ua);
+  const isCocCoc = /coc_coc_browser/i.test(ua);
+  const isIOSSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|coc_coc_browser|Zalo/i.test(ua);
+
+  // Biểu tượng nút Chia sẻ đặc trưng của iPhone
+  const iosShareIcon = `<svg style="display:inline-block; vertical-align:middle; margin:0 2px; background:#fff; color:#007aff; border-radius:4px; padding:2px;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`;
+
+  if (!isStandalone) {
+    if (isZalo) {
+      // 1. Mở trực tiếp trong Zalo
+      installBanner.style.display = 'flex';
+      bannerText.innerHTML = '💡 Để cài App về máy, hãy bấm dấu <b>3 chấm (⋮)</b> ở góc trên và chọn <b>"Mở bằng trình duyệt"</b>.';
+    } else if (isIOSSafari) {
+      // 2. Mở bằng Safari trên iPhone / iPad
+      installBanner.style.display = 'flex';
+      bannerText.innerHTML = `📲 Cài App trên iPhone: Bấm biểu tượng ${iosShareIcon} ở dưới cùng màn hình, kéo xuống chọn <b>"Thêm vào MH chính"</b>.`;
+    } else if (isIOS) {
+      // 3. Mở bằng Chrome / Cốc Cốc trên iPhone
+      installBanner.style.display = 'flex';
+      bannerText.innerHTML = '💡 Trên iPhone, hãy sao chép link mở bằng trình duyệt <b>Safari</b> để cài App về màn hình chính.';
+    } else if (isCocCoc) {
+      // 4. Mở bằng Cốc Cốc trên Android
+      installBanner.style.display = 'flex';
+      bannerText.innerHTML = '💡 Để cài App về máy, hãy bấm <b>Menu</b> và chọn <b>"Mở bằng Google Chrome"</b>.';
+    }
   }
 
-  // 2. Khi trình duyệt sẵn sàng cài đặt
+  // 5. Mở bằng Chrome / Edge / Samsung Internet trên Android (Tự động hiện nút 1 chạm)
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    if (!isStandalone) {
+    if (!isStandalone && !isZalo && !isCocCoc && !isIOS) {
       installBanner.style.display = 'flex';
+      bannerText.innerText = '📲 Tải Gia Phả về máy';
+      installBtn.style.display = 'inline-block';
     }
   });
 
-  // 3. Xử lý khi bấm nút Cài đặt
   installBtn.addEventListener('click', async () => {
     if (!deferredPrompt) return;
-    
     deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
-    
     if (outcome === 'accepted') {
-      // Đổi trạng thái sang đang cài đặt...
       bannerText.innerText = '⏳ Đang cài đặt ứng dụng...';
       installBtn.style.display = 'none';
     }
     deferredPrompt = null;
   });
 
-  // 4. Sự kiện kích hoạt NGAY SAU KHI HỆ THỐNG CÀI ĐẶT XONG
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
-    
-    // Đổi giao diện thanh thông báo sang màu xanh lá chúc mừng & hướng dẫn mở app
     installBanner.style.background = '#1b5e20';
     installBanner.style.borderColor = '#a5d6a7';
-    bannerText.innerHTML = '✅ Đã cài xong! Bấm thông báo phía trên màn hình hoặc ra màn hình chính để mở App.';
+    bannerText.innerHTML = '✅ Đã cài xong! Bấm thông báo phía trên hoặc ra màn hình chính để mở App.';
     installBtn.style.display = 'none';
 
-    // Thử tự động chuyển hướng sang chế độ App (hoạt động trên một số bản Chrome/Android mới)
     setTimeout(() => {
       window.open(window.location.href, '_blank');
     }, 1500);
   });
 
-  // Đóng thanh thông báo
+  // Nút tắt thông báo nếu người dùng muốn ẩn đi
   closeBtn.addEventListener('click', () => {
     installBanner.style.display = 'none';
   });
