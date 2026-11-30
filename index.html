@@ -713,14 +713,6 @@ function drawFamilyTree() {
   renderTreeSvg();
 }
 
-function zoomTree(delta) {
-  // Giới hạn thu nhỏ tối thiểu 0.2 (20%) và phóng to tối đa 2.5 (250%)
-  treeScale = Math.min(Math.max(0.2, treeScale + delta), 2.5);
-  
-  // Gọi lại hàm cập nhật transform (vị trí & tỷ lệ) đang có sẵn trong code của bạn
-  updateTreeTransform(); 
-}
-
 
 function renderTreeSvg() {
   const svg = document.getElementById("treeSvg");
@@ -804,6 +796,16 @@ function renderTreeSvg() {
     });
     el.addEventListener("mouseleave", () => { tooltip.style.opacity = 0; });
   });
+}
+
+function zoomTree(delta) {
+  // Giới hạn thu nhỏ tối thiểu 15% (0.15) và phóng to tối đa 250% (2.5)
+  scale = Math.min(Math.max(0.15, scale + delta), 2.5);
+
+  const vp = document.getElementById("treeViewport");
+  if (vp) {
+    vp.setAttribute("transform", `translate(${panX},${panY}) scale(${scale})`);
+  }
 }
 
 function escapeHtml(str) {
