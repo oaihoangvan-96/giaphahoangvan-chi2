@@ -1028,5 +1028,57 @@ initData();
     });
   }
 </script>
+<!-- Nút cài đặt ứng dụng PWA nổi ở góc dưới màn hình -->
+<div id="pwa-install-banner" style="display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; background: #8b1e1e; color: #fff8e7; padding: 12px 20px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: 2px solid #d4af37; font-family: sans-serif; align-items: center; gap: 12px; width: max-content; max-width: 90vw;">
+  <span style="font-size: 14px; font-weight: bold;">📲 Tải Gia Phả về màn hình chính</span>
+  <button id="pwa-install-btn" style="background: #d4af37; color: #4a0e0e; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 13px;">Cài đặt ngay</button>
+  <button id="pwa-close-btn" style="background: transparent; color: #fff8e7; border: none; font-size: 18px; cursor: pointer; padding: 0 4px;">&times;</button>
+</div>
+
+<script>
+  // 1. Đăng ký Service Worker (Bắt buộc để Chrome cho phép hiện nút Cài đặt)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW lỗi:', err));
+    });
+  }
+
+  // 2. Xử lý sự kiện tự động hiện nút cài đặt (Android / Chrome)
+  let deferredPrompt;
+  const installBanner = document.getElementById('pwa-install-banner');
+  const installBtn = document.getElementById('pwa-install-btn');
+  const closeBtn = document.getElementById('pwa-close-btn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    // Ngăn trình duyệt hiện banner mặc định quá sớm
+    e.preventDefault();
+    // Lưu sự kiện lại để kích hoạt khi người dùng bấm nút
+    deferredPrompt = e;
+    // Hiển thị thanh nút cài đặt
+    installBanner.style.display = 'flex';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    // Hiện hộp thoại xác nhận cài đặt của điện thoại
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      installBanner.style.display = 'none';
+    }
+    deferredPrompt = null;
+  });
+
+  // Đóng thanh thông báo nếu người dùng chưa muốn cài
+  closeBtn.addEventListener('click', () => {
+    installBanner.style.display = 'none';
+  });
+
+  // Ẩn thanh thông báo sau khi đã cài đặt thành công
+  window.addEventListener('appinstalled', () => {
+    installBanner.style.display = 'none';
+    deferredPrompt = null;
+  });
+</script>
 </body>
 </html>

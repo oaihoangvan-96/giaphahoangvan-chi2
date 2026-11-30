@@ -1,11 +1,11 @@
 {
-  "name": "Gia Phả Hoàng Văn - Chi 2",
-  "short_name": "Gia Phả Hoàng Văn",
-  "description": "Cuốn gia phả điện tử dòng họ Hoàng Văn Chi 2 - Hưng Yên",
+  "name": "Gia Phả Hoàng Văn · Chi 2",
+  "short_name": "Hoàng Tộc Chi 2",
+  "description": "Từ Đường Gia Tộc Hoàng Văn · Chi 2 - Thôn Thống Nhất, Xã Bắc Đông Hưng, Hưng Yên",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#fdf8f2",
-  "theme_color": "#7a1212",
+  "background_color": "#fff8e7",
+  "theme_color": "#8b1e1e",
   "icons": [
     {
       "src": "./logo_hoangtoc.jpg",
