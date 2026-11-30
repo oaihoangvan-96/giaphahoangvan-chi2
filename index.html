@@ -434,10 +434,9 @@ function processLoadedData(data) {
 
   buildStats();
   populateSelectors();
-
-  // Thêm dòng này (thay đúng ID của thẻ select lọc đời trong code của bạn)
-  document.getElementById("ID_CUA_SELECT_DOI").value = "0"; 
+  document.getElementById("genFilterSelect").value = "0"; // Phải đúng chữ genFilterSelect
   renderQuickSearch();
+
   buildMemorialRecords();
   renderMemorialList();
   if (document.getElementById("tabTree").classList.contains("active")) {
