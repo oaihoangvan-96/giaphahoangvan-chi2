@@ -227,9 +227,12 @@
   <div id="tabSearch" class="tab-panel active">
     <div class="card">
       <h3 style="margin-top:0; color:#7a1212;">📊 Thống kê nhanh theo từng Đời</h3>
-      <div class="table-wrap" id="statsTableWrap"></div>
+        <button type="button" id="btnToggleStats" onclick="toggleStats()">
+          👁 Xem thống kê
+        </button>
     </div>
-
+    <!-- Giữ nguyên id cũ (ví dụ "genStats"), chỉ thêm style="display: none;" -->
+    <div id="genStats" style="display: none;"></div>
     <div class="card">
       <h3 style="margin-top:0; color:#7a1212;">🔎 Tra cứu thành viên nhanh (Hỗ trợ gõ không dấu)</h3>
       <div class="grid-2" style="margin-bottom:10px;">
@@ -498,6 +501,21 @@ function buildStats() {
   html += `</tbody></table>`;
   document.getElementById("statsTableWrap").innerHTML = html;
 }
+
+function toggleStats() {
+  // Thay "statsContainer" bằng đúng ID thẻ chứa thống kê trong code của bạn
+  const statsDiv = document.getElementById("statsContainer"); 
+  const btn = document.getElementById("btnToggleStats");
+
+  if (statsDiv.style.display === "none") {
+    statsDiv.style.display = "block"; // Nếu dùng grid/flex thì đổi "block" thành "grid" hoặc "flex"
+    btn.innerText = "🙈 Ẩn thống kê";
+  } else {
+    statsDiv.style.display = "none";
+    btn.innerText = "👁 Xem thống kê";
+  }
+}
+
 
 function populateSelectors() {
   const treeRoot = document.getElementById("treeRootSelect");
