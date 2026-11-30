@@ -54,40 +54,34 @@
 
   /* ===== CỔNG TỪ ĐƯỜNG - Văn hóa Việt Nam ===== */
   #gateScreen {
-    display: none; /* sẽ đổi thành flex qua JS */
+    display: none;
     position: fixed; inset: 0; z-index: 100;
     background: #0a0302;
     color: #ffe08a;
     flex-direction: column; align-items: center;
-    /* QUAN TRỌNG: flex-start thay vì center để không bị cắt đầu khi cuộn trên mobile */
     justify-content: flex-start;
     padding: 0; text-align: center;
     overflow-y: auto;
     overflow-x: hidden;
-    -webkit-overflow-scrolling: touch; /* cuộn mượt trên iOS */
+    -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
   }
-
-  /* Khung cảnh từ đường */
   .gate-scene {
     position: relative;
     width: 100%;
     max-width: 520px;
-    min-height: 100vh; /* đảm bảo luôn cao ít nhất 1 màn hình để cuộn */
-    min-height: 100dvh; /* dvh cho mobile có thanh công cụ ẩn/hiện */
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
     padding: 24px 16px 40px;
     box-sizing: border-box;
-    /* Tường gạch cổ */
     background:
       radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,160,60,0.15), transparent 60%),
       linear-gradient(180deg, #1a0a06 0%, #0f0503 40%, #0a0302 100%);
   }
-
-  /* Mái ngói cong - hình chữ Thiên */
   .gate-roof {
     position: relative;
     width: 108%;
@@ -110,15 +104,12 @@
     background: linear-gradient(90deg, transparent, #d4af37, transparent);
     opacity: 0.7;
   }
-  /* Đường viền mái */
   .gate-roof-edge {
     position: absolute;
     bottom: 0; left: 0; right: 0;
     height: 4px;
     background: linear-gradient(90deg, #5c400c, #d4af37, #e8bf52, #d4af37, #5c400c);
   }
-
-  /* Cột gỗ hai bên */
   .gate-pillar {
     position: absolute;
     top: 0;
@@ -139,8 +130,6 @@
   }
   .gate-pillar-left { left: 0; border-right: 1px solid rgba(212,175,55,0.3); }
   .gate-pillar-right { right: 0; border-left: 1px solid rgba(212,175,55,0.3); }
-
-  /* Đèn lồng treo hai bên */
   .gate-lantern {
     position: absolute;
     top: clamp(60px, 18vw, 100px);
@@ -184,8 +173,6 @@
     from { transform: rotate(-3deg); }
     to { transform: rotate(3deg); }
   }
-
-  /* Hoành phi */
   .gate-plaque-vn {
     position: relative;
     width: 88%;
@@ -212,8 +199,6 @@
     border: 1px solid rgba(240,200,110,0.35);
     pointer-events: none;
   }
-
-  /* Câu đối dọc hai bên */
   .gate-couplets-wrap {
     display: flex;
     justify-content: space-between;
@@ -234,8 +219,6 @@
     line-height: 1.7;
     box-shadow: inset 0 0 12px rgba(0,0,0,0.5);
   }
-
-  /* Khói hương */
   .gate-smoke {
     position: absolute;
     left: 50%;
@@ -265,8 +248,6 @@
     0% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.5; }
     100% { transform: translateX(-50%) translateY(-120px) scale(2.5); opacity: 0; }
   }
-
-  /* Bàn thờ / bậc thềm */
   .gate-step {
     width: 104%;
     max-width: 540px;
@@ -278,8 +259,6 @@
     box-shadow: 0 -6px 16px rgba(0,0,0,0.5);
     z-index: 2;
   }
-
-  /* Nút dâng hương kiểu thiếp đỏ */
   .gate-btn-incense {
     position: relative;
     display: inline-flex;
@@ -314,8 +293,6 @@
   .gate-btn-incense:active { transform: scale(0.97); }
   .gate-btn-incense .line1 { font-size: clamp(12px, 3.5vw, 16px); letter-spacing: 0.04em; }
   .gate-btn-incense .line2 { font-size: clamp(10px, 3vw, 13px); opacity: 0.92; letter-spacing: 0.08em; }
-
-  /* Hộp lời khấn */
   .gate-prayer-box {
     display: none;
     width: 92%;
@@ -338,8 +315,6 @@
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
-
-  /* Nến trong hộp khấn */
   .gate-candles {
     display: flex;
     justify-content: center;
@@ -351,14 +326,14 @@
     width: clamp(14px, 4vw, 22px);
     height: clamp(50px, 14vw, 90px);
   }
-  .gate-candle.wax {
+  .gate-candle .wax {
     position: absolute;
     inset: 0 0 6px 0;
     border-radius: 6px 6px 3px 3px;
     background: linear-gradient(90deg, #d4b896 0%, #fff9e6 30%, #f2dfb9 70%, #c4a67a 100%);
     box-shadow: inset 0 -8px 12px rgba(150,96,44,0.35), inset 0 2px 3px rgba(255,255,255,0.6);
   }
-  .gate-candle.flame {
+  .gate-candle .flame {
     position: absolute;
     left: 50%;
     bottom: calc(100% - 2px);
@@ -377,8 +352,6 @@
     70% { transform: translateX(-49%) scale(1.04, 0.95) skewX(2deg); }
     100% { transform: translateX(-50%) scale(1, 1.04) skewX(-1deg); }
   }
-
-  /* Địa chỉ ở đáy */
   .gate-address {
     margin-top: auto;
     padding: 10px 12px 20px;
@@ -389,8 +362,6 @@
     text-shadow: 0 1px 3px rgba(0,0,0,0.8);
     z-index: 2;
   }
-
-  /* Responsive */
   @media (max-height: 640px) {
     .gate-scene { padding-top: 16px; padding-bottom: 24px; }
     .gate-lantern { top: 50px; }
@@ -399,7 +370,6 @@
     .gate-couplet-col { font-size: 10.5px; padding: 8px 4px; }
     .gate-plaque-vn { padding: 10px 12px; }
   }
-
 
   /* Giao diện chính */
   #mainApp { display: none; max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
@@ -503,23 +473,96 @@
   </div>
 </div>
 
-<!-- MÀN HÌNH 1: CỔNG TỪ ĐƯỜNG -->
+<!-- ===== MÀN HÌNH 1: CỔNG TỪ ĐƯỜNG ===== -->
 <div id="gateScreen">
-  <div class="gate-box">
-    <div class="gate-plaque">
-      <div style="font-size:26px; font-weight:bold; letter-spacing:0.3em;">黃 族 祠 堂</div>
-      <div style="font-size:13px; margin-top:4px;">TỪ ĐƯỜNG GIA TỘC HOÀNG VĂN · CHI 2</div>
+  <div class="gate-scene">
+    <!-- Đèn lồng trái -->
+    <div class="gate-lantern left">
+      <span class="lantern-cord"></span>
+      <div class="lantern-body"><span class="lantern-char">黃</span></div>
+      <span class="lantern-tassel"></span>
     </div>
-    <div class="gate-couplets">
-      <span>📜 Hoàng tộc lưu phương quang tổ đức</span>
-      <span>🏮 Văn tôn kế thế chấn gia thanh</span>
+    <!-- Đèn lồng phải -->
+    <div class="gate-lantern right">
+      <span class="lantern-cord"></span>
+      <div class="lantern-body"><span class="lantern-char">文</span></div>
+      <span class="lantern-tassel"></span>
     </div>
-    <button class="btn-main" id="btnIncense" onclick="showPrayer()">🙏 Dâng hương &amp; Khấn nguyện</button>
 
-    <div class="prayer-box" id="prayerBox">
-      “Con cháu họ Hoàng Văn (Chi 2) thành tâm dâng nén tâm hương, kính lạy Thủy tổ cùng các bậc Tiên linh.<br>
-      Cúi xin Tổ tiên chứng giám lòng thành, độ trì cho con cháu được thỉnh mở cuốn Gia phả để tường minh cội nguồn, giữ trọn đạo hiếu.”
-      <button class="btn-main" style="margin-top:14px;" onclick="enterApp('full')">🙏 Thành Tâm Vái Tạ &amp; Mở Gia Phả</button>
+    <!-- Mái ngói -->
+    <div class="gate-roof">
+      <div class="gate-roof-edge"></div>
+    </div>
+
+    <!-- Cột gỗ -->
+    <div class="gate-pillar gate-pillar-left"></div>
+    <div class="gate-pillar gate-pillar-right"></div>
+
+    <!-- Hoành phi -->
+    <div class="gate-plaque-vn">
+      <div style="font-size: clamp(20px, 6vw, 30px); font-weight:bold; letter-spacing:0.28em; color:#ffe08a; text-shadow: 0 1px 0 #8a6414, 0 0 14px rgba(255,178,54,0.6), 0 2px 3px rgba(0,0,0,0.9);">黃 族 祠 堂</div>
+      <div style="font-size: clamp(11px, 3.2vw, 13px); margin-top:5px; color:#ffe9b8; opacity:0.95; letter-spacing:0.08em;">TỪ ĐƯỜNG GIA TỘC HOÀNG VĂN · CHI 2</div>
+    </div>
+
+    <!-- Câu đối -->
+    <div class="gate-couplets-wrap">
+      <div class="gate-couplet-col">
+        <div>黃 族 流 芳</div>
+        <div style="font-size:0.82em; opacity:0.8; margin-top:2px;">Hoàng Tộc Lưu Phương</div>
+        <div style="margin-top:6px;">光 祖 德</div>
+        <div style="font-size:0.82em; opacity:0.8; margin-top:2px;">Quang Tổ Đức</div>
+      </div>
+      <div class="gate-couplet-col">
+        <div>文 孫 繼 世</div>
+        <div style="font-size:0.82em; opacity:0.8; margin-top:2px;">Văn Tôn Kế Thế</div>
+        <div style="margin-top:6px;">振 家 聲</div>
+        <div style="font-size:0.82em; opacity:0.8; margin-top:2px;">Chấn Gia Thanh</div>
+      </div>
+    </div>
+
+    <!-- Khói hương -->
+    <div class="gate-smoke" id="gateSmoke">
+      <div class="smoke-puff"></div>
+      <div class="smoke-puff"></div>
+      <div class="smoke-puff"></div>
+    </div>
+
+    <!-- Nút dâng hương -->
+    <button class="gate-btn-incense" id="btnIncense" onclick="showPrayer()">
+      <span class="line1">🙏 Dâng hương &amp; Khấn nguyện</span>
+      <span class="line2">THÀNH TÂM BÁI TỔ</span>
+    </button>
+
+    <!-- Hộp lời khấn -->
+    <div class="gate-prayer-box" id="prayerBox">
+      <div style="text-align:center; margin-bottom:10px; font-weight:bold; color:#7a1212; font-size:1.05em;">
+        🕯️ LỜI TÁC BẠCH 🕯️
+      </div>
+      "Con cháu họ Hoàng Văn (Chi 2) thành tâm dâng nén tâm hương,<br>
+      kính lạy Thủy tổ cùng các bậc Tiên linh.<br><br>
+      Cúi xin Tổ tiên chứng giám lòng thành,<br>
+      độ trì cho con cháu được thỉnh mở cuốn Gia phả<br>
+      để tường minh cội nguồn, giữ trọn đạo hiếu."
+
+      <!-- Ba ngọn nến -->
+      <div class="gate-candles">
+        <div class="gate-candle"><div class="wax"></div><div class="flame"></div></div>
+        <div class="gate-candle"><div class="wax"></div><div class="flame"></div></div>
+        <div class="gate-candle"><div class="wax"></div><div class="flame"></div></div>
+      </div>
+
+      <button class="gate-btn-incense" style="margin-top:12px; width:100%;" onclick="enterApp('full')">
+        <span class="line1">🙏 Thành Tâm Vái Tạ</span>
+        <span class="line2">MỞ GIA PHẢ</span>
+      </button>
+    </div>
+
+    <!-- Bậc thềm -->
+    <div class="gate-step"></div>
+
+    <!-- Đa chỉ -->
+    <div class="gate-address">
+      Thôn Thống Nhất · Xã Bắc Đông Hưng · Tỉnh Hưng Yên
     </div>
   </div>
 </div>
@@ -730,9 +773,7 @@ function showPrayer() {
   document.getElementById("btnIncense").style.display = "none";
   var box = document.getElementById("prayerBox");
   box.classList.add("active");
-  // Bật khói hương
   document.getElementById("gateSmoke").classList.add("active");
-  // Đảm bảo cuộn xuống để thấy hết lời khấn trên mobile
   setTimeout(function() {
     box.scrollIntoView({ behavior: "smooth", block: "center" });
   }, 300);
