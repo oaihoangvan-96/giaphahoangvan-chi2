@@ -714,10 +714,11 @@
   .message-body {
     color: #3d2010;
     /* XÓA BỎ font-style: italic; */
-    line-height: 1.72;
-    font-size: clamp(12.5px, 3.5vw, 14px); /* Tăng nhẹ kích thước để dễ đọc */
-    font-family: "Times New Roman", Times, serif; /* Dùng font có chân hỗ trợ tiếng Việt tốt */
-    text-align: justify; /* Căn đều 2 bên cho đẹp */
+    line-height: 1.65;
+    /* TĂNG CỠ CHỮ: Từ 11.5px - 13.5px lên 14px - 16px */
+    font-size: clamp(14px, 4vw, 16px); 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Times New Roman", serif;
+    text-align: justify;
   }
   .message-candles {
     display: flex;
