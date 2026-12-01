@@ -1981,90 +1981,6 @@ function saveApiKey() {
   alert("Đã lưu Groq API Key trên trình duyệt của bạn!");
 }
 
-// async function askGroqAI() {
-//   const input = document.getElementById("chatInput");
-//   const q = input.value.trim();
-//   if (!q) return;
-
-//   const chatBox = document.getElementById("chatBox");
-//   chatBox.innerHTML += `<div class="msg msg-user">${q}</div>`;
-//   input.value = "";
-//   chatBox.scrollTop = chatBox.scrollHeight;
-//   // Lọc thông minh có tính điểm ưu tiên người khớp tên chính xác
-//   const qNorm = boDau(q);
-//   const stopWords = new Set(["cho", "hoi", "ve", "la", "ai", "cua", "nhung", "nguoi", "doi", "thu", "ngay", "gio", "hoang", "van", "thi", "cu", "ong", "ba"]);
-//   const words = qNorm.split(/\s+/).filter(w => w.length >= 2 && !stopWords.has(w));
-//   const specificPhrase = qNorm.replace(/^(cho|hoi|ve|thong|tin|cua|la|ai|ngay|gio|cu|ong|ba)\s+/g, "").trim();
-
-//   const scored = membersList.map(m => {
-//     const id = String(getVal(m, "id"));
-//     const doi = Number(getVal(m, "đời_thứ", "doi_thu") ?? 99);
-//     const fullName = boDau(getVal(m, "họ_tên", "ho_ten") || "");
-//     const textBlob = boDau(`${fullName} ${getVal(m,"vợ_chồng","vo_chong")} ${getVal(m,"ghi_chú","ghi_chu")} ${getVal(m,"ngày_giỗ_âm","ngay_gio_am")}`);
-
-//     let score = 0;
-//     if (specificPhrase.length >= 3 && fullName.includes(specificPhrase)) score += 100; // Khớp cả họ tên (vd: "hoang van oai")
-//     words.forEach(w => {
-//       if (fullName.includes(w)) score += 30; // Khớp tên riêng (vd: "oai")
-//       else if (textBlob.includes(w)) score += 10;
-//     });
-//     if (doi <= 1) score += 5; // Luôn giữ Thủy tổ Đời 0-1
-//     return { m, id, score };
-//   });
-
-//   // Lấy top 25 người điểm cao nhất
-//   const topMatches = scored.filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 25);
-//   const relatedIds = new Set(topMatches.map(x => x.id));
-
-//   // Mở rộng thêm Cha, Mẹ, Con của những người điểm cao
-//   membersList.forEach(m => {
-//     const id = String(getVal(m, "id"));
-//     const cha = String(getVal(m, "cha_id") ?? "");
-//     const me = String(getVal(m, "mẹ_id", "me_id") ?? "");
-//     if (relatedIds.has(id)) {
-//       if (cha && cha !== "null") relatedIds.add(cha);
-//       if (me && me !== "null") relatedIds.add(me);
-//     }
-//     if (topMatches.some(t => t.id === cha || t.id === me)) {
-//       relatedIds.add(id);
-//     }
-//   });
-
-//   let selectedMembers = membersList.filter(m => relatedIds.has(String(getVal(m, "id")))).slice(0, 50);
-//   if (selectedMembers.length === 0) selectedMembers = membersList.slice(0, 45);
-
-
-//   const compactMembers = selectedMembers.map(m =>
-//     `ID:${getVal(m,"id")}|Tên:${getVal(m,"họ_tên","ho_ten")}|Đời:${getVal(m,"đời_thứ","doi_thu")}|GT:${getVal(m,"giới_tính","gioi_tinh")}|ChaID:${getVal(m,"cha_id") ?? "-"}|MẹID:${getVal(m,"mẹ_id","me_id") ?? "-"}|VợHoặcChồng:${getVal(m,"vợ_chồng","vo_chong") || "-"}|Giỗ:${getVal(m,"ngày_giỗ_âm","ngay_gio_am") || "-"}|GhiChú:${getVal(m,"ghi_chú","ghi_chu") || "-"}`
-//   ).join("\n");
-
-//   try {
-//     const res = await fetch("https://groq-proxy-giapha.oaihv96.workers.dev", {
-//       method: "POST",
-//       headers: { "Content-Type": "application/json" },
-//       body: JSON.stringify({
-//         model: "openai/gpt-oss-20b",
-//         temperature: 0.1,
-//         reasoning_effort: "low",
-//         messages: [
-//           {
-//             role: "system",
-//             content: "Bạn là Trợ lý AI Gia phả Hoàng Văn - Chi 2. Trả lời lễ phép, chính xác 100% theo dữ liệu sau. Quy tắc: 'VợHoặcChồng' là vợ/chồng của người đó (không nhầm là Mẹ/Cha); dấu '-' nghĩa là chưa có thông tin, không tự suy đoán:\n" + compactMembers
-//           },
-//           { role: "user", content: q }
-//         ]
-//       })
-//     });
-//     const data = await res.json();
-//     const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content)
-//       || ("Lỗi phản hồi: " + JSON.stringify(data.error || data));
-//     chatBox.innerHTML += `<div class="msg msg-bot">${reply.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")}</div>`;
-//   } catch (e) {
-//     chatBox.innerHTML += `<div class="msg msg-bot">❌ Lỗi kết nối Worker: ${e.message}</div>`;
-//   }
-//   chatBox.scrollTop = chatBox.scrollHeight;
-// }
-
 async function askGroqAI() {
   const input = document.getElementById("chatInput");
   const q = input.value.trim();
@@ -2074,8 +1990,7 @@ async function askGroqAI() {
   chatBox.innerHTML += `<div class="msg msg-user">${q}</div>`;
   input.value = "";
   chatBox.scrollTop = chatBox.scrollHeight;
-
-  // ===== 1. GIỮ NGUYÊN LOGIC TÌM KIẾM THÀNH VIÊN =====
+  // Lọc thông minh có tính điểm ưu tiên người khớp tên chính xác
   const qNorm = boDau(q);
   const stopWords = new Set(["cho", "hoi", "ve", "la", "ai", "cua", "nhung", "nguoi", "doi", "thu", "ngay", "gio", "hoang", "van", "thi", "cu", "ong", "ba"]);
   const words = qNorm.split(/\s+/).filter(w => w.length >= 2 && !stopWords.has(w));
@@ -2088,20 +2003,20 @@ async function askGroqAI() {
     const textBlob = boDau(`${fullName} ${getVal(m,"vợ_chồng","vo_chong")} ${getVal(m,"ghi_chú","ghi_chu")} ${getVal(m,"ngày_giỗ_âm","ngay_gio_am")}`);
 
     let score = 0;
-    if (specificPhrase.length >= 3 && fullName.includes(specificPhrase)) score += 100;
+    if (specificPhrase.length >= 3 && fullName.includes(specificPhrase)) score += 100; // Khớp cả họ tên (vd: "hoang van oai")
     words.forEach(w => {
-      if (fullName.includes(w)) score += 30;
+      if (fullName.includes(w)) score += 30; // Khớp tên riêng (vd: "oai")
       else if (textBlob.includes(w)) score += 10;
     });
-    if (doi <= 1) score += 5;
+    if (doi <= 1) score += 5; // Luôn giữ Thủy tổ Đời 0-1
     return { m, id, score };
   });
 
-  // Lấy top 20 người điểm cao nhất
-  const topMatches = scored.filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 20);
+  // Lấy top 25 người điểm cao nhất
+  const topMatches = scored.filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 25);
   const relatedIds = new Set(topMatches.map(x => x.id));
 
-  // Mở rộng thêm Cha, Mẹ, Con
+  // Mở rộng thêm Cha, Mẹ, Con của những người điểm cao
   membersList.forEach(m => {
     const id = String(getVal(m, "id"));
     const cha = String(getVal(m, "cha_id") ?? "");
@@ -2115,56 +2030,38 @@ async function askGroqAI() {
     }
   });
 
-  let selectedMembers = membersList.filter(m => relatedIds.has(String(getVal(m, "id")))).slice(0, 30);
-  if (selectedMembers.length === 0) selectedMembers = membersList.slice(0, 30);
+  let selectedMembers = membersList.filter(m => relatedIds.has(String(getVal(m, "id")))).slice(0, 80);
+  if (selectedMembers.length === 0) selectedMembers = membersList.slice(0, 45);
 
-  // Tạo chuỗi ngữ cảnh gửi cho AI
+
   const compactMembers = selectedMembers.map(m =>
     `ID:${getVal(m,"id")}|Tên:${getVal(m,"họ_tên","ho_ten")}|Đời:${getVal(m,"đời_thứ","doi_thu")}|GT:${getVal(m,"giới_tính","gioi_tinh")}|ChaID:${getVal(m,"cha_id") ?? "-"}|MẹID:${getVal(m,"mẹ_id","me_id") ?? "-"}|VợHoặcChồng:${getVal(m,"vợ_chồng","vo_chong") || "-"}|Giỗ:${getVal(m,"ngày_giỗ_âm","ngay_gio_am") || "-"}|GhiChú:${getVal(m,"ghi_chú","ghi_chu") || "-"}`
   ).join("\n");
 
-  // ===== 2. GỌI API QUA CLOUDFLARE WORKER =====
-  // ⚠️ BẠN NHỚ THAY ĐƯỜNG LINK DƯỚI ĐÂY BẰNG LINK WORKER CỦA BẠN
-  const PROXY_URL = "https://gemini-hoangvanchi2.oaihv96.workers.dev"; 
-
   try {
-    // Hiển thị tin nhắn chờ
-    const loadingMsgId = "loading-" + Date.now();
-    chatBox.innerHTML += `<div class="msg msg-bot" id="${loadingMsgId}">⏳ Đang suy nghĩ...</div>`;
-    chatBox.scrollTop = chatBox.scrollHeight;
-
-    const res = await fetch(PROXY_URL, {
+    const res = await fetch("https://groq-proxy-giapha.oaihv96.workers.dev", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ 
-        query: q, 
-        context: compactMembers 
+      body: JSON.stringify({
+        model: "openai/gpt-oss-20b",
+        temperature: 0.1,
+        reasoning_effort: "low",
+        messages: [
+          {
+            role: "system",
+            content: "Bạn là Trợ lý AI Gia phả Hoàng Văn - Chi 2. Trả lời lễ phép, chính xác 100% theo dữ liệu sau. Quy tắc: 'VợHoặcChồng' là vợ/chồng của người đó (không nhầm là Mẹ/Cha); dấu '-' nghĩa là chưa có thông tin, không tự suy đoán:\n" + compactMembers
+          },
+          { role: "user", content: q }
+        ]
       })
     });
-
     const data = await res.json();
-    
-    // Xóa tin nhắn chờ
-    const loadingEl = document.getElementById(loadingMsgId);
-    if (loadingEl) loadingEl.remove();
-
-    // Kiểm tra lỗi từ Worker
-    if (!res.ok || data.error) {
-      throw new Error(data.error || "Lỗi không xác định từ máy chủ");
-    }
-
-    // In kết quả (Hỗ trợ in đậm chữ)
-    const reply = data.reply;
+    const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content)
+      || ("Lỗi phản hồi: " + JSON.stringify(data.error || data));
     chatBox.innerHTML += `<div class="msg msg-bot">${reply.replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")}</div>`;
-    
   } catch (e) {
-    // Nếu có lỗi, xóa tin nhắn chờ và báo lỗi
-    const loadingEl = document.querySelector('[id^="loading-"]');
-    if (loadingEl) loadingEl.remove();
-    
-    chatBox.innerHTML += `<div class="msg msg-bot">❌ Lỗi kết nối AI: ${e.message}</div>`;
+    chatBox.innerHTML += `<div class="msg msg-bot">❌ Lỗi kết nối Worker: ${e.message}</div>`;
   }
-  
   chatBox.scrollTop = chatBox.scrollHeight;
 }
 
