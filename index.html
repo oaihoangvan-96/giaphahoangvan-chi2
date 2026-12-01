@@ -825,6 +825,39 @@
     z-index: 5;
   }
 
+  /* ===== MỞ RỘNG CỔNG TRÊN MÀN HÌNH MÁY TÍNH (PC) ===== */
+  @media (min-width: 768px) {
+    .gate-scene {
+      max-width: 1200px; /* Cho phép không gian cổng rộng ra */
+    }
+    .gate-roof-wrap {
+      max-width: 950px; /* Mái ngói to ra */
+    }
+    .gate-frame {
+      max-width: 900px; /* Khung cổng rộng ra */
+    }
+    .gate-plaque-vn {
+      max-width: 650px; /* Hoành phi to ra */
+      padding: 18px 24px 16px;
+    }
+    .gate-step {
+      max-width: 900px; /* Thềm đá rộng ra */
+    }
+    
+    /* Tăng kích thước trụ cổng và chữ Hán cho cân đối */
+    .gate-pillar {
+      width: 120px;
+    }
+    .han-ch {
+      font-size: 42px;
+    }
+    .phien-ch {
+      font-size: 15px;
+    }
+    .gate-door-ui {
+      gap: 20px; /* Khoảng cách giữa ổ khóa và nút dâng hương rộng hơn */
+    }
+  }
   /* ---------- RESPONSIVE ---------- */
   @media (max-height: 700px) {
     .han-ch { font-size: clamp(20px, 5.4vw, 26px); }
@@ -1297,27 +1330,22 @@ function fitGateToViewport() {
 
   if (!gateIsFullscreen()) return;
 
-  // 1. Đo kích thước khả dụng của màn hình
-  var availW = screen.clientWidth;
+  // Tạm thời bỏ min-height để đo chiều cao thực tế của nội dung cổng
+  var originalMinHeight = scene.style.minHeight;
+  scene.style.minHeight = '0';
+  var needH = scene.scrollHeight;
+  scene.style.minHeight = originalMinHeight;
+
   var availH = screen.clientHeight;
 
-  // 2. Đo kích thước thực tế của khung Cổng
-  var needW = scene.offsetWidth || 620; // Thường max-width là 620px
-  var needH = scene.scrollHeight;
+  if (!availH || !needH) return;
 
-  if (!availW || !availH || !needW || !needH) return;
-
-  // 3. Tính tỷ lệ scale để phóng to/thu nhỏ cho vừa khít
-  var scaleX = availW / needW;
-  var scaleY = availH / needH;
+  // Tính tỷ lệ phóng to
+  var k = availH / needH;
   
-  // Lấy tỷ lệ nhỏ hơn để đảm bảo không bị tràn (overflow)
-  var k = Math.min(scaleX, scaleY);
-
-  // 4. Giới hạn tỷ lệ phóng to (trên PC phóng to tối đa 1.6 lần để không bị vỡ hình)
-  k = Math.min(k, 1.6); 
+  // Trên PC, cho phép phóng to tối đa 1.2 lần (to hơn một chút so với vừa khít)
+  k = Math.min(k, 1.2); 
   
-  // Nếu màn hình quá thấp (điện thoại nằm ngang), thu nhỏ lại và cho phép cuộn
   if (k < 0.62) {
     k = 0.62;
     screen.classList.add("gate-need-scroll");
