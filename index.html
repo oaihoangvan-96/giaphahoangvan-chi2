@@ -65,8 +65,11 @@
     background: #080302;
     color: #ffe08a;
     flex-direction: column; align-items: center;
-    justify-content: flex-start;
+    justify-content: center; /* ĐÃ SỬA: Căn giữa hoàn hảo */
     padding: 0; text-align: center;
+    width: 100vw; /* Đảm bảo tràn chiều ngang */
+    height: 100vh; 
+    height: 100dvh; /* Đảm bảo tràn chiều dọc (kể cả trên mobile) */
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
@@ -142,13 +145,13 @@
   .gate-scene {
     position: relative;
     width: 100%;
-    max-width: 620px;
+    max-width: 620px; /* Giới hạn chiều rộng trên máy tính cho đẹp */
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center; /* ĐÃ SỬA: Căn giữa cổng theo chiều dọc */
     padding: clamp(10px, 3vw, 22px) 0 22px 0;
     box-sizing: border-box;
     background:
@@ -1348,9 +1351,9 @@ function toggleGateFullscreen() {
 function restoreGateFullscreen() {
   var saved = null;
   try { saved = localStorage.getItem("GATE_FULLSCREEN"); } catch (e) {}
-  // Màn hình điện thoại: lần đầu mở thì mặc định bật cho gọn
-  var small = window.matchMedia("(max-width: 480px)").matches;
-  var on = (saved === "1") || (saved === null && small);
+  
+  // ĐÃ SỬA: Mặc định bật fullscreen cho MỌI THIẾT BỊ nếu chưa có cài đặt trước đó
+  var on = (saved === "1") || (saved === null); 
   applyGateFullscreen(on);
 }
 
