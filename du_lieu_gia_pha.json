@@ -44,6 +44,19 @@
       "tước_vị": "Hiển Tổ Khảo",
       "họ_tên": "Tiên Phủ Chi Chi sinh lịch triệu Xã Trưởng kiêm Trưởng đình, Trưởng giáp, Hoàng Công Tự Trọng Biểu Thụy Đức Chính Chân Linh",
       "phối_ngẫu": "Tổ Tỷ Chính Thất: Trần Thị Hiệu Chính Khiết Nhụ Nhân"
+    },
+    {
+      "id": 1,
+      "họ_tên": "hoang van ai",
+      "đời_thứ": 7,
+      "giới_tính": "Nam",
+      "cha_id": null,
+      "mẹ_id": null,
+      "ngành_nhánh": null,
+      "vợ_chồng": null,
+      "năm_sinh": null,
+      "ngày_giỗ_âm": null,
+      "ghi_chú": null
     }
   ],
   "bon_chi_ho_hoang_van": [
