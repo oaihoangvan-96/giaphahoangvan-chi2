@@ -1161,7 +1161,7 @@
           </select>
         </div>
       </div>
-      <div class="table-wrap" id="quickSearchResults"></div>
+      <div class="table-wrap" id="quickSearchResults" style="display:none;"></div>
     </div>
 
     <div class="card">
@@ -1472,7 +1472,7 @@ function processLoadedData(data) {
 
   buildStats();
   populateSelectors();
-  document.getElementById("genFilterSelect").value = "0"; // Phải đúng chữ genFilterSelect
+  document.getElementById("genFilterSelect").value = ""; 
   renderQuickSearch();
 
   buildMemorialRecords();
@@ -1590,6 +1590,18 @@ function populateSelectors() {
 function renderQuickSearch() {
   const kw = boDau(document.getElementById("quickSearchInput").value);
   const genVal = document.getElementById("genFilterSelect").value;
+  const resultDiv = document.getElementById("quickSearchResults");
+  
+  // LOGIC MỚI: Nếu không gõ từ khóa và không chọn lọc Đời -> Ẩn bảng
+  if (!kw && genVal === "") {
+    resultDiv.style.display = "none";
+    resultDiv.innerHTML = "";
+    return;
+  }
+
+  // Nếu có tìm kiếm, bắt đầu hiển thị bảng
+  resultDiv.style.display = "block";
+
   const idMap = {};
   membersList.forEach(m => { idMap[getVal(m, "id")] = getVal(m, "họ_tên", "ho_ten"); });
 
@@ -1602,21 +1614,27 @@ function renderQuickSearch() {
   });
 
   let html = `<table><thead><tr><th>ID</th><th>Đời</th><th>Họ tên</th><th>Giới tính</th><th>Cha</th><th>Vợ/Chồng</th><th>Ngày giỗ / Ghi chú</th></tr></thead><tbody>`;
-  filtered.slice(0, 150).forEach(m => {
-    const chaName = idMap[getVal(m, "cha_id")] || "";
-    const note = [getVal(m, "ngày_giỗ_âm", "ngay_gio_am"), getVal(m, "ghi_chú", "ghi_chu")].filter(Boolean).join(" • ");
-    html += `<tr>
-      <td>${getVal(m, "id") ?? ""}</td>
-      <td>${getVal(m, "đời_thứ", "doi_thu") ?? ""}</td>
-      <td><b>${getVal(m, "họ_tên", "ho_ten") ?? ""}</b></td>
-      <td>${getVal(m, "giới_tính", "gioi_tinh") ?? ""}</td>
-      <td>${chaName}</td>
-      <td>${getVal(m, "vợ_chồng", "vo_chong") ?? ""}</td>
-      <td>${note}</td>
-    </tr>`;
-  });
+  
+  if (filtered.length === 0) {
+    html += `<tr><td colspan="7" style="text-align:center; color:#8b1a1a; font-style:italic;">Không tìm thấy thành viên nào phù hợp.</td></tr>`;
+  } else {
+    filtered.slice(0, 150).forEach(m => {
+      const chaName = idMap[getVal(m, "cha_id")] || "";
+      const note = [getVal(m, "ngày_giỗ_âm", "ngay_gio_am"), getVal(m, "ghi_chú", "ghi_chu")].filter(Boolean).join(" • ");
+      html += `<tr>
+        <td>${getVal(m, "id") ?? ""}</td>
+        <td>${getVal(m, "đời_thứ", "doi_thu") ?? ""}</td>
+        <td><b>${getVal(m, "họ_tên", "ho_ten") ?? ""}</b></td>
+        <td>${getVal(m, "giới_tính", "gioi_tinh") ?? ""}</td>
+        <td>${chaName}</td>
+        <td>${getVal(m, "vợ_chồng", "vo_chong") ?? ""}</td>
+        <td>${note}</td>
+      </tr>`;
+    });
+  }
+  
   html += `</tbody></table>`;
-  document.getElementById("quickSearchResults").innerHTML = html;
+  resultDiv.innerHTML = html;
 }
 
 function buildMemorialRecords() {
