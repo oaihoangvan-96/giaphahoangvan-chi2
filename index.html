@@ -713,9 +713,11 @@
   }
   .message-body {
     color: #3d2010;
-    font-style: italic;
+    /* XÓA BỎ font-style: italic; */
     line-height: 1.72;
-    font-size: clamp(11.5px, 3.2vw, 13.5px);
+    font-size: clamp(12.5px, 3.5vw, 14px); /* Tăng nhẹ kích thước để dễ đọc */
+    font-family: "Times New Roman", Times, serif; /* Dùng font có chân hỗ trợ tiếng Việt tốt */
+    text-align: justify; /* Căn đều 2 bên cho đẹp */
   }
   .message-candles {
     display: flex;
@@ -1078,11 +1080,7 @@
         <div class="message-paper">
           <div class="message-title">🕯️ LỜI TÁC BẠCH 🕯️</div>
           <div class="message-body">
-            "Con cháu họ Hoàng Văn (Chi 2) thành tâm dâng nén tâm hương,<br>
-            kính lạy Thủy tổ cùng các bậc Tiên linh.<br>
-            Cúi xin Tổ tiên chứng giám lòng thành,<br>
-            độ trì cho con cháu thỉnh mở cuốn Gia phả,<br>
-            để tường minh cội nguồn, giữ trọn đạo hiếu."
+            "Con cháu họ Hoàng Văn (Chi 2) thành tâm dâng nén tâm hương, kính lạy Thủy tổ cùng các bậc Tiên linh. Cúi xin Tổ tiên chứng giám lòng thành, độ trì cho con cháu thỉnh mở cuốn Gia phả, để tường minh cội nguồn, giữ trọn đạo hiếu."
           </div>
           <div class="message-candles">
             <div class="gate-candle"><div class="wax"></div><div class="flame"></div></div>
