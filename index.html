@@ -98,7 +98,8 @@
     padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
     transform: scale(var(--gate-fit, 1));
     transform-origin: center center;
-    transition: transform 0.32s ease;
+    /* THÊM DÒNG NÀY: Hiệu ứng zoom mượt mà */
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   #gateScreen.gate-fullscreen .gate-scene .gate-address { display: none; }
   /* trong chế độ toàn màn hình, gộp khoảng trống cho gọn */
@@ -1296,19 +1297,33 @@ function fitGateToViewport() {
 
   if (!gateIsFullscreen()) return;
 
-  // Đo chiều cao thật của cổng (đã bỏ scale) so với chiều cao màn hình
-  var avail = screen.clientHeight - parseFloat(getComputedStyle(scene).paddingTop || 0)
-              - parseFloat(getComputedStyle(scene).paddingBottom || 0);
-  var need = scene.scrollHeight;
+  // 1. Đo kích thước khả dụng của màn hình
+  var availW = screen.clientWidth;
+  var availH = screen.clientHeight;
 
-  if (!avail || !need) return;
+  // 2. Đo kích thước thực tế của khung Cổng
+  var needW = scene.offsetWidth || 620; // Thường max-width là 620px
+  var needH = scene.scrollHeight;
 
-  if (need > avail + 1) {
-    var k = Math.max(0.62, Math.min(1, avail / need));
-    scene.style.setProperty("--gate-fit", k.toFixed(4));
-    // Nếu phải thu quá nhiều (màn hình quá thấp) thì cho cuộn dọc
-    if (k <= 0.64) screen.classList.add("gate-need-scroll");
+  if (!availW || !availH || !needW || !needH) return;
+
+  // 3. Tính tỷ lệ scale để phóng to/thu nhỏ cho vừa khít
+  var scaleX = availW / needW;
+  var scaleY = availH / needH;
+  
+  // Lấy tỷ lệ nhỏ hơn để đảm bảo không bị tràn (overflow)
+  var k = Math.min(scaleX, scaleY);
+
+  // 4. Giới hạn tỷ lệ phóng to (trên PC phóng to tối đa 1.6 lần để không bị vỡ hình)
+  k = Math.min(k, 1.6); 
+  
+  // Nếu màn hình quá thấp (điện thoại nằm ngang), thu nhỏ lại và cho phép cuộn
+  if (k < 0.62) {
+    k = 0.62;
+    screen.classList.add("gate-need-scroll");
   }
+
+  scene.style.setProperty("--gate-fit", k.toFixed(4));
 }
 
 function applyGateFullscreen(on) {
@@ -1352,7 +1367,7 @@ function restoreGateFullscreen() {
   var saved = null;
   try { saved = localStorage.getItem("GATE_FULLSCREEN"); } catch (e) {}
   
-  // ĐÃ SỬA: Mặc định bật fullscreen cho MỌI THIẾT BỊ nếu chưa có cài đặt trước đó
+  // ĐÃ SỬA: Mặc định bật (on = true) cho MỌI THIẾT BỊ ở lần đầu truy cập
   var on = (saved === "1") || (saved === null); 
   applyGateFullscreen(on);
 }
