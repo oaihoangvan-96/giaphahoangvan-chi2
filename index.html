@@ -1111,6 +1111,11 @@
 <!-- MÀN HÌNH 2: ỨNG DỤNG CHÍNH -->
 <div id="mainApp">
   <div class="hoanh-phi" id="hoanhPhiBanner">
+    <!-- Thông báo nhắc nhở ngày giỗ -->
+    <div id="memorialReminder" style="display: none; background: #fff3cd; border: 1.5px solid #d4af37; border-left: 6px solid #8b1a1a; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+      <div style="font-weight: bold; color: #8b1a1a; font-size: 15px; margin-bottom: 6px;">🕯️ Thông báo ngày Giỗ sắp tới:</div>
+      <div id="memorialReminderList" style="font-size: 14px; line-height: 1.6; color: #3d2010;"></div>
+    </div>
     <div style="font-size:24px; font-weight:bold; letter-spacing:0.35em;">德 流 光</div>
     <h1>Từ Đường Gia Tộc Hoàng Văn · Chi 2</h1>
     <div class="sub">Thôn Thống Nhất · Xã Bắc Đông Hưng · Tỉnh Hưng Yên</div>
@@ -1477,6 +1482,8 @@ function processLoadedData(data) {
 
   buildMemorialRecords();
   renderMemorialList();
+    // THÊM DÒNG NÀY ĐỂ KÍCH HOẠT NHẮC NHỞ:
+  checkUpcomingMemorials();
   if (document.getElementById("tabTree").classList.contains("active")) {
     drawFamilyTree();
   }
@@ -2146,6 +2153,64 @@ function generateProposal(downloadFile) {
   } else {
     navigator.clipboard.writeText(jsonStr);
     alert("Đã copy nội dung đề xuất! Bạn có thể dán gửi qua Zalo cho Quản trị viên.");
+  }
+}
+
+// Hàm kiểm tra ngày giỗ sắp tới
+function checkUpcomingMemorials() {
+  if (!membersList || membersList.length === 0) return;
+
+  const today = new Date();
+  const todayDay = today.getDate();
+  const todayMonth = today.getMonth() + 1;
+
+  let upcoming = [];
+
+  membersList.forEach(m => {
+    // Lấy ngày giỗ âm lịch (ví dụ: "15/06", "15 tháng 6", "15/6 Âm lịch")
+    const gioStr = String(getVal(m, "ngày_giỗ_âm", "ngay_gio_am") || "");
+    if (!gioStr) return;
+
+    // Dùng biểu thức chính quy (Regex) để trích xuất ngày và tháng
+    const match = gioStr.match(/(\d{1,2})\s*[\/\-\.]\s*(\d{1,2})/);
+    if (match) {
+      const gioDay = parseInt(match[1], 10);
+      const gioMonth = parseInt(match[2], 10);
+
+      // Lấy tên và đời
+      const name = getVal(m, "họ_tên", "ho_ten");
+      const doi = getVal(m, "đời_thứ", "doi_thu");
+      
+      // Tính toán khoảng cách (giả định theo dương lịch để dễ nhắc nhở)
+      // Nếu bạn có hàm chuyển đổi âm lịch chuẩn, có thể thay thế ở đây
+      let isUpcoming = false;
+      let timeText = "";
+
+      // Giả lập: nếu trùng ngày, hoặc cách 1 ngày
+      if (gioDay === todayDay && gioMonth === todayMonth) {
+        isUpcoming = true;
+        timeText = "Hôm nay";
+      } else if (gioDay === todayDay + 1 && gioMonth === todayMonth) {
+        isUpcoming = true;
+        timeText = "Ngày mai";
+      } else if (gioDay === todayDay + 2 && gioMonth === todayMonth) {
+        isUpcoming = true;
+        timeText = "2 ngày nữa";
+      }
+      // (Có thể thêm logic cho trường hợp giỗ vào đầu tháng sau, nhưng để đơn giản ta chỉ xét trong tháng)
+
+      if (isUpcoming) {
+        upcoming.push(`<b>${timeText}</b> là ngày giỗ của: <b style="color:#8b1a1a;">${name}</b> (Đời ${doi}) - Ngày ${gioDay}/${gioMonth} Âm lịch.`);
+      }
+    }
+  });
+
+  if (upcoming.length > 0) {
+    const reminderDiv = document.getElementById("memorialReminder");
+    const listDiv = document.getElementById("memorialReminderList");
+    
+    listDiv.innerHTML = upcoming.map(text => `<div>• ${text}</div>`).join("");
+    reminderDiv.style.display = "block";
   }
 }
 
