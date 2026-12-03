@@ -1719,40 +1719,36 @@
       </div>
     </section>
   </div> -->
-  <div id="tabTree" class="tab-panel" role="tabpanel">
-    <section class="card">
-      <!-- Bộ lọc gốc & giới tính -->
+  <!-- TAB 2: SƠ ĐỒ CÂY PHẢ HỆ -->
+  <div id="tabTree" class="tab-panel">
+    <div class="card">
       <div class="grid-2" style="margin-bottom:12px;">
         <div>
-          <label>Chọn gốc hiển thị</label>
-          <div class="picker" id="rootPicker">
-            <button type="button" class="picker-btn" id="rootPickerBtn">Toàn bộ phả hệ (từ Thủy tổ)</button>
-            <div class="picker-panel" id="rootPickerPanel" style="display:none;">
-              <input type="text" id="rootPickerSearch" placeholder="Gõ tên để tìm…" autocomplete="off">
-              <ul id="rootPickerList"></ul>
-            </div>
-          </div>
+          <label>🔍 Chọn gốc hiển thị:</label>
+          <select id="treeRootSelect" onchange="drawFamilyTree()"></select>
         </div>
         <div>
-          <label>Lọc theo giới tính</label>
-          <div class="seg" id="genderSeg">
-            <button type="button" data-v="all" class="on">Tất cả</button>
-            <button type="button" data-v="nam">Chỉ Nam</button>
-            <button type="button" data-v="nu">Chỉ Nữ</button>
-          </div>
+          <label>🚻 Lọc theo Giới tính:</label>
+          <select id="treeGenderSelect" onchange="drawFamilyTree()">
+            <option value="all">Tất cả (Nam &amp; Nữ)</option>
+            <option value="nam">Chỉ Nam</option>
+            <option value="nu">Chỉ Nữ</option>
+          </select>
         </div>
       </div>
-
-      <!-- Thanh công cụ điều khiển nhanh -->
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; align-items:center;">
-        <button type="button" class="btn-sm" onclick="expandAllNodes()">📂 Mở rộng tất cả</button>
-        <button type="button" class="btn-sm" onclick="collapseToDepth(2)">📁 Thu gọn (chỉ hiện 2 đời đầu)</button>
-        <span style="font-size:13px; color:#666; margin-left:auto;">💡 Nhấn vào thẻ của từng người để đóng/mở đời con</span>
+      <div id="treeWrap">
+        <div class="tree-toolbar">
+          <button onclick="treeExpandAll()">Mở rộng tất cả</button>
+          <button onclick="treeCollapse()">Thu gọn (3 đời đầu)</button>
+          <button type="button" onclick="zoomTree(0.15)">➕ Phóng to</button>
+          <button type="button" onclick="zoomTree(-0.15)">➖ Thu nhỏ</button>
+          <button onclick="treeResetZoom()">Căn giữa</button>
+          <!-- <button onclick="TEN_HAM_CAN_GIUA_CU_CUA_BAN()">🎯 Căn giữa</button> -->
+          <span>💡 <i>Bấm thẻ để đóng/mở • Kéo để di chuyển • Cuộn chuột để thu phóng</i></span>
+        </div>
+        <svg id="treeSvg" width="100%" height="640"></svg>
       </div>
-
-      <!-- Khung hiển thị sơ đồ cây phân cấp -->
-      <div id="familyTreeContainer" class="tree-wrapper"></div>
-    </section>
+    </div>
   </div>
 
   <!-- TAB 3 -->
