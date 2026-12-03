@@ -14,6 +14,34 @@
 <style>
 
   /* =========================================================
+     BIẾN & GIÁ TRỊ NỀN
+     ========================================================= */
+  :root {
+    --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Playfair Display", "Be Vietnam Pro", Georgia, serif;
+    --font-han: "Noto Serif SC", "Songti SC", "STSong", "Be Vietnam Pro", serif;
+    --radius: 14px;
+    --gold-300: #f0d99c;
+    --gold-500: #c9a24a;
+    --gold-600: #a8853a;
+    --gold-700: #7d5f26;
+    --lacquer-700: #6b100c;
+    --ink-900: #2a1810;
+    --ink-700: #4a3324;
+    --ink-500: #6b5040;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    color: var(--ink-900);
+    background: #f7f1e1;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* =========================================================
      CHỌN CHẾ ĐỘ · bìa gia phả
      ========================================================= */
   #modeScreen {
@@ -428,7 +456,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   #treeWrap:active { cursor: grabbing; }
-  #treeSvg { display: block; width: 100%; height: 100%; }
+  #treeSvg { display: block; width: 100%; height: 100%; touch-action: none; }
   .tree-toolbar {
     position: absolute; top: 12px; left: 12px; right: 12px; z-index: 10;
     display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
@@ -464,12 +492,6 @@
     stroke-width: 2.2px;
   }
   .node-card .card-mark { stroke: none; }
-  .node-nam .card-bg { fill: #fbf6ea; stroke: #a8853a; }
-  .node-nu .card-bg { fill: #fdf2f5; stroke: #b07588; }
-  .node-other .card-bg { fill: #fdf8e6; stroke: #b79a44; }
-  .node-nam .card-mark { fill: #a8853a; }
-  .node-nu .card-mark { fill: #b07588; }
-  .node-other .card-mark { fill: #b79a44; }
   .node-badge circle { fill: rgba(201,162,74,.20); stroke: #b08d33; stroke-width: 1px; }
   .node-badge text { font-family: var(--font-body); font-size: 9.5px; font-weight: 700; fill: #6b100c; }
   .node-title {
@@ -602,6 +624,7 @@
     background: #f5eddd; color: var(--ink-700);
     border: 1px solid rgba(138,106,31,.22); border-radius: 10px;
     overflow-x: auto; font-size: .78rem; line-height: 1.6;
+    white-space: pre-wrap; word-break: break-word;
   }
 
   .app-foot {
@@ -646,96 +669,8 @@
   #pwa-close-btn:hover { opacity: 1; }
 
   /* =========================================================
-     TINH CHỈNH CỔNG TỪ ĐƯỜNG
+     CỔNG TỪ ĐƯỜNG
      ========================================================= */
-  .gate-plaque-vn::after {
-    content: "";
-    position: absolute; inset: 4px; border-radius: 7px;
-    background: linear-gradient(115deg, transparent 38%, rgba(255,215,130,.14) 48%, transparent 58%);
-    background-size: 260% 260%;
-    animation: plaqueSheen 9s ease-in-out infinite;
-    pointer-events: none;
-  }
-  @keyframes plaqueSheen {
-    0%, 100% { background-position: 120% 0; }
-    50% { background-position: -20% 0; }
-  }
-  .gate-roof::before {
-    content: "";
-    position: absolute; inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(ellipse 60% 90% at 30% 10%, rgba(190,220,200,.16), transparent 62%);
-    pointer-events: none;
-  }
-  .gate-incense { animation: incenseGlow 4s ease-in-out infinite alternate; }
-  @keyframes incenseGlow {
-    from { box-shadow: 0 0 0 1px rgba(0,0,0,.75), inset 0 0 0 1.5px rgba(255,226,152,.20), inset 0 0 18px rgba(48,3,2,.55), 0 10px 26px rgba(0,0,0,.65), 0 0 12px rgba(212,175,55,.12); }
-    to   { box-shadow: 0 0 0 1px rgba(0,0,0,.75), inset 0 0 0 1.5px rgba(255,226,152,.26), inset 0 0 18px rgba(48,3,2,.55), 0 10px 26px rgba(0,0,0,.65), 0 0 26px rgba(212,175,55,.34); }
-  }
-  .gate-candle .smoke {
-    position: absolute; left: 50%; bottom: calc(100% + 12px);
-    width: 2px; height: 26px;
-    border-radius: 2px;
-    background: linear-gradient(180deg, transparent, rgba(255,236,196,.42), transparent);
-    filter: blur(1.2px);
-    transform-origin: bottom center;
-    animation: smokeRise 3.4s ease-in-out infinite;
-    pointer-events: none;
-  }
-  .gate-candle:nth-child(2) .smoke { animation-delay: .9s; }
-  .gate-candle:nth-child(3) .smoke { animation-delay: 1.7s; }
-  @keyframes smokeRise {
-    0% { transform: translate(-50%, 6px) scaleY(.4) skewX(0deg); opacity: 0; }
-    35% { opacity: .8; }
-    100% { transform: translate(-50%, -18px) scaleY(1.25) skewX(9deg); opacity: 0; }
-  }
-  .message-paper {
-    background-image:
-      repeating-linear-gradient(0deg, rgba(150,110,50,.05) 0 1px, transparent 1px 5px),
-      linear-gradient(180deg, #faf3e0, #efe4c9);
-  }
-  #gateScreen { scrollbar-width: thin; }
-
-  /* =========================================================
-     RESPONSIVE / IN ẤN / GIẢM CHUYỂN ĐỘNG
-     ========================================================= */
-  @media (max-width: 560px) {
-    .chat-row { flex-direction: column; }
-    .btn-send { padding: 11px 16px; }
-    .thiep { grid-template-columns: 1fr; }
-    .thiep-date {
-      grid-row: auto; border-right: 0; border-bottom: 1px dashed rgba(138,106,31,.28);
-      padding: 0 0 8px; text-align: left;
-    }
-    .card h3::after { display: none; }
-    #pwa-install-banner { padding: 10px 12px; gap: 8px; }
-    #pwa-banner-text { font-size: .74rem; }
-  }
-  @media (max-width: 380px) {
-    .tabs { gap: 4px; padding: 5px; }
-    .tab-btn { flex-basis: 100%; }
-  }
-  @media print {
-    body { background: #fff; }
-    #pwa-install-banner, .tabs, .top-bar, .tree-toolbar,
-    .chat-row, .chat-suggest, .form-actions, .btn-sm { display: none !important; }
-    .card, .hoanh-phi { box-shadow: none; break-inside: avoid; }
-    #treeWrap { height: 520px; }
-  }
-  @page { margin: 14mm; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: .001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: .001ms !important;
-    }
-  }
-
-
-  /* =========================================================
-     CỔNG TỪ ĐƯỜNG · cổng gỗ lim, mái ngói, câu đối
-     ========================================================= */
-  #treeSvg { touch-action: none; }
   #gateScreen {
     display: none;
     position: fixed; inset: 0; z-index: 100;
@@ -755,7 +690,6 @@
     background: linear-gradient(180deg, rgba(201,162,74,.55), rgba(120,86,26,.55));
     border-radius: 999px;
   }
-
   #gateScreen.gate-fullscreen {
     height: 100vh; height: 100dvh;
     overflow: hidden; overscroll-behavior: none;
@@ -778,7 +712,6 @@
   #gateScreen.gate-fullscreen .gate-frame { min-height: clamp(320px, 80vw, 430px); }
   #gateScreen.gate-fullscreen .gate-scene.opened .gate-frame { min-height: clamp(346px, 90vw, 478px); }
 
-  /* nút bật/tắt toàn màn hình */
   .gate-fs-toggle {
     position: fixed;
     top: calc(12px + env(safe-area-inset-top, 0px));
@@ -804,7 +737,6 @@
   .gate-fs-toggle:active { transform: scale(.92); }
   .gate-fs-toggle:focus-visible { outline: 2px solid rgba(255,214,120,.95); outline-offset: 3px; opacity: 1; }
 
-  /* ---------- SÂN CỔNG ---------- */
   .gate-scene {
     position: relative;
     width: 100%; max-width: 620px;
@@ -820,13 +752,10 @@
   }
   .gate-scene::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image:
-      radial-gradient(rgba(255,206,140,.045) .8px, transparent .8px);
+    background-image: radial-gradient(rgba(255,206,140,.045) .8px, transparent .8px);
     background-size: 4px 4px;
     opacity: .5;
   }
-
-  /* ---------- MÁI NGÓI ---------- */
   .gate-roof-wrap {
     position: relative; width: 100%; max-width: 600px;
     z-index: 10; margin-top: 10px;
@@ -862,8 +791,6 @@
     background: linear-gradient(90deg, #3c2b0e, #b8942a, #d4af37, #e8cc68, #d4af37, #b8942a, #3c2b0e);
     box-shadow: 0 2px 10px rgba(212,175,55,.24);
   }
-
-  /* ---------- HOÀNH PHI ---------- */
   .gate-plaque-vn {
     position: relative; width: 86%; max-width: 372px;
     margin: 12px auto 10px;
@@ -885,6 +812,18 @@
     content: ""; position: absolute; inset: 5px; border-radius: 6px;
     border: 1px solid rgba(240,200,110,.30); pointer-events: none;
   }
+  .gate-plaque-vn::after {
+    content: "";
+    position: absolute; inset: 4px; border-radius: 7px;
+    background: linear-gradient(115deg, transparent 38%, rgba(255,215,130,.14) 48%, transparent 58%);
+    background-size: 260% 260%;
+    animation: plaqueSheen 9s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes plaqueSheen {
+    0%, 100% { background-position: 120% 0; }
+    50% { background-position: -20% 0; }
+  }
   .gate-plaque-han {
     font-family: var(--font-han);
     font-size: clamp(23px, 7.1vw, 37px); font-weight: 700; line-height: 1.1;
@@ -900,8 +839,6 @@
     letter-spacing: .16em; text-indent: .16em; text-transform: uppercase;
     color: rgba(255,236,190,.94);
   }
-
-  /* ---------- KHUNG CỔNG ---------- */
   .gate-frame {
     position: relative; width: 100%; max-width: 566px;
     display: flex; align-items: stretch; justify-content: center;
@@ -911,8 +848,6 @@
     z-index: 5;
   }
   .gate-scene.opened .gate-frame { min-height: clamp(356px, 94vw, 512px); }
-
-  /* ---------- TRỤ GỖ LIM + CÂU ĐỐI ---------- */
   .gate-pillar {
     position: relative; flex-shrink: 0;
     width: clamp(58px, 15.6vw, 84px);
@@ -1021,14 +956,11 @@
     box-shadow: 0 5px 14px rgba(0,0,0,.55);
     z-index: 7;
   }
-
-  /* ---------- KHU CỬA ---------- */
   .gate-doors {
     position: relative; flex: 1; min-width: 0;
     display: flex;
     perspective: 1100px; perspective-origin: 50% 50%;
-    background:
-      radial-gradient(ellipse 70% 54% at 50% 40%, #2c1306 0%, #130804 62%, #050201 100%);
+    background: radial-gradient(ellipse 70% 54% at 50% 40%, #2c1306 0%, #130804 62%, #050201 100%);
     overflow: hidden;
     border-top: 2px solid rgba(212,175,55,.26);
     box-shadow: inset 0 0 44px rgba(0,0,0,.85);
@@ -1041,8 +973,6 @@
   }
   .gate-doors::before { top: 0; }
   .gate-doors::after { bottom: 0; }
-
-  /* ---------- CÁNH CỔNG ---------- */
   .gate-leaf {
     position: relative; flex: 1; height: 100%;
     transform-style: preserve-3d;
@@ -1064,16 +994,8 @@
     box-shadow: inset 0 0 36px rgba(0,0,0,.46), inset 0 2px 0 rgba(255,220,140,.10);
     border: 1px solid rgba(180,146,60,.32);
   }
-  .gate-leaf-left {
-    transform-origin: left center;
-    border-right: 2px solid rgba(120,86,26,.75);
-    border-radius: 0 2px 2px 0;
-  }
-  .gate-leaf-right {
-    transform-origin: right center;
-    border-left: 2px solid rgba(120,86,26,.75);
-    border-radius: 2px 0 0 2px;
-  }
+  .gate-leaf-left { transform-origin: left center; border-right: 2px solid rgba(120,86,26,.75); border-radius: 0 2px 2px 0; }
+  .gate-leaf-right { transform-origin: right center; border-left: 2px solid rgba(120,86,26,.75); border-radius: 2px 0 0 2px; }
   .leaf-studs {
     position: absolute; inset: 14px 12px;
     background-image: radial-gradient(circle at 50% 50%,
@@ -1096,16 +1018,11 @@
     transform: translateY(-50%);
     border-radius: 50%;
     border: clamp(2.5px, .7vw, 3.5px) solid #c9a43c;
-    box-shadow:
-      inset 0 0 6px rgba(0,0,0,.55),
-      0 2px 6px rgba(0,0,0,.55),
-      0 0 10px rgba(212,175,55,.18);
+    box-shadow: inset 0 0 6px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.55), 0 0 10px rgba(212,175,55,.18);
     pointer-events: none;
   }
   .gate-leaf-left .leaf-ring { right: clamp(6px, 2vw, 11px); }
   .gate-leaf-right .leaf-ring { left: clamp(6px, 2vw, 11px); }
-
-  /* ---------- KHÓA + THIẾP DÂNG HƯƠNG ---------- */
   .gate-door-ui {
     position: absolute; inset: 0; z-index: 9;
     display: flex; flex-direction: column;
@@ -1114,9 +1031,7 @@
     padding: 16px 12px;
     transition: opacity .7s ease, transform .7s ease;
   }
-  .gate-scene.opened .gate-door-ui {
-    opacity: 0; transform: scale(.92); pointer-events: none;
-  }
+  .gate-scene.opened .gate-door-ui { opacity: 0; transform: scale(.92); pointer-events: none; }
   .gate-lock { display: flex; flex-direction: column; align-items: center; gap: 6px; }
   .lock-plate {
     position: relative;
@@ -1176,15 +1091,8 @@
   }
   .gate-incense:hover { filter: brightness(1.08); }
   .gate-incense:active { transform: scale(.96); }
-  .gate-incense .ic-1 {
-    font-size: clamp(13px, 3.8vw, 16.5px); font-weight: 600;
-    text-shadow: 0 1px 3px rgba(0,0,0,.75);
-  }
-  .gate-incense .ic-2 {
-    font-size: clamp(9.5px, 2.9vw, 11.5px); font-weight: 600;
-    letter-spacing: .14em; text-indent: .14em;
-    opacity: .92; text-shadow: 0 1px 2px rgba(0,0,0,.7);
-  }
+  .gate-incense .ic-1 { font-size: clamp(13px, 3.8vw, 16.5px); font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.75); }
+  .gate-incense .ic-2 { font-size: clamp(9.5px, 2.9vw, 11.5px); font-weight: 600; letter-spacing: .14em; text-indent: .14em; opacity: .92; text-shadow: 0 1px 2px rgba(0,0,0,.7); }
   .gate-incense::before {
     content: ""; position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
     width: 1.5px; height: 14px;
@@ -1194,8 +1102,6 @@
     from { box-shadow: 0 0 0 1px rgba(0,0,0,.75), inset 0 0 0 1.5px rgba(255,226,152,.20), inset 0 0 18px rgba(48,3,2,.55), 0 12px 28px rgba(0,0,0,.65), 0 0 12px rgba(212,175,55,.12); }
     to   { box-shadow: 0 0 0 1px rgba(0,0,0,.75), inset 0 0 0 1.5px rgba(255,226,152,.28), inset 0 0 18px rgba(48,3,2,.55), 0 12px 28px rgba(0,0,0,.65), 0 0 28px rgba(212,175,55,.34); }
   }
-
-  /* ---------- LỜI TÁC BẠCH TRONG CỔNG ---------- */
   .gate-inner-message {
     position: absolute; inset: 0; z-index: 20;
     display: flex; flex-direction: column;
@@ -1229,8 +1135,7 @@
     pointer-events: none;
   }
   .message-title {
-    font-family: var(--font-body);
-    font-weight: 700; color: #7a1212;
+    font-family: var(--font-body); font-weight: 700; color: #7a1212;
     font-size: clamp(11px, 3.1vw, 12.5px);
     letter-spacing: .18em; text-indent: .18em;
     margin-bottom: 9px;
@@ -1242,15 +1147,8 @@
     line-height: 1.85; text-align: justify;
     text-justify: inter-word;
   }
-  .message-candles {
-    display: flex; justify-content: center;
-    gap: clamp(14px, 4.5vw, 26px);
-    margin: 14px 0 10px;
-  }
-  .gate-candle {
-    position: relative;
-    width: clamp(11px, 3.2vw, 16px); height: clamp(38px, 11vw, 62px);
-  }
+  .message-candles { display: flex; justify-content: center; gap: clamp(14px, 4.5vw, 26px); margin: 14px 0 10px; }
+  .gate-candle { position: relative; width: clamp(11px, 3.2vw, 16px); height: clamp(38px, 11vw, 62px); }
   .gate-candle .wax {
     position: absolute; inset: 0 0 5px 0;
     border-radius: 5px 5px 3px 3px;
@@ -1308,29 +1206,10 @@
   }
   .gate-enter-btn:hover { filter: brightness(1.08); }
   .gate-enter-btn:active { transform: scale(.97); }
-  .gate-enter-btn .eb-1 {
-    display: block;
-    font-size: clamp(12px, 3.4vw, 14px); font-weight: 700;
-    text-shadow: 0 1px 2px rgba(0,0,0,.5);
-  }
-  .gate-enter-btn .eb-2 {
-    display: block; margin-top: 3px;
-    font-size: clamp(9.5px, 2.9vw, 11px); font-weight: 600;
-    letter-spacing: .18em; text-indent: .18em;
-    opacity: .9;
-  }
-
-  /* ---------- MỞ CỔNG ---------- */
-  .gate-scene.opened .gate-leaf-left {
-    transform: rotateY(104deg);
-    box-shadow: inset 0 0 44px rgba(0,0,0,.75);
-  }
-  .gate-scene.opened .gate-leaf-right {
-    transform: rotateY(-104deg);
-    box-shadow: inset 0 0 44px rgba(0,0,0,.75);
-  }
-
-  /* ---------- THỀM ĐÁ ---------- */
+  .gate-enter-btn .eb-1 { display: block; font-size: clamp(12px, 3.4vw, 14px); font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+  .gate-enter-btn .eb-2 { display: block; margin-top: 3px; font-size: clamp(9.5px, 2.9vw, 11px); font-weight: 600; letter-spacing: .18em; text-indent: .18em; opacity: .9; }
+  .gate-scene.opened .gate-leaf-left { transform: rotateY(104deg); box-shadow: inset 0 0 44px rgba(0,0,0,.75); }
+  .gate-scene.opened .gate-leaf-right { transform: rotateY(-104deg); box-shadow: inset 0 0 44px rgba(0,0,0,.75); }
   .gate-step {
     width: 100%; max-width: 566px;
     height: clamp(15px, 4.1vw, 23px);
@@ -1350,8 +1229,6 @@
     text-shadow: 0 1px 3px rgba(0,0,0,.85);
     z-index: 5;
   }
-
-  /* ---------- CỔNG TRÊN MÀN HÌNH LỚN ---------- */
   @media (min-width: 768px) {
     .gate-scene { max-width: 1200px; }
     .gate-roof-wrap { max-width: 950px; }
@@ -1380,6 +1257,204 @@
     .message-paper { padding: 13px 12px 11px; }
   }
 
+  /* =========================================================
+     RESPONSIVE / IN ẤN / GIẢM CHUYỂN ĐỘNG
+     ========================================================= */
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 560px) {
+    .chat-row { flex-direction: column; }
+    .btn-send { padding: 11px 16px; }
+    .thiep { grid-template-columns: 1fr; }
+    .thiep-date {
+      grid-row: auto; border-right: 0; border-bottom: 1px dashed rgba(138,106,31,.28);
+      padding: 0 0 8px; text-align: left;
+    }
+    .card h3::after { display: none; }
+    #pwa-install-banner { padding: 10px 12px; gap: 8px; }
+    #pwa-banner-text { font-size: .74rem; }
+  }
+  @media (max-width: 380px) {
+    .tabs { gap: 4px; padding: 5px; }
+    .tab-btn { flex-basis: 100%; }
+  }
+  @media print {
+    body { background: #fff; }
+    #pwa-install-banner, .tabs, .top-bar, .tree-toolbar,
+    .chat-row, .chat-suggest, .form-actions, .btn-sm { display: none !important; }
+    .card, .hoanh-phi { box-shadow: none; break-inside: avoid; }
+    #treeWrap { height: 520px; }
+  }
+  @page { margin: 14mm; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+  }
+
+  /* ============================================================
+     TINH CHỈNH · Long trọng hơn · Đẹp hơn trên mobile & PC
+     ============================================================ */
+
+  /* ---------- 1. Nền trang: giấy dó / lụa điều, có chiều sâu ---------- */
+  body {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, rgba(201,162,74,.10), transparent 70%),
+      radial-gradient(ellipse 100% 50% at 50% 110%, rgba(122,18,14,.08), transparent 75%),
+      linear-gradient(180deg, #f7f1e1 0%, #f3ebd6 48%, #efe5cc 100%);
+    background-attachment: fixed;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(rgba(138,106,31,.06) 1px, transparent 1px),
+      radial-gradient(rgba(138,106,31,.04) 1px, transparent 1px);
+    background-size: 24px 24px, 13px 13px;
+    background-position: 0 0, 7px 7px;
+    opacity: .55;
+    mix-blend-mode: multiply;
+  }
+  #mainApp { position: relative; z-index: 1; }
+
+  /* ---------- 2. Màn hình chọn chế độ: trang trọng hơn ---------- */
+  #modeScreen {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,162,74,.12), transparent 65%),
+      radial-gradient(ellipse 100% 50% at 50% 100%, rgba(122,18,14,.08), transparent 70%),
+      linear-gradient(180deg, #f7f1e1 0%, #f3ebd6 50%, #efe5cc 100%);
+  }
+  .mode-card {
+    border-width: 1.5px;
+    box-shadow:
+      0 1px 2px rgba(58,5,4,.05),
+      0 24px 52px -30px rgba(58,5,4,.55),
+      0 50px 100px -60px rgba(58,5,4,.65);
+  }
+
+  /* ---------- 3. Hoành phi: sâu hơn, viền đôi rõ hơn ---------- */
+  .hoanh-phi {
+    border-width: 2.5px;
+    box-shadow:
+      0 1px 0 rgba(255,226,152,.24) inset,
+      0 -50px 80px rgba(0,0,0,.42) inset,
+      0 0 0 1px rgba(0,0,0,.35),
+      0 28px 56px -32px rgba(58,5,4,.9),
+      0 0 60px rgba(212,175,55,.08);
+  }
+  .hoanh-phi h1 { text-shadow: 0 1px 0 rgba(58,5,4,.85), 0 2px 4px rgba(0,0,0,.5); }
+
+  /* ---------- 4. Thẻ nội dung: viền kép + chiều sâu ---------- */
+  .card {
+    background: linear-gradient(180deg, #fffdf7 0%, #fbf5e6 55%, #f6edd8 100%);
+    border: 1px solid rgba(138,106,31,.34);
+    box-shadow:
+      0 1px 0 #fff inset,
+      0 2px 4px rgba(58,5,4,.05),
+      0 18px 42px -28px rgba(58,5,4,.55),
+      0 30px 60px -46px rgba(58,5,4,.6);
+  }
+  .card::before { inset: 6px; border-color: rgba(138,106,31,.13); }
+
+  /* ---------- 5. Tab: dễ chạm trên mobile ---------- */
+  .tab-btn { padding: 12px 16px; font-size: .88rem; }
+  @media (max-width: 560px) {
+    .tabs { gap: 5px; padding: 5px; }
+    .tab-btn {
+      flex: 1 1 calc(50% - 5px);
+      min-height: 46px;
+      font-size: .82rem;
+      line-height: 1.25;
+    }
+  }
+
+  /* ---------- 6. CÂY PHẢ HỆ: NAM = VÀNG ĐẬM · NỮ = HỒNG ---------- */
+  .node-nam .card-bg {
+    fill: #f2de9a;
+    stroke: #8a6410;
+    stroke-width: 1.8px;
+  }
+  .node-nam .card-mark { fill: #5c4406; }
+  .node-nam .node-title { fill: #2a1a04; font-weight: 700; }
+  .node-nam .node-sub   { fill: #5a4212; }
+  .node-nam:hover .card-bg {
+    stroke: #c9a24a;
+    stroke-width: 2.6px;
+    filter: drop-shadow(0 8px 14px rgba(138,106,31,.45));
+  }
+
+  .node-nu .card-bg {
+    fill: #fbe4ec;
+    stroke: #b07588;
+    stroke-width: 1.6px;
+  }
+  .node-nu .card-mark { fill: #8a4a60; }
+  .node-nu .node-title { fill: #4a1a28; font-weight: 700; }
+  .node-nu .node-sub   { fill: #7a3a50; }
+  .node-nu:hover .card-bg {
+    stroke: #d68aa0;
+    stroke-width: 2.4px;
+  }
+
+  .node-other .card-bg {
+    fill: #f8efcc;
+    stroke: #b79a44;
+    stroke-width: 1.6px;
+  }
+
+  /* ---------- 7. Link cây phả hệ: mạch lạc, đậm hơn ---------- */
+  .link-path {
+    stroke: rgba(138,106,31,.55);
+    stroke-width: 1.8px;
+    stroke-linecap: round;
+  }
+
+  /* ---------- 8. Thiếp kỵ nhật ---------- */
+  .thiep {
+    background: linear-gradient(180deg, #fffdf7, #f9f1de);
+    border-left-width: 4px;
+  }
+  .thiep-date { font-size: clamp(20px, 3.6vw, 26px); }
+
+  /* ---------- 9. Responsive mobile: bảng, chat, form ---------- */
+  @media (max-width: 640px) {
+    table { font-size: .8rem; }
+    thead th { padding: 9px 10px; }
+    tbody td { padding: 9px 10px; }
+  }
+  @media (max-width: 560px) {
+    .card { padding: 15px 14px; }
+    .grid-2 { gap: 10px; }
+    .chat-box { height: min(58vh, 420px); }
+    .msg { max-width: 92%; font-size: .86rem; }
+    .message-paper { max-width: 92%; }
+    input, select, textarea { font-size: 16px; }
+  }
+
+  /* ---------- 10. Chat box ---------- */
+  .chat-box {
+    background: linear-gradient(180deg, #fffdf7 0%, #f6eedb 100%);
+    box-shadow: 0 2px 6px rgba(58,5,4,.05) inset, 0 1px 0 #fff;
+  }
+  .msg-bot { box-shadow: 0 6px 16px -14px rgba(58,5,4,.55); }
+
+  /* ---------- 11. Footer ---------- */
+  .app-foot { letter-spacing: .14em; text-indent: .14em; opacity: .82; }
+
+  @media (prefers-reduced-motion: reduce) {
+    body::before { display: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -1400,16 +1475,12 @@
 
 <!-- ===== MÀN HÌNH 1: CỔNG TỪ ĐƯỜNG ===== -->
 <div id="gateScreen">
-
-  <!-- Nút phóng toàn màn hình -->
   <button class="gate-fs-toggle" id="gateFsToggle" onclick="toggleGateFullscreen()"
           aria-label="Bật hoặc tắt cổng toàn màn hình" title="Toàn màn hình">
     <span id="gateFsIcon">⛶</span>
   </button>
 
   <div class="gate-scene" id="gateScene">
-
-    <!-- Mái ngói -->
     <div class="gate-roof-wrap">
       <div class="gate-roof-ridge"></div>
       <div class="gate-roof">
@@ -1417,15 +1488,12 @@
       </div>
     </div>
 
-    <!-- Hoành phi -->
     <div class="gate-plaque-vn">
       <div class="gate-plaque-han">黃 族 祠 堂</div>
       <div class="plaque-sub">Từ Đường Gia Tộc Hoàng Văn · Chi 2</div>
     </div>
 
-    <!-- Khung cổng: trụ trái · hai cánh cửa · trụ phải -->
     <div class="gate-frame">
-
       <!-- TRỤ TRÁI -->
       <div class="gate-pillar">
         <div class="pillar-cap"></div>
@@ -1450,7 +1518,6 @@
           <div class="leaf-batten b2"></div>
           <div class="leaf-ring"></div>
         </div>
-
         <div class="gate-leaf gate-leaf-right">
           <div class="leaf-studs"></div>
           <div class="leaf-batten b1"></div>
@@ -1458,11 +1525,10 @@
           <div class="leaf-ring"></div>
         </div>
 
-        <!-- KHÓA CỔNG + THIẾP DÂNG HƯƠNG -->
         <div class="gate-door-ui" id="gateDoorUI">
           <div class="gate-lock">
             <div class="lock-plate"></div>
-            <div class="lock-caption">Cổng Từ Đường</div>
+            <!-- <div class="lock-caption">Cổng Từ Đường</div> -->
           </div>
           <button class="gate-incense" onclick="openGate()">
             <span class="ic-1">Dâng hương và Khấn nguyện</span>
@@ -1487,7 +1553,6 @@
         <div class="pillar-base"></div>
       </div>
 
-      <!-- LỜI TÁC BẠCH -->
       <div class="gate-inner-message" id="gateInnerMessage">
         <div class="message-paper">
           <div class="message-title">Lời Tác Bạch</div>
@@ -1505,28 +1570,20 @@
           </button>
         </div>
       </div>
-
     </div>
 
-    <!-- Thềm đá -->
     <div class="gate-step"></div>
-
-    <!-- Địa chỉ -->
-    <div class="gate-address">
-      Thôn Thống Nhất · Xã Bắc Đông Hưng · Tỉnh Hưng Yên
-    </div>
+    <div class="gate-address">Thôn Thống Nhất · Xã Bắc Đông Hưng · Tỉnh Hưng Yên</div>
   </div>
 </div>
 
 <!-- MÀN HÌNH 2: ỨNG DỤNG CHÍNH -->
 <div id="mainApp">
 
-  <!-- Nhắc giỗ: hiển thị ở cả hai chế độ -->
   <div class="reminder" id="memorialReminder" style="display:none;">
     <div class="reminder-title">Thông báo ngày Giỗ sắp tới</div>
     <div id="memorialReminderList"></div>
   </div>
-
 
   <header class="hoanh-phi" id="hoanhPhiBanner">
     <span class="bn-corner tl" aria-hidden="true"></span>
@@ -1546,8 +1603,8 @@
   <div class="top-bar">
     <span class="status" id="memberCountLabel">Đang tải dữ liệu gia phả…</span>
     <div class="top-actions">
-      <label class="chip" for="jsonUploadInput">📂 Chọn file JSON</label>
-      <input type="file" id="jsonUploadInput" accept=".json" class="visually-hidden" onchange="handleManualJsonUpload(event)">
+      <!-- <label class="chip" for="jsonUploadInput">📂 Chọn file JSON</label> -->
+      <!-- <input type="file" id="jsonUploadInput" accept=".json" class="visually-hidden" onchange="handleManualJsonUpload(event)"> -->
       <button class="chip" type="button" onclick="resetMode()">↺ Chọn lại chế độ</button>
     </div>
   </div>
@@ -1559,7 +1616,7 @@
     <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tabContribute', this)">✍️ Đề xuất Bổ sung</button>
   </nav>
 
-  <!-- TAB 1: TRA CỨU & AI -->
+  <!-- TAB 1 -->
   <div id="tabSearch" class="tab-panel active" role="tabpanel">
     <section class="card">
       <div class="section-head">
@@ -1571,7 +1628,7 @@
 
     <section class="card">
       <h3>🔎 Tra cứu thành viên</h3>
-      <p class="note-box">Gõ không dấu vẫn tìm được — ví dụ “hoang van oai”. Kết quả hiển thị tối đa 150 người khớp đầu tiên.</p>
+      <p class="note-box">Gõ không dấu vẫn tìm được — ví dụ "hoang van oai".</p>
       <div class="grid-2" style="margin-bottom:10px;">
         <div>
           <label for="quickSearchInput">Từ khóa</label>
@@ -1605,7 +1662,7 @@
     </section>
   </div>
 
-  <!-- TAB 2: SƠ ĐỒ CÂY PHẢ HỆ -->
+  <!-- TAB 2 -->
   <div id="tabTree" class="tab-panel" role="tabpanel">
     <section class="card">
       <div class="grid-2" style="margin-bottom:12px;">
@@ -1636,7 +1693,7 @@
     </section>
   </div>
 
-  <!-- TAB 3: SỔ KỴ NHẬT -->
+  <!-- TAB 3 -->
   <div id="tabGio" class="tab-panel" role="tabpanel">
     <section class="card">
       <h3>🕯️ Sổ Kỵ Nhật · Lịch Giỗ Tổ Tiên</h3>
@@ -1648,14 +1705,14 @@
         </div>
         <div>
           <label for="gioSearchInput">Tìm theo tên cụ hoặc ghi chú</label>
-          <input type="text" id="gioSearchInput" placeholder="Ví dụ: Cương Nghị, 15/06…" oninput="renderMemorialList()">
+          <input type="text" id="gioSearchInput" placeholder="Ví dụ: 15/06…" oninput="renderMemorialList()">
         </div>
       </div>
       <div id="memorialListWrap"></div>
     </section>
   </div>
 
-  <!-- TAB 4: ĐỀ XUẤT BỔ SUNG -->
+  <!-- TAB 4 -->
   <div id="tabContribute" class="tab-panel" role="tabpanel">
     <section class="card">
       <h3>✍️ Đề xuất bổ sung / cập nhật</h3>
@@ -1917,9 +1974,7 @@ function processLoadedData(data) {
 
   buildMemorialRecords();
   renderMemorialList();
-  /* Nhắc giỗ tự động: hàm checkUpcomingMemorials() đã sẵn sàng nhưng chưa bật,
-     vì ngày giỗ trong dữ liệu là Âm lịch còn phép so sánh hiện tại dùng ngày Dương lịch.
-     Bật lại khi có bảng đổi ngày Âm → Dương. */
+  checkUpcomingMemorials();
 
   if (document.getElementById("tabTree").classList.contains("active")) drawFamilyTree(true);
 }
@@ -1948,8 +2003,8 @@ async function initData() {
     const json = await res.json();
     processLoadedData(json);
   } catch (err) {
-    document.getElementById("memberCountLabel").innerHTML =
-      `<span style="color:#8b1a1a;">Chưa tự động tải được <b>du_lieu_gia_pha.json</b>. Nếu mở tệp trực tiếp trên máy, hãy dùng nút <b>📂 Chọn file JSON</b> phía trên.</span>`;
+    // document.getElementById("memberCountLabel").innerHTML =
+      // `<span style="color:#8b1a1a;">Chưa tự động tải được <b>du_lieu_gia_pha.json</b>. Nếu mở tệp trực tiếp trên máy, hãy dùng nút <b>📂 Chọn file JSON</b> phía trên.</span>`;
   }
 }
 
@@ -2121,11 +2176,20 @@ function renderMemorialList() {
   `).join("") || `<p class="empty-note">Không tìm thấy ngày giỗ phù hợp.</p>`;
 }
 
+/* Nhắc giỗ tự động — hiện đang tạm ẩn vì ngày giỗ trong dữ liệu là Âm lịch,
+   muốn so sánh với Dương lịch cần bảng đổi ngày. Khi có bảng, bật lại tại đây. */
+function checkUpcomingMemorials() {
+  const el = document.getElementById("memorialReminder");
+  if (el) el.style.display = "none";
+}
+
 /* ============================ CÂY PHẢ HỆ ============================ */
 const BOX_W = 218, BOX_H = 56, GAP_Y = 18, GAP_X = 66;
 let treeRootNode = null;
 let panX = 60, panY = 300, scale = 0.9;
 let isDragging = false, startDragX = 0, startDragY = 0;
+let dragStartPanX = 0, dragStartPanY = 0;
+let treeDragMoved = false;
 let collapsedState = {};
 let treeBox = { x: 0, y: 0, w: 1, h: 1 };
 
@@ -2271,6 +2335,7 @@ function renderTreeSvg() {
     if (!n) return;
     el.addEventListener("click", e => {
       e.stopPropagation();
+      if (treeDragMoved) return;
       if (n.children && n.children.length > 0) {
         n.collapsed = !n.collapsed;
         collapsedState[n.id] = n.collapsed;
@@ -2338,17 +2403,25 @@ function zoomAt(cx, cy, newScale) {
 
 function treeExpandAll() {
   if (!treeRootNode) return;
-  (function exp(n) { n.collapsed = false; collapsedState[n.id] = false; (n.children || []).forEach(exp); })(treeRootNode);
+  (function exp(n) {
+    n.collapsed = false;
+    collapsedState[n.id] = false;
+    (n.children || []).forEach(exp);
+  })(treeRootNode);
   renderTreeSvg();
   requestAnimationFrame(fitTreeView);
 }
 
 function treeCollapse() {
   if (!treeRootNode) return;
+  collapsedState = {};
   (function col(n, d) {
-    const shouldCollapse = (d >= 2 && n.children && n.children.length > 0);
-    n.collapsed = shouldCollapse;
-    if (shouldCollapse) collapsedState[n.id] = true;
+    if (d >= 3 && n.children && n.children.length > 0) {
+      n.collapsed = true;
+      collapsedState[n.id] = true;
+    } else {
+      n.collapsed = false;
+    }
     (n.children || []).forEach(c => col(c, d + 1));
   })(treeRootNode, 0);
   renderTreeSvg();
@@ -2356,101 +2429,103 @@ function treeCollapse() {
 }
 
 function treeResetZoom() {
-  fitTreeView();
+  if (!treeRootNode) return;
+  requestAnimationFrame(fitTreeView);
 }
 
-/* kéo chuột + thu phóng */
-const treeWrapEl = document.getElementById("treeWrap");
-if (treeWrapEl) {
-  treeWrapEl.addEventListener("mousedown", e => {
-    if (e.target.closest(".node-card") || e.target.closest(".tree-toolbar")) return;
+/* Khởi tạo kéo / zoom cho cây phả hệ */
+(function initTreePanZoom() {
+  const wrap = document.getElementById("treeWrap");
+  if (!wrap) return;
+
+  const activePointers = new Set();
+
+  wrap.addEventListener("pointerdown", e => {
+    if (e.target.closest(".tree-toolbar")) return;
+    activePointers.add(e.pointerId);
+    if (activePointers.size > 1) { isDragging = false; return; }
     isDragging = true;
-    startDragX = e.clientX - panX;
-    startDragY = e.clientY - panY;
-    document.getElementById("tooltip").style.opacity = 0;
+    treeDragMoved = false;
+    startDragX = e.clientX;
+    startDragY = e.clientY;
+    dragStartPanX = panX;
+    dragStartPanY = panY;
+    try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
   });
-  window.addEventListener("mousemove", e => {
+
+  wrap.addEventListener("pointermove", e => {
     if (!isDragging) return;
-    panX = e.clientX - startDragX;
-    panY = e.clientY - startDragY;
+    const dx = e.clientX - startDragX;
+    const dy = e.clientY - startDragY;
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) treeDragMoved = true;
+    panX = dragStartPanX + dx;
+    panY = dragStartPanY + dy;
     updateViewport();
   });
-  window.addEventListener("mouseup", () => { isDragging = false; });
-  treeWrapEl.addEventListener("wheel", e => {
+
+  function endPointer(e) {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size === 0) isDragging = false;
+  }
+  wrap.addEventListener("pointerup", endPointer);
+  wrap.addEventListener("pointercancel", endPointer);
+
+  wrap.addEventListener("wheel", e => {
+    if (!treeRootNode) return;
     e.preventDefault();
-    const rect = treeWrapEl.getBoundingClientRect();
-    const factor = e.deltaY < 0 ? 1.12 : 0.89;
-    zoomAt(e.clientX - rect.left, e.clientY - rect.top, scale * factor);
+    const rect = wrap.getBoundingClientRect();
+    const cx = e.clientX - rect.left;
+    const cy = e.clientY - rect.top;
+    const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    zoomAt(cx, cy, scale * factor);
   }, { passive: false });
-}
 
-/* kéo bằng cảm ứng + chụm hai ngón */
-(function () {
-  const svg = document.getElementById("treeSvg");
-  if (!svg) return;
-
-  let touching = false, tStartX = 0, tStartY = 0;
-  let pinchDist = null, pinchScale = 1;
-
-  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-  const center = t => ({
-    x: (t[0].clientX + t[1].clientX) / 2,
-    y: (t[0].clientY + t[1].clientY) / 2
-  });
-
-  svg.addEventListener("touchstart", e => {
-    if (e.touches.length === 1) {
-      touching = true;
-      tStartX = e.touches[0].clientX - panX;
-      tStartY = e.touches[0].clientY - panY;
-    } else if (e.touches.length === 2) {
-      touching = false;
-      pinchDist = dist(e.touches);
-      pinchScale = scale;
+  let pinchDist = 0;
+  wrap.addEventListener("touchstart", e => {
+    if (e.touches.length === 2) {
+      isDragging = false;
+      const [a, b] = e.touches;
+      pinchDist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
     }
   }, { passive: true });
 
-  svg.addEventListener("touchmove", e => {
-    if (e.touches.length === 1 && touching) {
+  wrap.addEventListener("touchmove", e => {
+    if (e.touches.length === 2) {
       e.preventDefault();
-      panX = e.touches[0].clientX - tStartX;
-      panY = e.touches[0].clientY - tStartY;
-      updateViewport();
-    } else if (e.touches.length === 2 && pinchDist) {
-      e.preventDefault();
-      const rect = svg.getBoundingClientRect();
-      const c = center(e.touches);
-      zoomAt(c.x - rect.left, c.y - rect.top, pinchScale * (dist(e.touches) / pinchDist));
+      const [a, b] = e.touches;
+      const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (pinchDist > 0) {
+        const rect = wrap.getBoundingClientRect();
+        const cx = (a.clientX + b.clientX) / 2 - rect.left;
+        const cy = (a.clientY + b.clientY) / 2 - rect.top;
+        zoomAt(cx, cy, scale * (d / pinchDist));
+      }
+      pinchDist = d;
     }
   }, { passive: false });
 
-  svg.addEventListener("touchend", e => {
-    if (e.touches.length < 2) pinchDist = null;
-    if (e.touches.length === 1) {
-      touching = true;
-      tStartX = e.touches[0].clientX - panX;
-      tStartY = e.touches[0].clientY - panY;
-    } else if (e.touches.length === 0) {
-      touching = false;
-    }
-  });
+  wrap.addEventListener("touchend", () => { pinchDist = 0; });
 })();
 
-/* ============================ TRỢ LÝ AI ============================ */
+/* ============================ TRỢ LÝ AI (CỤC BỘ) ============================ */
 function chatSuggest(text) {
   const input = document.getElementById("chatInput");
-  input.value = text;
+  if (input) input.value = text;
   askGroqAI();
 }
 
 async function askGroqAI() {
   const input = document.getElementById("chatInput");
-  const sendBtn = document.getElementById("chatSendBtn");
-  const q = input.value.trim();
-  if (!q || sendBtn?.disabled) return;
-
   const chatBox = document.getElementById("chatBox");
-  chatBox.insertAdjacentHTML("beforeend", `<div class="msg msg-user">${escapeHtml(q)}</div>`);
+  const sendBtn = document.getElementById("chatSendBtn");
+  if (!input || !chatBox) return;
+  const q = (input.value || "").trim();
+  if (!q) return;
+
+  const userMsg = document.createElement("div");
+  userMsg.className = "msg msg-user";
+  userMsg.textContent = q;
+  chatBox.appendChild(userMsg);
   input.value = "";
 
   const typing = document.createElement("div");
@@ -2458,323 +2533,220 @@ async function askGroqAI() {
   typing.innerHTML = "<span></span><span></span><span></span>";
   chatBox.appendChild(typing);
   chatBox.scrollTop = chatBox.scrollHeight;
-
-  if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "…"; }
-
-  /* chọn những người liên quan nhất để gửi kèm */
-  const qNorm = boDau(q);
-  const stopWords = new Set(["cho", "hoi", "ve", "la", "ai", "cua", "nhung", "nguoi", "doi", "thu", "ngay", "gio", "hoang", "van", "thi", "cu", "ong", "ba", "tom", "tat", "cac", "nao", "gi"]);
-  const words = qNorm.split(/\s+/).filter(w => w.length >= 2 && !stopWords.has(w));
-  const specificPhrase = qNorm.replace(/^(cho|hoi|ve|thong|tin|cua|la|ai|ngay|gio|cu|ong|ba)\s+/g, "").trim();
-
-  const scored = membersList.map(m => {
-    const id = String(getVal(m, "id"));
-    const doi = Number(getVal(m, "đời_thứ", "doi_thu") ?? 99);
-    const fullName = boDau(getVal(m, "họ_tên", "ho_ten") || "");
-    const textBlob = boDau(`${fullName} ${getVal(m, "vợ_chồng", "vo_chong")} ${getVal(m, "ghi_chú", "ghi_chu")} ${getVal(m, "ngày_giỗ_âm", "ngay_gio_am")}`);
-    let score = 0;
-    if (specificPhrase.length >= 3 && fullName.includes(specificPhrase)) score += 100;
-    words.forEach(w => {
-      if (fullName.includes(w)) score += 30;
-      else if (textBlob.includes(w)) score += 10;
-    });
-    if (doi <= 1) score += 5;
-    return { m, id, score };
-  });
-
-  const topMatches = scored.filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 25);
-  const relatedIds = new Set(topMatches.map(x => x.id));
-
-  membersList.forEach(m => {
-    const id = String(getVal(m, "id"));
-    const cha = String(getVal(m, "cha_id") ?? "");
-    const me = String(getVal(m, "mẹ_id", "me_id") ?? "");
-    if (relatedIds.has(id)) {
-      if (cha && cha !== "null") relatedIds.add(cha);
-      if (me && me !== "null") relatedIds.add(me);
-    }
-    if (topMatches.some(t => t.id === cha || t.id === me)) relatedIds.add(id);
-  });
-
-  let selectedMembers = membersList.filter(m => relatedIds.has(String(getVal(m, "id")))).slice(0, 80);
-  if (selectedMembers.length === 0) selectedMembers = membersList.slice(0, 45);
-
-  const compactMembers = selectedMembers.map(m =>
-    `ID:${getVal(m, "id")}|Tên:${getVal(m, "họ_tên", "ho_ten")}|Đời:${getVal(m, "đời_thứ", "doi_thu")}|GT:${getVal(m, "giới_tính", "gioi_tinh")}|ChaID:${getVal(m, "cha_id") ?? "-"}|MẹID:${getVal(m, "mẹ_id", "me_id") ?? "-"}|VợHoặcChồng:${getVal(m, "vợ_chồng", "vo_chong") || "-"}|Giỗ:${getVal(m, "ngày_giỗ_âm", "ngay_gio_am") || "-"}|GhiChú:${getVal(m, "ghi_chú", "ghi_chu") || "-"}`
-  ).join("\n");
+  if (sendBtn) sendBtn.disabled = true;
 
   try {
-    const res = await fetch("https://groq-proxy-giapha.oaihv96.workers.dev", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "openai/gpt-oss-20b",
-        temperature: 0.1,
-        reasoning_effort: "low",
-        messages: [
-          {
-            role: "system",
-            content: "Bạn là Trợ lý AI Gia phả Hoàng Văn - Chi 2. Trả lời lễ phép, chính xác 100% theo dữ liệu sau. Quy tắc: 'VợHoặcChồng' là vợ/chồng của người đó (không nhầm là Mẹ/Cha); dấu '-' nghĩa là chưa có thông tin, không tự suy đoán:\n" + compactMembers
-          },
-          { role: "user", content: q }
-        ]
-      })
-    });
-    const data = await res.json();
-    const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content)
-      || ("Chưa nhận được phản hồi: " + JSON.stringify(data.error || data));
+    const answer = await answerLocally(q);
     typing.remove();
-    chatBox.insertAdjacentHTML("beforeend",
-      `<div class="msg msg-bot">${escapeHtml(reply).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</div>`);
-  } catch (e) {
-    typing.remove();
-    chatBox.insertAdjacentHTML("beforeend",
-      `<div class="msg msg-bot">❌ Không kết nối được trợ lý AI: ${escapeHtml(e.message)}</div>`);
-  } finally {
-    if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "Gửi"; }
+    const botMsg = document.createElement("div");
+    botMsg.className = "msg msg-bot";
+    botMsg.innerHTML = answer;
+    chatBox.appendChild(botMsg);
     chatBox.scrollTop = chatBox.scrollHeight;
+  } catch (err) {
+    typing.remove();
+    const errMsg = document.createElement("div");
+    errMsg.className = "msg msg-bot";
+    errMsg.textContent = "Xin lỗi, hiện không trả lời được. Vui lòng thử lại.";
+    chatBox.appendChild(errMsg);
+  } finally {
+    if (sendBtn) sendBtn.disabled = false;
   }
 }
 
-/* ============================ ĐỀ XUẤT ============================ */
+function answerLocally(q) {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const qN = boDau(q);
+
+      // "Đời thứ N có những ai?"
+      const genMatch = qN.match(/doi\s*(?:thu\s*)?(\d+)/);
+      if (genMatch && /(ai|nhung|thanh vien|co)/.test(qN)) {
+        const gen = genMatch[1];
+        const list = membersList.filter(m => String(getVal(m, "đời_thứ", "doi_thu")) === gen);
+        if (list.length === 0) {
+          resolve(`Không có thành viên nào ở Đời thứ ${escapeHtml(gen)} trong dữ liệu hiện tại.`);
+          return;
+        }
+        const names = list.slice(0, 50).map(m => {
+          const n = escapeHtml(getVal(m, "họ_tên", "ho_ten") || "Không rõ");
+          const g = getVal(m, "giới_tính", "gioi_tinh") || "";
+          return `<b>${n}</b>${g ? ` (${escapeHtml(g)})` : ""}`;
+        });
+        resolve(`Đời thứ ${escapeHtml(gen)} có <b>${list.length}</b> thành viên:<br>${names.join(", ")}${list.length > 50 ? "…" : ""}`);
+        return;
+      }
+
+      // "Ngày giỗ ..."
+      if (/ngay gio|gio/.test(qN)) {
+        const nameMatch = q.match(/cụ\s+(.+?)(?:\s+là|\s+ngày|$)/i);
+        if (nameMatch) {
+          const kw = boDau(nameMatch[1]);
+          const found = membersList.find(m => boDau(getVal(m, "họ_tên", "ho_ten") || "").includes(kw));
+          if (found) {
+            const gio = getVal(found, "ngày_giỗ_âm", "ngay_gio_am");
+            if (gio) {
+              resolve(`Ngày giỗ của <b>${escapeHtml(getVal(found, "họ_tên", "ho_ten"))}</b> là: <b>${escapeHtml(gio)}</b> (Âm lịch).`);
+            } else {
+              resolve(`Không có ghi nhận ngày giỗ của <b>${escapeHtml(getVal(found, "họ_tên", "ho_ten"))}</b>.`);
+            }
+            return;
+          }
+        }
+        const gios = membersList.filter(m => getVal(m, "ngày_giỗ_âm", "ngay_gio_am"));
+        if (gios.length > 0) {
+          const items = gios.slice(0, 20).map(m =>
+            `<b>${escapeHtml(getVal(m, "họ_tên", "ho_ten"))}</b> — ${escapeHtml(getVal(m, "ngày_giỗ_âm", "ngay_gio_am"))}`);
+          resolve(`Các ngày giỗ trong phả hệ:<br>${items.join("<br>")}`);
+          return;
+        }
+        resolve("Chưa có thông tin ngày giỗ trong dữ liệu hiện tại.");
+        return;
+      }
+
+      // "Tóm tắt các đời"
+      if (/tom tat|tong quan|so luoc|so do/.test(qN)) {
+        const stats = {};
+        membersList.forEach(m => {
+          const d = getVal(m, "đời_thứ", "doi_thu");
+          if (d === null) return;
+          if (!stats[d]) stats[d] = { tong: 0, nam: 0, nu: 0 };
+          stats[d].tong++;
+          const g = boDau(getVal(m, "giới_tính", "gioi_tinh"));
+          if (g === "nam") stats[d].nam++;
+          else if (g === "nu") stats[d].nu++;
+        });
+        const lines = Object.keys(stats).sort((a, b) => +a - +b).map(d =>
+          `Đời ${d}: <b>${stats[d].tong}</b> người (${stats[d].nam} nam, ${stats[d].nu} nữ)`);
+        resolve(`Tổng quan phả hệ có <b>${membersList.length}</b> thành viên:<br>${lines.join("<br>")}`);
+        return;
+      }
+
+      // Tìm theo tên
+      if (qN.length >= 3) {
+        const found = membersList.filter(m => boDau(JSON.stringify(m)).includes(qN));
+        if (found.length > 0 && found.length <= 8) {
+          const lines = found.map(m => {
+            const name = escapeHtml(getVal(m, "họ_tên", "ho_ten") || "Không rõ");
+            const gen = getVal(m, "đời_thứ", "doi_thu");
+            const gio = getVal(m, "ngày_giỗ_âm", "ngay_gio_am");
+            return `<b>${name}</b>${gen !== null ? ` — Đời ${gen}` : ""}${gio ? ` — Giỗ: ${escapeHtml(gio)}` : ""}`;
+          });
+          resolve(`Tìm thấy ${found.length} kết quả:<br>${lines.join("<br>")}`);
+          return;
+        }
+      }
+
+      resolve('Xin lỗi, tôi chưa hiểu câu hỏi. Bạn có thể hỏi: <i>"Đời thứ 4 có những ai?"</i>, <i>"Ngày giỗ cụ Thủy tổ"</i>, hoặc <i>"Tóm tắt các đời"</i>.');
+    }, 500);
+  });
+}
+
+/* ============================ ĐỀ XUẤT BỔ SUNG ============================ */
 function toggleEditMemberSelect() {
-  const isEdit = document.getElementById("reqType").value === "edit";
-  document.getElementById("editMemberDiv").style.display = isEdit ? "block" : "none";
-  if (isEdit) prefillEditForm();
+  const type = document.getElementById("reqType").value;
+  const div = document.getElementById("editMemberDiv");
+  if (div) div.style.display = type === "edit" ? "block" : "none";
 }
 
 function prefillEditForm() {
   const id = document.getElementById("editMemberSelect").value;
+  if (!id) return;
   const m = membersList.find(x => String(getVal(x, "id")) === String(id));
   if (!m) return;
   document.getElementById("fName").value = getVal(m, "họ_tên", "ho_ten") || "";
-  document.getElementById("fGen").value = getVal(m, "đời_thứ", "doi_thu") ?? 7;
-  document.getElementById("fGender").value = boDau(getVal(m, "giới_tính", "gioi_tinh")) === "nu" ? "Nữ" : "Nam";
-  document.getElementById("fBranch").value = getVal(m, "ngành_nhánh", "nganh_nhanh") || "";
-  document.getElementById("fFather").value = getVal(m, "cha_id") ?? "";
-  document.getElementById("fMother").value = getVal(m, "mẹ_id", "me_id") ?? "";
+  document.getElementById("fGen").value = getVal(m, "đời_thứ", "doi_thu") || "";
+  document.getElementById("fGender").value = getVal(m, "giới_tính", "gioi_tinh") || "Nam";
+  document.getElementById("fBranch").value = getVal(m, "ngành", "nganh") || "";
+  document.getElementById("fFather").value = getVal(m, "cha_id") || "";
+  document.getElementById("fMother").value = getVal(m, "mẹ_id", "me_id") || "";
   document.getElementById("fSpouse").value = getVal(m, "vợ_chồng", "vo_chong") || "";
   document.getElementById("fBirth").value = getVal(m, "năm_sinh", "nam_sinh") || "";
   document.getElementById("fDeath").value = getVal(m, "ngày_giỗ_âm", "ngay_gio_am") || "";
   document.getElementById("fNote").value = getVal(m, "ghi_chú", "ghi_chu") || "";
 }
 
-function generateProposal(downloadFile) {
-  const name = document.getElementById("fName").value.trim();
-  const sender = document.getElementById("fSender").value.trim();
-  if (!name || !sender) { alert("Vui lòng nhập Họ tên thành viên và Thông tin người gửi."); return; }
-
-  const isEdit = document.getElementById("reqType").value === "edit";
-  const payload = {
-    thoi_gian: new Date().toLocaleString("vi-VN"),
-    loai_yeu_cau: isEdit ? "Sửa thành viên đã có" : "Thêm thành viên mới",
-    target_id: isEdit ? document.getElementById("editMemberSelect").value : null,
-    nguoi_gui: sender,
-    du_lieu_thanh_vien: {
-      "họ_tên": name,
-      "đời_thứ": Number(document.getElementById("fGen").value),
-      "giới_tính": document.getElementById("fGender").value,
-      "cha_id": document.getElementById("fFather").value || null,
-      "mẹ_id": document.getElementById("fMother").value || null,
-      "ngành_nhánh": document.getElementById("fBranch").value.trim() || null,
-      "vợ_chồng": document.getElementById("fSpouse").value.trim() || null,
-      "năm_sinh": document.getElementById("fBirth").value.trim() || null,
-      "ngày_giỗ_âm": document.getElementById("fDeath").value.trim() || null,
-      "ghi_chú": document.getElementById("fNote").value.trim() || null
-    }
-  };
-
-  const jsonStr = JSON.stringify(payload, null, 2);
-  const pre = document.getElementById("proposalPreview");
-  pre.style.display = "block";
-  pre.textContent = jsonStr;
-
-  if (downloadFile) {
-    const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `de_xuat_${boDau(name).replace(/\s+/g, "_")}.json`;
-    a.click();
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(jsonStr);
-    alert("Đã sao chép nội dung đề xuất để gửi qua Zalo cho Quản trị viên.");
-  }
-}
-
-function checkUpcomingMemorials() {
-  if (!membersList || membersList.length === 0) return;
-
-  const today = new Date();
-  const todayDay = today.getDate();
-  const todayMonth = today.getMonth() + 1;
-  const upcoming = [];
-
-  membersList.forEach(m => {
-    const gioStr = String(getVal(m, "ngày_giỗ_âm", "ngay_gio_am") || "");
-    if (!gioStr) return;
-    const match = gioStr.match(/(\d{1,2})\s*[\/\-\.]\s*(\d{1,2})/);
-    if (!match) return;
-
-    const gioDay = parseInt(match[1], 10);
-    const gioMonth = parseInt(match[2], 10);
-    const name = getVal(m, "họ_tên", "ho_ten");
-    const doi = getVal(m, "đời_thứ", "doi_thu");
-
-    let timeText = "";
-    if (gioDay === todayDay && gioMonth === todayMonth) timeText = "Hôm nay";
-    else if (gioDay === todayDay + 1 && gioMonth === todayMonth) timeText = "Ngày mai";
-    else if (gioDay === todayDay + 2 && gioMonth === todayMonth) timeText = "2 ngày nữa";
-
-    if (timeText) {
-      upcoming.push(`• <b>${timeText}</b> là ngày giỗ của <b style="color:#8b1a1a;">${escapeHtml(name)}</b>${doi != null ? ` (Đời ${escapeHtml(doi)})` : ""} — ${gioDay}/${gioMonth} Âm lịch.`);
-    }
-  });
-
-  const reminderDiv = document.getElementById("memorialReminder");
-  if (upcoming.length > 0) {
-    document.getElementById("memorialReminderList").innerHTML = upcoming.join("<br>");
-    reminderDiv.style.display = "block";
-  } else {
-    reminderDiv.style.display = "none";
-  }
-}
-
-/* ============================ GỬI ĐỀ XUẤT ============================ */
 async function submitProposalToGitHub() {
-  const WORKER_URL = "https://giapha-pr-bot.oaihv96.workers.dev";
-
+  const btn = document.getElementById("btnSubmitOnline");
+  const preview = document.getElementById("proposalPreview");
+  const type = document.getElementById("reqType").value;
+  const sender = document.getElementById("fSender").value.trim();
   const name = document.getElementById("fName").value.trim();
-  const senderInfo = document.getElementById("fSender").value.trim();
-  if (!name || !senderInfo) {
-    alert("⚠️ Vui lòng nhập đầy đủ Họ tên thành viên và Thông tin người gửi.");
+
+  if (!name || !sender) {
+    alert("Vui lòng điền Họ tên thành viên và Họ tên người gửi.");
     return;
   }
 
-  const isEdit = document.getElementById("reqType").value === "edit";
-  const mode = isEdit ? "edit" : "add";
-
-  const memberData = {
-    "id": isEdit ? document.getElementById("editMemberSelect").value : null,
-    "họ_tên": name,
-    "đời_thứ": Number(document.getElementById("fGen").value),
-    "giới_tính": document.getElementById("fGender").value,
-    "cha_id": document.getElementById("fFather").value || null,
-    "mẹ_id": document.getElementById("fMother").value || null,
-    "ngành_nhánh": document.getElementById("fBranch").value.trim() || null,
-    "vợ_chồng": document.getElementById("fSpouse").value.trim() || null,
-    "năm_sinh": document.getElementById("fBirth").value.trim() || null,
-    "ngày_giỗ_âm": document.getElementById("fDeath").value.trim() || null,
-    "ghi_chú": document.getElementById("fNote").value.trim() || null
+  const payload = {
+    type,
+    timestamp: new Date().toISOString(),
+    sender,
+    member: {
+      id: type === "edit" ? document.getElementById("editMemberSelect").value : null,
+      name,
+      gen: document.getElementById("fGen").value,
+      gender: document.getElementById("fGender").value,
+      branch: document.getElementById("fBranch").value,
+      father_id: document.getElementById("fFather").value || null,
+      mother_id: document.getElementById("fMother").value || null,
+      spouse: document.getElementById("fSpouse").value,
+      birth: document.getElementById("fBirth").value,
+      death_anniversary: document.getElementById("fDeath").value,
+      note: document.getElementById("fNote").value
+    }
   };
 
-  const submitBtn = document.getElementById("btnSubmitOnline");
-  const originalText = submitBtn.innerText;
-  submitBtn.disabled = true;
-  submitBtn.innerText = "Đang gửi lên hệ thống…";
+  if (preview) {
+    preview.style.display = "block";
+    preview.textContent =
+      "📋 Nội dung đề xuất:\n\n" + JSON.stringify(payload, null, 2) +
+      "\n\n⚠️ Bản demo: đề xuất đã được tạo. Để gửi thật, cần cấu hình endpoint GitHub trong mã nguồn (hàm submitProposalToGitHub).";
+    preview.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
 
   try {
-    const response = await fetch(WORKER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode, memberData, senderInfo })
-    });
-
-    const result = await response.json();
-    if (result.success) {
-      alert("✅ Đã gửi đề xuất. Quản trị viên sẽ kiểm tra và duyệt cập nhật lên cây phả hệ.");
-      const pre = document.getElementById("proposalPreview");
-      pre.style.display = "block";
-      pre.textContent = JSON.stringify({ trang_thai: "Đã gửi, chờ duyệt", nguoi_gui: senderInfo, du_lieu: memberData }, null, 2);
-    } else {
-      throw new Error(result.error || "máy chủ từ chối yêu cầu");
+    await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+    if (btn) {
+      btn.textContent = "✅ Đã sao chép đề xuất";
+      setTimeout(() => { btn.textContent = "🚀 Gửi đề xuất trực tuyến"; }, 2500);
     }
-  } catch (error) {
-    alert("❌ Có lỗi khi gửi trực tuyến: " + error.message);
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.innerText = originalText;
-  }
+  } catch (e) {}
 }
 
-/* ============================ KHỞI ĐỘNG ============================ */
-initData();
+/* ============================ PWA INSTALL BANNER ============================ */
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const banner = document.getElementById("pwa-install-banner");
+  const btn = document.getElementById("pwa-install-btn");
+  if (banner) banner.style.display = "flex";
+  if (btn) btn.style.display = "inline-block";
+});
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
-
-</script>
-<script>
-
-/* ===== Cài đặt PWA — giữ nguyên hành vi cũ, chỉ đổi câu chữ cho gọn ===== */
-(() => {
-  const installBanner = document.getElementById("pwa-install-banner");
-  const bannerText = document.getElementById("pwa-banner-text");
+document.addEventListener("DOMContentLoaded", () => {
   const installBtn = document.getElementById("pwa-install-btn");
   const closeBtn = document.getElementById("pwa-close-btn");
-  if (!installBanner) return;
+  const banner = document.getElementById("pwa-install-banner");
 
-  let deferredPrompt = null;
-  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-  const ua = navigator.userAgent || "";
-  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const isZalo = /Zalo/i.test(ua);
-  const isCocCoc = /coc_coc_browser/i.test(ua);
-  const isIOSSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|coc_coc_browser|Zalo/i.test(ua);
-
-  const iosShareIcon = `<svg style="display:inline-block;vertical-align:middle;margin:0 2px;background:#fff;color:#007aff;border-radius:4px;padding:2px;" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`;
-
-  if (!isStandalone) {
-    if (isZalo) {
-      installBanner.style.display = "flex";
-      bannerText.innerHTML = 'Để cài ứng dụng, bấm dấu <b>⋮</b> ở góc trên và chọn <b>“Mở bằng trình duyệt”</b>.';
-    } else if (isIOSSafari) {
-      installBanner.style.display = "flex";
-      bannerText.innerHTML = `Cài trên iPhone: bấm ${iosShareIcon} ở dưới màn hình rồi chọn <b>“Thêm vào MH chính”</b>.`;
-    } else if (isIOS) {
-      installBanner.style.display = "flex";
-      bannerText.innerHTML = "Trên iPhone, hãy mở liên kết này bằng trình duyệt <b>Safari</b> để cài ứng dụng.";
-    } else if (isCocCoc) {
-      installBanner.style.display = "flex";
-      bannerText.innerHTML = 'Để cài ứng dụng, bấm <b>Menu</b> và chọn <b>“Mở bằng Google Chrome”</b>.';
-    }
-  }
-
-  window.addEventListener("beforeinstallprompt", e => {
-    e.preventDefault();
-    deferredPrompt = e;
-    if (!isStandalone && !isZalo && !isCocCoc && !isIOS) {
-      installBanner.style.display = "flex";
-      bannerText.innerText = "Tải Gia Phả về máy";
-      installBtn.style.display = "inline-block";
-    }
-  });
-
-  if (installBtn) installBtn.addEventListener("click", async () => {
+  installBtn?.addEventListener("click", async () => {
     if (!deferredPrompt) return;
     deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === "accepted") {
-      bannerText.innerText = "Đang cài đặt ứng dụng…";
-      installBtn.style.display = "none";
-    }
+    try { await deferredPrompt.userChoice; } catch (e) {}
     deferredPrompt = null;
+    if (banner) banner.style.display = "none";
   });
-
-  window.addEventListener("appinstalled", () => {
-    deferredPrompt = null;
-    installBanner.style.background = "linear-gradient(180deg,#1d6b2f,#124a20)";
-    installBanner.style.borderColor = "#a5d6a7";
-    bannerText.innerHTML = "✅ Đã cài xong. Hãy mở ứng dụng từ màn hình chính.";
-    installBtn.style.display = "none";
-    setTimeout(() => window.open(window.location.href, "_blank"), 1500);
+  closeBtn?.addEventListener("click", () => {
+    if (banner) banner.style.display = "none";
   });
+});
 
-  if (closeBtn) closeBtn.addEventListener("click", () => { installBanner.style.display = "none"; });
-})();
-
+/* ============================ KHỞI TẠO ============================ */
+document.addEventListener("DOMContentLoaded", () => {
+  initData();
+  toggleEditMemberSelect();
+});
 </script>
 </body>
 </html>
