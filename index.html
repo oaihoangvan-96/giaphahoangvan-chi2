@@ -12,6 +12,90 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
+  .tree-wrapper {
+    overflow-x: auto;
+    padding: 16px;
+    background: #fdfbf7;
+    border: 1px solid #e6dcc8;
+    border-radius: 8px;
+    min-height: 400px;
+  }
+  .tree-ul {
+    list-style: none;
+    padding-left: 28px;
+    margin: 0;
+    border-left: 2px dashed #c8b698;
+  }
+  .tree-ul.root-ul {
+    padding-left: 0;
+    border-left: none;
+  }
+  .tree-li {
+    position: relative;
+    margin: 10px 0;
+  }
+  .tree-li::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: -28px;
+    width: 24px;
+    height: 2px;
+    background: #c8b698;
+  }
+  .root-ul > .tree-li::before {
+    display: none;
+  }
+  /* Thẻ thông tin từng người */
+  .node-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #fff;
+    border: 1.5px solid #d4af37;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .node-card:hover {
+    background: #fff9e6;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(180, 130, 20, 0.15);
+  }
+  .node-card.nu {
+    border-color: #d98282;
+  }
+  .node-badge {
+    background: #8b1e1e;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 12px;
+  }
+  .node-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #f3ead8;
+    color: #6b4423;
+    font-weight: bold;
+    font-size: 14px;
+    margin-left: 6px;
+  }
+  /* Ẩn/Hiện danh sách đời con */
+  .children-group {
+    display: block;
+  }
+  .tree-li.collapsed > .children-group {
+    display: none;
+  }
 
   /* =========================================================
      BIẾN & GIÁ TRỊ NỀN
@@ -1690,7 +1774,7 @@
   </div>
 
   <!-- TAB 2 -->
-  <div id="tabTree" class="tab-panel" role="tabpanel">
+<!--   <div id="tabTree" class="tab-panel" role="tabpanel">
     <section class="card">
       <div class="grid-2" style="margin-bottom:12px;">
         <div>
@@ -1717,6 +1801,41 @@
         </div>
         <svg id="treeSvg" width="100%" height="100%" role="img" aria-label="Sơ đồ cây phả hệ họ Hoàng Văn"></svg>
       </div>
+    </section>
+  </div> -->
+  <div id="tabTree" class="tab-panel" role="tabpanel">
+    <section class="card">
+      <!-- Bộ lọc gốc & giới tính -->
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label>Chọn gốc hiển thị</label>
+          <div class="picker" id="rootPicker">
+            <button type="button" class="picker-btn" id="rootPickerBtn">Toàn bộ phả hệ (từ Thủy tổ)</button>
+            <div class="picker-panel" id="rootPickerPanel" style="display:none;">
+              <input type="text" id="rootPickerSearch" placeholder="Gõ tên để tìm…" autocomplete="off">
+              <ul id="rootPickerList"></ul>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label>Lọc theo giới tính</label>
+          <div class="seg" id="genderSeg">
+            <button type="button" data-v="all" class="on">Tất cả</button>
+            <button type="button" data-v="nam">Chỉ Nam</button>
+            <button type="button" data-v="nu">Chỉ Nữ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh công cụ điều khiển nhanh -->
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; align-items:center;">
+        <button type="button" class="btn-sm" onclick="expandAllNodes()">📂 Mở rộng tất cả</button>
+        <button type="button" class="btn-sm" onclick="collapseToDepth(2)">📁 Thu gọn (chỉ hiện 2 đời đầu)</button>
+        <span style="font-size:13px; color:#666; margin-left:auto;">💡 Nhấn vào thẻ của từng người để đóng/mở đời con</span>
+      </div>
+
+      <!-- Khung hiển thị sơ đồ cây phân cấp -->
+      <div id="familyTreeContainer" class="tree-wrapper"></div>
     </section>
   </div>
 
@@ -2787,71 +2906,242 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ============================ Ô CHỌN GỐC & GIỚI TÍNH CỦA CÂY ============================ */
-// (function initTreeControls() {
-//   const sel = document.getElementById("treeRootSelect");
-//   const picker = document.getElementById("rootPicker");
-//   const btn = document.getElementById("rootPickerBtn");
-//   const search = document.getElementById("rootPickerSearch");
-//   const list = document.getElementById("rootPickerList");
-//   const seg = document.getElementById("genderSeg");
-//   const genderSel = document.getElementById("treeGenderSelect");
-//   if (!sel || !picker) return;
+(function initTreeControls() {
+  const sel = document.getElementById("treeRootSelect");
+  const picker = document.getElementById("rootPicker");
+  const btn = document.getElementById("rootPickerBtn");
+  const search = document.getElementById("rootPickerSearch");
+  const list = document.getElementById("rootPickerList");
+  const seg = document.getElementById("genderSeg");
+  const genderSel = document.getElementById("treeGenderSelect");
+  if (!sel || !picker) return;
 
-//   function render() {
-//     const kw = boDau(search.value);
-//     list.innerHTML = "";
-//     Array.from(sel.options).forEach(o => {
-//       if (kw && !boDau(o.text).includes(kw)) return;
-//       const li = document.createElement("li");
-//       li.textContent = o.text;
-//       if (o.value === sel.value) li.className = "on";
-//       li.addEventListener("click", () => {
-//         sel.value = o.value;
-//         btn.textContent = o.text;
-//         picker.classList.remove("open");
-//         drawFamilyTree(true);
-//       });
-//       list.appendChild(li);
-//     });
-//     if (!list.children.length) {
-//       const li = document.createElement("li");
-//       li.textContent = "Không tìm thấy";
-//       li.style.fontStyle = "italic";
-//       list.appendChild(li);
-//     }
-//   }
+  function render() {
+    const kw = boDau(search.value);
+    list.innerHTML = "";
+    Array.from(sel.options).forEach(o => {
+      if (kw && !boDau(o.text).includes(kw)) return;
+      const li = document.createElement("li");
+      li.textContent = o.text;
+      if (o.value === sel.value) li.className = "on";
+      li.addEventListener("click", () => {
+        sel.value = o.value;
+        btn.textContent = o.text;
+        picker.classList.remove("open");
+        drawFamilyTree(true);
+      });
+      list.appendChild(li);
+    });
+    if (!list.children.length) {
+      const li = document.createElement("li");
+      li.textContent = "Không tìm thấy";
+      li.style.fontStyle = "italic";
+      list.appendChild(li);
+    }
+  }
 
-//   btn.addEventListener("click", e => {
-//     e.stopPropagation();
-//     picker.classList.toggle("open");
-//     if (picker.classList.contains("open")) { search.value = ""; render(); setTimeout(() => search.focus(), 0); }
-//   });
-//   search.addEventListener("input", render);
-//   search.addEventListener("click", e => e.stopPropagation());
-//   list.addEventListener("click", e => e.stopPropagation());
-//   document.addEventListener("click", e => { if (!picker.contains(e.target)) picker.classList.remove("open"); });
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    picker.classList.toggle("open");
+    if (picker.classList.contains("open")) { search.value = ""; render(); setTimeout(() => search.focus(), 0); }
+  });
+  search.addEventListener("input", render);
+  search.addEventListener("click", e => e.stopPropagation());
+  list.addEventListener("click", e => e.stopPropagation());
+  document.addEventListener("click", e => { if (!picker.contains(e.target)) picker.classList.remove("open"); });
 
-//   seg.querySelectorAll("button").forEach(b => {
-//     b.addEventListener("click", () => {
-//       seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
-//       b.classList.add("on");
-//       genderSel.value = b.getAttribute("data-v");
-//       drawFamilyTree(true);
-//     });
-//   });
+  seg.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+      b.classList.add("on");
+      genderSel.value = b.getAttribute("data-v");
+      drawFamilyTree(true);
+    });
+  });
 
-//   window.refreshTreePicker = function () {
-//     const cur = sel.options[sel.selectedIndex];
-//     btn.textContent = cur ? cur.text : "Toàn bộ phả hệ (từ Thủy tổ)";
-//     render();
-//   };
-// })();
+  window.refreshTreePicker = function () {
+    const cur = sel.options[sel.selectedIndex];
+    btn.textContent = cur ? cur.text : "Toàn bộ phả hệ (từ Thủy tổ)";
+    render();
+  };
+})();
 
 /* ============================ KHỞI TẠO ============================ */
 document.addEventListener("DOMContentLoaded", () => {
   initData();
   toggleEditMemberSelect();
 });
+</script>
+<script>
+// Trạng thái bộ lọc cây
+let treeState = {
+  rootId: 'all',
+  gender: 'all',
+  expandedIds: new Set() // Lưu ID những người đang được mở đời con
+};
+
+// Hàm khởi tạo cây sau khi tải xong dữ liệu JSON (gọi hàm này trong hàm loadData của bạn)
+function initFamilyTree(membersData) {
+  window.allMembers = membersData; // Mảng danh sách thành viên từ JSON
+  
+  // Mặc định mở sẵn đời 1 và đời 2 để nhìn thấy đời 3
+  membersData.forEach(m => {
+    if (Number(m.doi || m.generation) <= 2) {
+      treeState.expandedIds.add(String(m.id));
+    }
+  });
+
+  setupTreeFilters(membersData);
+  renderFamilyTree();
+}
+
+// Hàm vẽ cây đệ quy
+function renderFamilyTree() {
+  const container = document.getElementById('familyTreeContainer');
+  if (!container || !window.allMembers) return;
+
+  // Lọc theo giới tính
+  const filtered = window.allMembers.filter(m => {
+    if (treeState.gender === 'all') return true;
+    const g = (m.gioi_tinh || m.gender || '').toLowerCase();
+    if (treeState.gender === 'nam') return g.includes('nam') || g === 'male';
+    if (treeState.gender === 'nu') return g.includes('nữ') || g.includes('nu') || g === 'female';
+    return true;
+  });
+
+  // Tìm các nút gốc (Thủy tổ hoặc người được chọn làm gốc)
+  let roots = [];
+  if (treeState.rootId === 'all') {
+    const idSet = new Set(filtered.map(m => String(m.id)));
+    roots = filtered.filter(m => !m.cha_id && !m.parent_id || (!idSet.has(String(m.cha_id)) && !idSet.has(String(m.parent_id))));
+  } else {
+    roots = filtered.filter(m => String(m.id) === String(treeState.rootId));
+  }
+
+  if (roots.length === 0) {
+    container.innerHTML = '<p style="color:#888; text-align:center;">Không có dữ liệu phù hợp với bộ lọc.</p>';
+    return;
+  }
+
+  container.innerHTML = `<ul class="tree-ul root-ul">${roots.map(r => buildNodeHTML(r, filtered)).join('')}</ul>`;
+}
+
+// Tạo HTML cho từng người và các con của họ
+function buildNodeHTML(person, list) {
+  const pId = String(person.id);
+  // Tìm tất cả con của người này (đời sau)
+  const children = list.filter(m => String(m.cha_id || m.parent_id || m.me_id) === pId);
+  const hasChildren = children.length > 0;
+  const isExpanded = treeState.expandedIds.has(pId);
+
+  const name = person.ho_ten || person.name || 'Chưa rõ tên';
+  const gen = person.doi || person.generation || '?';
+  const genderStr = (person.gioi_tinh || person.gender || '').toLowerCase();
+  const isNu = genderStr.includes('nữ') || genderStr.includes('nu');
+  const spouse = person.vo_chong || person.spouse ? ` · Phối ngẫu: ${person.vo_chong || person.spouse}` : '';
+
+  let html = `<li class="tree-li ${isExpanded ? '' : 'collapsed'}" data-id="${pId}">`;
+  
+  // Thẻ bấm vào để đóng/mở đời sau
+  html += `
+    <div class="node-card ${isNu ? 'nu' : ''}" onclick="toggleNode('${pId}')">
+      <span class="node-badge">Đời ${gen}</span>
+      <div>
+        <strong>${name}</strong>
+        <div style="font-size:12px; color:#555;">${spouse}</div>
+      </div>
+      ${hasChildren ? `<span class="node-toggle" title="Nhấn để xem ${children.length} người đời sau">${isExpanded ? '−' : '+' + children.length}</span>` : ''}
+    </div>
+  `;
+
+  // Danh sách con (đời sau)
+  if (hasChildren) {
+    html += `<ul class="tree-ul children-group">${children.map(c => buildNodeHTML(c, list)).join('')}</ul>`;
+  }
+
+  html += `</li>`;
+  return html;
+}
+
+// Sự kiện khi nhấn vào 1 người -> Đóng/Mở đời sau
+function toggleNode(id) {
+  if (treeState.expandedIds.has(id)) {
+    treeState.expandedIds.delete(id);
+  } else {
+    treeState.expandedIds.add(id);
+  }
+  renderFamilyTree();
+}
+
+// Mở rộng tất cả
+function expandAllNodes() {
+  if (!window.allMembers) return;
+  window.allMembers.forEach(m => treeState.expandedIds.add(String(m.id)));
+  renderFamilyTree();
+}
+
+// Thu gọn về N đời đầu
+function collapseToDepth(maxGen) {
+  if (!window.allMembers) return;
+  treeState.expandedIds.clear();
+  window.allMembers.forEach(m => {
+    if (Number(m.doi || m.generation) < maxGen) {
+      treeState.expandedIds.add(String(m.id));
+    }
+  });
+  renderFamilyTree();
+}
+
+// Xử lý bộ lọc gốc và giới tính
+function setupTreeFilters(members) {
+  // Nút chọn giới tính
+  document.querySelectorAll('#genderSeg button').forEach(btn => {
+    btn.onclick = function() {
+      document.querySelectorAll('#genderSeg button').forEach(b => b.classList.remove('on'));
+      this.classList.add('on');
+      treeState.gender = this.getAttribute('data-v');
+      renderFamilyTree();
+    };
+  });
+
+  // Dropdown tìm kiếm gốc hiển thị
+  const pickerBtn = document.getElementById('rootPickerBtn');
+  const pickerPanel = document.getElementById('rootPickerPanel');
+  const pickerSearch = document.getElementById('rootPickerSearch');
+  const pickerList = document.getElementById('rootPickerList');
+
+  if (pickerBtn && pickerPanel) {
+    pickerBtn.onclick = () => {
+      pickerPanel.style.display = pickerPanel.style.display === 'none' ? 'block' : 'none';
+      if (pickerPanel.style.display === 'block') pickerSearch.focus();
+    };
+
+    const renderPickerOptions = (keyword = '') => {
+      const kw = keyword.toLowerCase().trim();
+      let itemsHTML = `<li onclick="selectTreeRoot('all', 'Toàn bộ phả hệ (từ Thủy tổ)')" style="padding:6px 10px; cursor:pointer; font-weight:bold;">Toàn bộ phả hệ (từ Thủy tổ)</li>`;
+      members
+        .filter(m => (m.ho_ten || m.name || '').toLowerCase().includes(kw))
+        .slice(0, 50)
+        .forEach(m => {
+          const label = `${m.ho_ten || m.name} (Đời ${m.doi || m.generation})`;
+          itemsHTML += `<li onclick="selectTreeRoot('${m.id}', '${label}')" style="padding:6px 10px; cursor:pointer;">${label}</li>`;
+        });
+      pickerList.innerHTML = itemsHTML;
+    };
+
+    renderPickerOptions();
+    pickerSearch.oninput = (e) => renderPickerOptions(e.target.value);
+  }
+}
+
+function selectTreeRoot(id, label) {
+  treeState.rootId = id;
+  treeState.expandedIds.add(String(id)); // Mở sẵn đời con của gốc vừa chọn
+  document.getElementById('rootPickerBtn').textContent = label;
+  document.getElementById('rootPickerPanel').style.display = 'none';
+  renderFamilyTree();
+}
+
 </script>
 </body>
 </html>
