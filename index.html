@@ -1693,31 +1693,30 @@
   <div id="tabTree" class="tab-panel" role="tabpanel">
     <section class="card">
       <div class="grid-2" style="margin-bottom:12px;">
-      <div>
-        <label>Chọn gốc hiển thị</label>
-        <select id="treeRootSelect" style="display:none"></select>
-        <div class="picker" id="rootPicker">
-          <button type="button" class="picker-btn" id="rootPickerBtn">Toàn bộ phả hệ (từ Thủy tổ)</button>
-          <div class="picker-panel">
-            <input type="text" id="rootPickerSearch" placeholder="Gõ tên để tìm…" autocomplete="off">
-            <ul id="rootPickerList"></ul>
-          </div>
+        <div>
+          <label for="treeRootSelect">Chọn gốc hiển thị</label>
+          <select id="treeRootSelect" onchange="drawFamilyTree(true)"></select>
+        </div>
+        <div>
+          <label for="treeGenderSelect">Lọc theo giới tính</label>
+          <select id="treeGenderSelect" onchange="drawFamilyTree(true)">
+            <option value="all">Tất cả (Nam &amp; Nữ)</option>
+            <option value="nam">Chỉ Nam</option>
+            <option value="nu">Chỉ Nữ</option>
+          </select>
         </div>
       </div>
-      <div>
-        <label>Lọc theo giới tính</label>
-        <select id="treeGenderSelect" style="display:none">
-          <option value="all">Tất cả</option>
-          <option value="nam">Chỉ Nam</option>
-          <option value="nu">Chỉ Nữ</option>
-        </select>
-        <div class="seg" id="genderSeg">
-          <button type="button" data-v="all" class="on">Tất cả</button>
-          <button type="button" data-v="nam">Chỉ Nam</button>
-          <button type="button" data-v="nu">Chỉ Nữ</button>
+      <div id="treeWrap">
+        <div class="tree-toolbar">
+          <button type="button" onclick="treeExpandAll()">Mở rộng tất cả</button>
+          <button type="button" onclick="treeCollapse()">Thu gọn 3 đời đầu</button>
+          <button type="button" onclick="zoomTree(0.15)">➕ Phóng to</button>
+          <button type="button" onclick="zoomTree(-0.15)">➖ Thu nhỏ</button>
+          <button type="button" onclick="treeResetZoom()">Căn giữa</button>
+          <span class="tree-hint">Bấm thẻ để đóng/mở · Kéo để di chuyển · Cuộn chuột hoặc chụm hai ngón để thu phóng</span>
         </div>
+        <svg id="treeSvg" width="100%" height="100%" role="img" aria-label="Sơ đồ cây phả hệ họ Hoàng Văn"></svg>
       </div>
-    </div>
     </section>
   </div>
 
@@ -1726,16 +1725,32 @@
     <section class="card">
       <h3>🕯️ Sổ Kỵ Nhật · Lịch Giỗ Tổ Tiên</h3>
       <p class="note-box">📍 <b>Từ đường Chi 2:</b> Tư gia Trưởng chi Hoàng Văn Mòi (Thôn Thống Nhất, Xã Bắc Đông Hưng, Tỉnh Hưng Yên)</p>
-      <div class="grid-2" style="margin-bottom:12px;">
-        <div>
-          <label for="gioMonthFilter">Lọc theo tháng / tiết lễ</label>
-          <select id="gioMonthFilter" onchange="renderMemorialList()"></select>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label>Chọn gốc hiển thị</label>
+            <select id="treeRootSelect" style="display:none"></select>
+            <div class="picker" id="rootPicker">
+              <button type="button" class="picker-btn" id="rootPickerBtn">Toàn bộ phả hệ (từ Thủy tổ)</button>
+              <div class="picker-panel">
+                <input type="text" id="rootPickerSearch" placeholder="Gõ tên để tìm…" autocomplete="off">
+                <ul id="rootPickerList"></ul>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label>Lọc theo giới tính</label>
+            <select id="treeGenderSelect" style="display:none">
+              <option value="all">Tất cả</option>
+              <option value="nam">Chỉ Nam</option>
+              <option value="nu">Chỉ Nữ</option>
+            </select>
+            <div class="seg" id="genderSeg">
+              <button type="button" data-v="all" class="on">Tất cả</button>
+              <button type="button" data-v="nam">Chỉ Nam</button>
+              <button type="button" data-v="nu">Chỉ Nữ</button>
+            </div>
+          </div>
         </div>
-        <div>
-          <label for="gioSearchInput">Tìm theo tên cụ hoặc ghi chú</label>
-          <input type="text" id="gioSearchInput" placeholder="Ví dụ: 15/06…" oninput="renderMemorialList()">
-        </div>
-      </div>
       <div id="memorialListWrap"></div>
     </section>
   </div>
