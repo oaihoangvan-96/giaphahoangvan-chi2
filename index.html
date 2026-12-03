@@ -899,11 +899,51 @@
   }
   .hoanh-phi h1 { margin: 4px 0; font-size: clamp(20px, 4vw, 28px); text-transform: uppercase; letter-spacing: 1.5px; }
   .hoanh-phi .sub { color: #fceabb; font-size: 14px; font-style: italic; }
-  .cau-doi {
+  ./*cau-doi {
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(212,175,55,0.4);
     font-size: 13.5px;
+  }*/
+
+  .couplet-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;   /* Căn giữa toàn bộ khối theo chiều ngang */
+    align-items: center;
+    gap: 8px 18px;             /* Khoảng cách giữa 2 vế câu đối */
+    text-align: center;
+    width: 100%;
+    margin: 12px auto;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    font-family: 'Noto Serif', 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    color: #7D1414;            /* Màu đỏ cung đình (đổi thành #F5D77F nếu đặt trên nền đỏ) */
   }
+
+  .couplet-line {
+    display: inline-block;
+    font-size: clamp(13.5px, 3.8vw, 11px); /* Tự co giãn cỡ chữ vừa khít màn hình điện thoại */
+    line-height: 1.5;
+    white-space: nowrap;       /* Giữ trọn vẹn 7 chữ trên 1 dòng, không bị rớt chữ lẻ */
+  }
+
+  .couplet-divider {
+    color: #C89D3C;
+    font-size: 14px;
+  }
+
+  /* Khi xem trên điện thoại (màn hình nhỏ hơn 640px) */
+  @media (max-width: 640px) {
+    .couplet-banner {
+      flex-direction: column;  /* Xếp 2 vế thành 2 dòng thẳng hàng chính giữa */
+      gap: 4px;
+    }
+    .couplet-divider {
+      display: none;           /* Ẩn dấu ngăn cách ở giữa khi xuống dòng trên điện thoại */
+    }
+  }
+
 
   /* Tabs */
   .tabs {
@@ -1123,10 +1163,16 @@
     <div style="font-size:24px; font-weight:bold; letter-spacing:0.35em;">德 流 光</div>
     <h1>Từ Đường Gia Tộc Hoàng Văn · Chi 2</h1>
     <div class="sub">Thôn Thống Nhất · Xã Bắc Đông Hưng · Tỉnh Hưng Yên</div>
-    <div class="cau-doi">
+<!--     <div class="cau-doi">
       <span>📜 Tổ tông công đức thiên niên thịnh</span>
       <span>🏮 Tử hiếu tôn hiền vạn đại vinh</span>
+    </div> -->
+    <div class="couplet-banner">
+      <span class="couplet-line">📜 Tổ tông công đức thiên niên thịnh</span>
+      <span class="couplet-divider">❖</span>
+      <span class="couplet-line">🏮 Tử hiếu tôn hiền vạn đại vinh</span>
     </div>
+
   </div>
 
   <div class="top-bar">
