@@ -2787,65 +2787,65 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ============================ Ô CHỌN GỐC & GIỚI TÍNH CỦA CÂY ============================ */
-(function initTreeControls() {
-  const sel = document.getElementById("treeRootSelect");
-  const picker = document.getElementById("rootPicker");
-  const btn = document.getElementById("rootPickerBtn");
-  const search = document.getElementById("rootPickerSearch");
-  const list = document.getElementById("rootPickerList");
-  const seg = document.getElementById("genderSeg");
-  const genderSel = document.getElementById("treeGenderSelect");
-  if (!sel || !picker) return;
+// (function initTreeControls() {
+//   const sel = document.getElementById("treeRootSelect");
+//   const picker = document.getElementById("rootPicker");
+//   const btn = document.getElementById("rootPickerBtn");
+//   const search = document.getElementById("rootPickerSearch");
+//   const list = document.getElementById("rootPickerList");
+//   const seg = document.getElementById("genderSeg");
+//   const genderSel = document.getElementById("treeGenderSelect");
+//   if (!sel || !picker) return;
 
-  function render() {
-    const kw = boDau(search.value);
-    list.innerHTML = "";
-    Array.from(sel.options).forEach(o => {
-      if (kw && !boDau(o.text).includes(kw)) return;
-      const li = document.createElement("li");
-      li.textContent = o.text;
-      if (o.value === sel.value) li.className = "on";
-      li.addEventListener("click", () => {
-        sel.value = o.value;
-        btn.textContent = o.text;
-        picker.classList.remove("open");
-        drawFamilyTree(true);
-      });
-      list.appendChild(li);
-    });
-    if (!list.children.length) {
-      const li = document.createElement("li");
-      li.textContent = "Không tìm thấy";
-      li.style.fontStyle = "italic";
-      list.appendChild(li);
-    }
-  }
+//   function render() {
+//     const kw = boDau(search.value);
+//     list.innerHTML = "";
+//     Array.from(sel.options).forEach(o => {
+//       if (kw && !boDau(o.text).includes(kw)) return;
+//       const li = document.createElement("li");
+//       li.textContent = o.text;
+//       if (o.value === sel.value) li.className = "on";
+//       li.addEventListener("click", () => {
+//         sel.value = o.value;
+//         btn.textContent = o.text;
+//         picker.classList.remove("open");
+//         drawFamilyTree(true);
+//       });
+//       list.appendChild(li);
+//     });
+//     if (!list.children.length) {
+//       const li = document.createElement("li");
+//       li.textContent = "Không tìm thấy";
+//       li.style.fontStyle = "italic";
+//       list.appendChild(li);
+//     }
+//   }
 
-  btn.addEventListener("click", e => {
-    e.stopPropagation();
-    picker.classList.toggle("open");
-    if (picker.classList.contains("open")) { search.value = ""; render(); setTimeout(() => search.focus(), 0); }
-  });
-  search.addEventListener("input", render);
-  search.addEventListener("click", e => e.stopPropagation());
-  list.addEventListener("click", e => e.stopPropagation());
-  document.addEventListener("click", e => { if (!picker.contains(e.target)) picker.classList.remove("open"); });
+//   btn.addEventListener("click", e => {
+//     e.stopPropagation();
+//     picker.classList.toggle("open");
+//     if (picker.classList.contains("open")) { search.value = ""; render(); setTimeout(() => search.focus(), 0); }
+//   });
+//   search.addEventListener("input", render);
+//   search.addEventListener("click", e => e.stopPropagation());
+//   list.addEventListener("click", e => e.stopPropagation());
+//   document.addEventListener("click", e => { if (!picker.contains(e.target)) picker.classList.remove("open"); });
 
-  seg.querySelectorAll("button").forEach(b => {
-    b.addEventListener("click", () => {
-      seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
-      b.classList.add("on");
-      genderSel.value = b.getAttribute("data-v");
-      drawFamilyTree(true);
-    });
-  });
+//   seg.querySelectorAll("button").forEach(b => {
+//     b.addEventListener("click", () => {
+//       seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+//       b.classList.add("on");
+//       genderSel.value = b.getAttribute("data-v");
+//       drawFamilyTree(true);
+//     });
+//   });
 
-  window.refreshTreePicker = function () {
-    const cur = sel.options[sel.selectedIndex];
-    btn.textContent = cur ? cur.text : "Toàn bộ phả hệ (từ Thủy tổ)";
-    render();
-  };
-})();
+//   window.refreshTreePicker = function () {
+//     const cur = sel.options[sel.selectedIndex];
+//     btn.textContent = cur ? cur.text : "Toàn bộ phả hệ (từ Thủy tổ)";
+//     render();
+//   };
+// })();
 
 /* ============================ KHỞI TẠO ============================ */
 document.addEventListener("DOMContentLoaded", () => {
