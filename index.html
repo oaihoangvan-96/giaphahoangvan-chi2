@@ -2884,5 +2884,36 @@ document.addEventListener("DOMContentLoaded", () => {
   toggleEditMemberSelect();
 });
 </script>
+<script>
+  // Lưu ID những người đang mở danh sách con
+  let expandedNodeIds = new Set();
+
+  // Khi bấm "Thu gọn (3 đời đầu)": chỉ đưa các cụ đời 1 và đời 2 vào danh sách mở (để hiện tới đời 3)
+  function collapseToThreeGens(allMembers) {
+    expandedNodeIds.clear();
+    allMembers.forEach(m => {
+      if (Number(m.doi) < 3) expandedNodeIds.add(String(m.id));
+    });
+    renderTree(); // Gọi lại hàm vẽ cây gốc của bạn
+  }
+
+  // Khi bấm vào thẻ của 1 người bất kỳ (ví dụ Hoàng Văn A đời 3)
+  function onNodeClick(personId) {
+    const id = String(personId);
+    if (expandedNodeIds.has(id)) {
+      expandedNodeIds.delete(id); // Đang mở thì đóng lại
+    } else {
+      expandedNodeIds.add(id);    // Đang đóng thì mở đời sau (Hoàng Văn B, C đời 4)
+    }
+    renderTree(); // Vẽ lại cây giữ nguyên vị trí
+  }
+
+</script>
+<script>
+// Bên trong hàm vẽ từng thẻ thành viên (ví dụ: renderNode / buildTree):
+const isExpanded = expandedNodeIds.has(String(person.id));
+const children = isExpanded ? getChildrenOf(person.id) : [];
+// (Ngay dưới dòng này là đoạn code tạo thẻ <ul> hoặc khung chứa các con đời sau)
+</script>
 </body>
 </html>
