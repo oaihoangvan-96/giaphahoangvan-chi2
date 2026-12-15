@@ -9,6 +9,9 @@
 <title>Từ Đường Gia Tộc Hoàng Văn · Chi 2</title>
 <style>
   #treeSvg {
+    display: block;
+    width: 100%;
+    height: 100%;
     touch-action: none; /* Chặn cuộn trang web khi đang dùng 2 ngón tay zoom sơ đồ */
   }
 
@@ -982,7 +985,11 @@
 
   /* Cây Phả Hệ SVG nội bộ */
   #treeWrap {
-    width: 100%; height: clamp(420px, 65dvh, 640px); border: 1.5px solid var(--gold);
+    width: 100%;
+    height: 540px;
+    height: clamp(420px, 65vh, 640px);
+    height: clamp(420px, 65dvh, 640px);
+    border: 1.5px solid var(--gold);
     border-radius: 10px; background: #fdfbf7; position: relative; overflow: hidden;
     cursor: grab; user-select: none;
   }
@@ -996,8 +1003,15 @@
     background: #8b4513; color: #fff; border: none; padding: 6px 10px;
     border-radius: 5px; cursor: pointer; font-size: 12px; touch-action: manipulation;
   }
-  .tree-toolbar .tree-hint {
-    color: #5c3a21; font-size: 11.5px; line-height: 1.4;
+  .tree-hint {
+    display: block; color: #5c3a21; font-size: 11.5px; line-height: 1.4; margin-top: 8px;
+  }
+  @media (max-width: 640px) {
+    #tabTree .card { padding: 10px; }
+    #tabTree .grid-2 { gap: 8px; margin-bottom: 8px !important; }
+    .tree-toolbar { padding: 6px 8px; gap: 5px; margin-bottom: 8px; }
+    .tree-toolbar button { padding: 5px 8px; font-size: 11.5px; }
+    #treeWrap { height: 420px; height: clamp(380px, 60vh, 520px); height: clamp(380px, 60dvh, 520px); }
   }
   .node-card { cursor: pointer; }
   .node-nam rect { fill: #eef6ff; stroke: #2b6cb0; stroke-width: 1.8px; }
@@ -1257,11 +1271,11 @@
       <div class="grid-2" style="margin-bottom:12px;">
         <div>
           <label>🔍 Chọn gốc hiển thị:</label>
-          <select id="treeRootSelect" onchange="drawFamilyTree()"></select>
+          <select id="treeRootSelect" onchange="needsInitialTreeCenter = true; drawFamilyTree()"></select>
         </div>
         <div>
           <label>🚻 Lọc theo Giới tính:</label>
-          <select id="treeGenderSelect" onchange="drawFamilyTree()">
+          <select id="treeGenderSelect" onchange="needsInitialTreeCenter = true; drawFamilyTree()">
             <option value="all">Tất cả (Nam &amp; Nữ)</option>
             <option value="nam">Chỉ Nam</option>
             <option value="nu">Chỉ Nữ</option>
@@ -1275,11 +1289,11 @@
         <button type="button" onclick="zoomTree(-0.15)">➖ Thu nhỏ</button>
         <button onclick="treeResetZoom()">Căn giữa</button>
         <!-- <button onclick="TEN_HAM_CAN_GIUA_CU_CUA_BAN()">🎯 Căn giữa</button> -->
-        <span class="tree-hint">💡 <i>Bấm thẻ để đóng/mở &amp; xem thông tin • Kéo để di chuyển • Chụm/cuộn để thu phóng</i></span>
       </div>
       <div id="treeWrap">
         <svg id="treeSvg" width="100%" height="100%"></svg>
       </div>
+      <span class="tree-hint">💡 <i>Bấm thẻ để đóng/mở &amp; xem thông tin • Kéo để di chuyển • Chụm/cuộn để thu phóng</i></span>
     </div>
   </div>
 
@@ -1529,7 +1543,15 @@ function switchTab(tabId, btn) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   document.getElementById(tabId).classList.add("active");
   btn.classList.add("active");
-  if (tabId === "tabTree") drawFamilyTree();
+  if (tabId === "tabTree") {
+    drawFamilyTree();
+    if (window.innerWidth <= 768) {
+      requestAnimationFrame(() => {
+        const panel = document.getElementById("tabTree");
+        if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
 }
 
 function processLoadedData(data) {
@@ -1774,11 +1796,40 @@ function renderMemorialList() {
 
 /* SƠ ĐỒ CÂY PHẢ HỆ SVG NỘI BỘ (KHÔNG PHỤ THUỘC THƯ VIỆN NGOÀI) */
 let treeRootNode = null;
-let panX = 60, panY = 320, scale = 0.85;
+let panX = 40, panY = 70, scale = 0.85;
 let isDragging = false, startDragX = 0, startDragY = 0;
 let collapsedState = {};   // ← THÊM DÒNG NÀY: id -> true/false
 let activeTooltipNodeId = null;
 let lastTouchTime = 0;
+let needsInitialTreeCenter = true;
+
+function centerTreeViewport(nodes) {
+  const wrap = document.getElementById("treeWrap");
+  if (!wrap || wrap.clientHeight <= 0) return false;
+  const wrapH = wrap.clientHeight;
+  const boxH = 54;
+  if (!nodes || nodes.length === 0) {
+    panX = 24;
+    panY = Math.round(wrapH / 2);
+    return true;
+  }
+  let minY = Infinity, maxY = -Infinity;
+  nodes.forEach(n => {
+    if (n._y < minY) minY = n._y;
+    if (n._y > maxY) maxY = n._y;
+  });
+  const topBound = minY - boxH / 2;
+  const bottomBound = maxY + boxH / 2;
+  const rawTreeH = bottomBound - topBound;
+  if (rawTreeH > 0) {
+    const fitScale = (wrapH - 24) / rawTreeH;
+    scale = Math.min(0.85, Math.max(0.55, fitScale));
+  }
+  const treeH = rawTreeH * scale;
+  panX = window.innerWidth <= 640 ? 16 : 36;
+  panY = Math.round(Math.max(16 - topBound * scale, (wrapH - treeH) / 2 - topBound * scale));
+  return true;
+}
 
 function hideTreeTooltip() {
   const tooltip = document.getElementById("tooltip");
@@ -1929,6 +1980,9 @@ function renderTreeSvg() {
 
   layout(treeRootNode, 0);
   hideTreeTooltip();
+  if (needsInitialTreeCenter && centerTreeViewport(allNodes)) {
+    needsInitialTreeCenter = false;
+  }
 
   let svgHtml = `<g id="treeViewport" transform="translate(${panX},${panY}) scale(${scale})">`;
 
@@ -2141,10 +2195,8 @@ function treeCollapse() {
 }
 
 function treeResetZoom() {
-  const wrap = document.getElementById("treeWrap");
-  panX = 50;
-  panY = Math.round(((wrap && wrap.clientHeight) || 640) / 2);
   scale = 0.85;
+  needsInitialTreeCenter = true;
   renderTreeSvg();
 }
 
