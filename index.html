@@ -899,11 +899,11 @@
   }
   .hoanh-phi h1 { margin: 4px 0; font-size: clamp(20px, 4vw, 28px); text-transform: uppercase; letter-spacing: 1.5px; }
   .hoanh-phi .sub { color: #fceabb; font-size: 14px; font-style: italic; }
-  ./*cau-doi {
+  /* .cau-doi {
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(212,175,55,0.4);
     font-size: 13.5px;
-  }*/
+  } */
 
   .couplet-banner {
     display: flex;
@@ -923,7 +923,7 @@
 
   .couplet-line {
     display: inline-block;
-    font-size: clamp(13.5px, 3.8vw, 11px); /* Tự co giãn cỡ chữ vừa khít màn hình điện thoại */
+    font-size: clamp(11px, 3.4vw, 15px); /* Tự co giãn cỡ chữ vừa khít màn hình điện thoại */
     line-height: 1.5;
     white-space: nowrap;       /* Giữ trọn vẹn 7 chữ trên 1 dòng, không bị rớt chữ lẻ */
   }
@@ -982,20 +982,22 @@
 
   /* Cây Phả Hệ SVG nội bộ */
   #treeWrap {
-    width: 100%; height: 640px; border: 1.5px solid var(--gold);
+    width: 100%; height: clamp(420px, 65dvh, 640px); border: 1.5px solid var(--gold);
     border-radius: 10px; background: #fdfbf7; position: relative; overflow: hidden;
     cursor: grab; user-select: none;
   }
   #treeWrap:active { cursor: grabbing; }
   .tree-toolbar {
-    position: absolute; top: 10px; left: 10px; z-index: 10;
-    background: rgba(255,255,255,0.94); padding: 6px 10px; border-radius: 8px;
+    background: #fbf5e6; padding: 8px 10px; border-radius: 8px;
     border: 1px solid #d4af37; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
-    font-size: 12px;
+    font-size: 12px; margin-bottom: 10px;
   }
   .tree-toolbar button {
-    background: #8b4513; color: #fff; border: none; padding: 5px 9px;
-    border-radius: 5px; cursor: pointer; font-size: 12px;
+    background: #8b4513; color: #fff; border: none; padding: 6px 10px;
+    border-radius: 5px; cursor: pointer; font-size: 12px; touch-action: manipulation;
+  }
+  .tree-toolbar .tree-hint {
+    color: #5c3a21; font-size: 11.5px; line-height: 1.4;
   }
   .node-card { cursor: pointer; }
   .node-nam rect { fill: #eef6ff; stroke: #2b6cb0; stroke-width: 1.8px; }
@@ -1172,12 +1174,12 @@
 
 <!-- MÀN HÌNH 2: ỨNG DỤNG CHÍNH -->
 <div id="mainApp">
+  <!-- Thông báo nhắc nhở ngày giỗ -->
+  <div id="memorialReminder" style="display: none; background: #fff3cd; border: 1.5px solid #d4af37; border-left: 6px solid #8b1a1a; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    <div style="font-weight: bold; color: #8b1a1a; font-size: 15px; margin-bottom: 6px;">🕯️ Thông báo ngày Giỗ sắp tới:</div>
+    <div id="memorialReminderList" style="font-size: 14px; line-height: 1.6; color: #3d2010;"></div>
+  </div>
   <div class="hoanh-phi" id="hoanhPhiBanner">
-    <!-- Thông báo nhắc nhở ngày giỗ -->
-    <div id="memorialReminder" style="display: none; background: #fff3cd; border: 1.5px solid #d4af37; border-left: 6px solid #8b1a1a; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-      <div style="font-weight: bold; color: #8b1a1a; font-size: 15px; margin-bottom: 6px;">🕯️ Thông báo ngày Giỗ sắp tới:</div>
-      <div id="memorialReminderList" style="font-size: 14px; line-height: 1.6; color: #3d2010;"></div>
-    </div>
     <div style="font-size:24px; font-weight:bold; letter-spacing:0.35em;">德 流 光</div>
     <h1>Từ Đường Gia Tộc Hoàng Văn · Chi 2</h1>
     <div class="sub">Thôn Thống Nhất · Xã Bắc Đông Hưng · Tỉnh Hưng Yên</div>
@@ -1266,17 +1268,17 @@
           </select>
         </div>
       </div>
+      <div class="tree-toolbar">
+        <button onclick="treeExpandAll()">Mở rộng tất cả</button>
+        <button onclick="treeCollapse()">Thu gọn (3 đời đầu)</button>
+        <button type="button" onclick="zoomTree(0.15)">➕ Phóng to</button>
+        <button type="button" onclick="zoomTree(-0.15)">➖ Thu nhỏ</button>
+        <button onclick="treeResetZoom()">Căn giữa</button>
+        <!-- <button onclick="TEN_HAM_CAN_GIUA_CU_CUA_BAN()">🎯 Căn giữa</button> -->
+        <span class="tree-hint">💡 <i>Bấm thẻ để đóng/mở &amp; xem thông tin • Kéo để di chuyển • Chụm/cuộn để thu phóng</i></span>
+      </div>
       <div id="treeWrap">
-        <div class="tree-toolbar">
-          <button onclick="treeExpandAll()">Mở rộng tất cả</button>
-          <button onclick="treeCollapse()">Thu gọn (3 đời đầu)</button>
-          <button type="button" onclick="zoomTree(0.15)">➕ Phóng to</button>
-          <button type="button" onclick="zoomTree(-0.15)">➖ Thu nhỏ</button>
-          <button onclick="treeResetZoom()">Căn giữa</button>
-          <!-- <button onclick="TEN_HAM_CAN_GIUA_CU_CUA_BAN()">🎯 Căn giữa</button> -->
-          <span>💡 <i>Bấm thẻ để đóng/mở • Kéo để di chuyển • Cuộn chuột để thu phóng</i></span>
-        </div>
-        <svg id="treeSvg" width="100%" height="640"></svg>
+        <svg id="treeSvg" width="100%" height="100%"></svg>
       </div>
     </div>
   </div>
@@ -2139,7 +2141,10 @@ function treeCollapse() {
 }
 
 function treeResetZoom() {
-  panX = 50; panY = 320; scale = 0.85;
+  const wrap = document.getElementById("treeWrap");
+  panX = 50;
+  panY = Math.round(((wrap && wrap.clientHeight) || 640) / 2);
+  scale = 0.85;
   renderTreeSvg();
 }
 
@@ -2637,7 +2642,7 @@ async function submitProposalToGitHub() {
       throw new Error(result.error);
     }
   } catch (error) {
-    alert("❌ Có lỗi xảy ra khi gửi trực tuyến: " + error.message + "\nBạn có thể dùng nút Tải file JSON hoặc Copy gửi Zalo.");
+    alert("❌ Có lỗi xảy ra khi gửi trực tuyến: " + error.message + "\nVui lòng kiểm tra kết nối mạng và thử lại sau, hoặc liên hệ Quản trị viên qua Zalo.");
   } finally {
     submitBtn.disabled = false;
     submitBtn.innerText = originalText;
