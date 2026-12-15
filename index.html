@@ -1007,8 +1007,26 @@
   #tooltip {
     position: fixed; background: rgba(26,32,44,0.95); color: #fff;
     padding: 10px 14px; border-radius: 8px; font-size: 12.5px; line-height: 1.5;
-    pointer-events: none; opacity: 0; z-index: 999; max-width: 280px;
+    pointer-events: none; opacity: 0; z-index: 999; max-width: min(280px, calc(100vw - 24px));
+    transition: opacity 0.15s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.28);
   }
+  #tooltip.visible {
+    opacity: 1;
+  }
+  #tooltip.visible.pinned {
+    pointer-events: auto;
+  }
+  #tooltip .tooltip-header {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  }
+  #tooltip .tooltip-close {
+    background: rgba(255,255,255,0.18); color: #fff; border: none;
+    border-radius: 5px; width: 26px; height: 26px; line-height: 26px;
+    text-align: center; font-size: 14px; cursor: pointer; flex-shrink: 0;
+    padding: 0; margin: -2px -4px 0 0; touch-action: manipulation;
+  }
+  #tooltip .tooltip-close:hover { background: rgba(255,255,255,0.3); }
 
   /* Chat AI */
   .chat-box {
@@ -1504,6 +1522,7 @@ function resetMode() {
 }
 
 function switchTab(tabId, btn) {
+  hideTreeTooltip();
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   document.getElementById(tabId).classList.add("active");
@@ -1756,6 +1775,57 @@ let treeRootNode = null;
 let panX = 60, panY = 320, scale = 0.85;
 let isDragging = false, startDragX = 0, startDragY = 0;
 let collapsedState = {};   // ← THÊM DÒNG NÀY: id -> true/false
+let activeTooltipNodeId = null;
+let lastTouchTime = 0;
+
+function hideTreeTooltip() {
+  const tooltip = document.getElementById("tooltip");
+  if (!tooltip) return;
+  tooltip.classList.remove("visible", "pinned");
+  tooltip.style.opacity = "";
+  activeTooltipNodeId = null;
+}
+
+function showTreeTooltip(n, clientX, clientY, pinned) {
+  const tooltip = document.getElementById("tooltip");
+  if (!tooltip || !n) return;
+
+  const details = [];
+  if (n.doi !== "" && n.doi !== null) details.push(`📌 Đời thứ: ${escapeHtml(String(n.doi))}`);
+  if (n.spouse) details.push(`💍 Vợ/Chồng: ${escapeHtml(n.spouse)}`);
+  if (n.birth) details.push(`🎂 Năm sinh: ${escapeHtml(n.birth)}`);
+  if (n.death) details.push(`🕯️ Ngày giỗ: ${escapeHtml(n.death)}`);
+  if (n.note) details.push(`📝 Ghi chú: ${escapeHtml(n.note)}`);
+
+  let html = `<div class="tooltip-header"><b>${escapeHtml(n.name)}</b>`;
+  if (pinned) {
+    html += `<button type="button" class="tooltip-close" aria-label="Đóng thông tin" onclick="hideTreeTooltip()">✕</button>`;
+  }
+  html += `</div>`;
+  if (details.length > 0) html += `<div>${details.join("<br>")}</div>`;
+
+  tooltip.innerHTML = html;
+  tooltip.classList.add("visible");
+  tooltip.classList.toggle("pinned", !!pinned);
+  tooltip.style.opacity = "";
+  activeTooltipNodeId = n.id;
+
+  const pad = 12;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const w = tooltip.offsetWidth;
+  const h = tooltip.offsetHeight;
+
+  let left = clientX + 12;
+  let top = clientY - 16;
+  if (left + w + pad > vw) left = Math.max(pad, vw - w - pad);
+  if (left < pad) left = pad;
+  if (top + h + pad > vh) top = Math.max(pad, vh - h - pad);
+  if (top < pad) top = pad;
+
+  tooltip.style.left = left + "px";
+  tooltip.style.top = top + "px";
+}
 
 function buildTreeData() {
   const rootId = document.getElementById("treeRootSelect").value;
@@ -1803,6 +1873,7 @@ function buildTreeData() {
 }
 
 function drawFamilyTree() {
+  hideTreeTooltip();
   treeRootNode = buildTreeData();
   if (!treeRootNode) {
     document.getElementById("treeSvg").innerHTML = `<text x="30" y="80" fill="#5c3a21">Không có dữ liệu khớp bộ lọc.</text>`;
@@ -1855,8 +1926,8 @@ function renderTreeSvg() {
   }
 
   layout(treeRootNode, 0);
+  hideTreeTooltip();
 
-  const tooltip = document.getElementById("tooltip");
   let svgHtml = `<g id="treeViewport" transform="translate(${panX},${panY}) scale(${scale})">`;
 
   allLinks.forEach(l => {
@@ -1891,29 +1962,38 @@ function renderTreeSvg() {
     const n = allNodes[Number(el.getAttribute("data-idx"))];
     el.addEventListener("click", (e) => {
       e.stopPropagation();
+      const isTouch = (Date.now() - lastTouchTime < 800) || (e.pointerType && e.pointerType !== "mouse");
+      const tooltipEl = document.getElementById("tooltip");
+      const wasSamePinned = isTouch && tooltipEl && tooltipEl.classList.contains("pinned") && activeTooltipNodeId === n.id;
+
       if (n.children && n.children.length > 0) {
         n.collapsed = !n.collapsed;
         collapsedState[n.id] = n.collapsed;
         renderTreeSvg();
+        if (isTouch && !wasSamePinned) {
+          showTreeTooltip(n, e.clientX, e.clientY, true);
+        }
+      } else if (isTouch) {
+        if (wasSamePinned) hideTreeTooltip();
+        else showTreeTooltip(n, e.clientX, e.clientY, true);
       }
     });
-    el.addEventListener("mouseenter", (e) => {
-      let html = `<b>${escapeHtml(n.name)}</b>`;
-      if (n.doi !== "" && n.doi !== null) html += `<br>📌 Đời thứ: ${escapeHtml(String(n.doi))}`;
-      if (n.spouse) html += `<br>💍 Vợ/Chồng: ${escapeHtml(n.spouse)}`;
-      if (n.birth) html += `<br>🎂 Năm sinh: ${escapeHtml(n.birth)}`;
-      if (n.death) html += `<br>🕯️ Ngày giỗ: ${escapeHtml(n.death)}`;
-      if (n.note) html += `<br>📝 Ghi chú: ${escapeHtml(n.note)}`;
-      tooltip.innerHTML = html;
-      tooltip.style.opacity = 1;
-      tooltip.style.left = (e.clientX + 12) + "px";
-      tooltip.style.top = (e.clientY - 16) + "px";
+    el.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse" || Date.now() - lastTouchTime < 800) return;
+      showTreeTooltip(n, e.clientX, e.clientY, false);
     });
-    el.addEventListener("mouseleave", () => { tooltip.style.opacity = 0; });
+    el.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse" || Date.now() - lastTouchTime < 800) return;
+      const tooltipEl = document.getElementById("tooltip");
+      if (!tooltipEl || !tooltipEl.classList.contains("pinned")) {
+        hideTreeTooltip();
+      }
+    });
   });
 }
 
 function zoomTree(delta) {
+  hideTreeTooltip();
   // Giới hạn thu nhỏ tối thiểu 15% (0.15) và phóng to tối đa 250% (2.5)
   scale = Math.min(Math.max(0.15, scale + delta), 2.5);
 
@@ -1931,6 +2011,8 @@ function zoomTree(delta) {
   let isTouchDragging = false;
   let touchStartX = 0;
   let touchStartY = 0;
+  let rawTouchStartX = 0;
+  let rawTouchStartY = 0;
   let initialPinchDist = null;
   let initialScale = 1;
 
@@ -1955,12 +2037,19 @@ function zoomTree(delta) {
   }
 
   svg.addEventListener("touchstart", (e) => {
+    lastTouchTime = Date.now();
+    if (!e.target.closest(".node-card")) {
+      hideTreeTooltip();
+    }
     if (e.touches.length === 1) {
       isTouchDragging = true;
-      touchStartX = e.touches[0].clientX - panX;
-      touchStartY = e.touches[0].clientY - panY;
+      rawTouchStartX = e.touches[0].clientX;
+      rawTouchStartY = e.touches[0].clientY;
+      touchStartX = rawTouchStartX - panX;
+      touchStartY = rawTouchStartY - panY;
     } else if (e.touches.length === 2) {
       isTouchDragging = false;
+      hideTreeTooltip();
       initialPinchDist = getTouchDistance(e.touches);
       initialScale = scale;
     }
@@ -1969,11 +2058,15 @@ function zoomTree(delta) {
   svg.addEventListener("touchmove", (e) => {
     if (e.touches.length === 1 && isTouchDragging) {
       e.preventDefault();
+      if (Math.hypot(e.touches[0].clientX - rawTouchStartX, e.touches[0].clientY - rawTouchStartY) > 6) {
+        hideTreeTooltip();
+      }
       panX = e.touches[0].clientX - touchStartX;
       panY = e.touches[0].clientY - touchStartY;
       updateViewport();
     } else if (e.touches.length === 2 && initialPinchDist) {
       e.preventDefault();
+      hideTreeTooltip();
       const currentDist = getTouchDistance(e.touches);
       const newScale = Math.min(Math.max(0.15, initialScale * (currentDist / initialPinchDist)), 2.5);
 
@@ -1997,12 +2090,29 @@ function zoomTree(delta) {
     }
     if (e.touches.length === 1) {
       isTouchDragging = true;
-      touchStartX = e.touches[0].clientX - panX;
-      touchStartY = e.touches[0].clientY - panY;
+      rawTouchStartX = e.touches[0].clientX;
+      rawTouchStartY = e.touches[0].clientY;
+      touchStartX = rawTouchStartX - panX;
+      touchStartY = rawTouchStartY - panY;
     } else if (e.touches.length === 0) {
       isTouchDragging = false;
     }
   });
+
+  document.addEventListener("touchstart", (e) => {
+    lastTouchTime = Date.now();
+    if (!e.target.closest(".node-card") && !e.target.closest("#tooltip")) {
+      hideTreeTooltip();
+    }
+  }, { passive: true, capture: true });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".node-card") && !e.target.closest("#tooltip")) {
+      hideTreeTooltip();
+    }
+  });
+
+  window.addEventListener("resize", hideTreeTooltip);
 })();
 
 function escapeHtml(str) {
@@ -2036,6 +2146,7 @@ function treeResetZoom() {
 const treeWrapEl = document.getElementById("treeWrap");
 treeWrapEl.addEventListener("mousedown", (e) => {
   if (e.target.closest(".node-card") || e.target.closest(".tree-toolbar")) return;
+  hideTreeTooltip();
   isDragging = true;
   startDragX = e.clientX - panX;
   startDragY = e.clientY - panY;
@@ -2050,6 +2161,7 @@ window.addEventListener("mousemove", (e) => {
 window.addEventListener("mouseup", () => { isDragging = false; });
 treeWrapEl.addEventListener("wheel", (e) => {
   e.preventDefault();
+  hideTreeTooltip();
   const factor = e.deltaY < 0 ? 1.1 : 0.9;
   scale = Math.min(2.5, Math.max(0.15, scale * factor));
   const vp = document.getElementById("treeViewport");
