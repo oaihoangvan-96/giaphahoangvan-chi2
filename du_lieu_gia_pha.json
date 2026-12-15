@@ -577,18 +577,6 @@
     },
     {
       "id": 35,
-      "họ_tên": "Hoàng Văn Bính",
-      "đời_thứ": 5,
-      "giới_tính": "Nam",
-      "cha_id": 18,
-      "mẹ_id": null,
-      "vợ_chồng": "",
-      "năm_sinh": "",
-      "ngày_giỗ_âm": "09/06 Âm lịch",
-      "ghi_chú": "Con trai Cụ Hoàng Văn Tố, mất ngày 09/06/1978."
-    },
-    {
-      "id": 36,
       "họ_tên": "Hoàng Văn Khuê",
       "đời_thứ": 5,
       "giới_tính": "Nam",
@@ -600,7 +588,7 @@
       "ghi_chú": "Trưởng nam Cụ Hoàng Văn Tố, sinh 3 người con (Đời 6)."
     },
     {
-      "id": 37,
+      "id": 36,
       "họ_tên": "Hoàng Văn Bình",
       "đời_thứ": 5,
       "giới_tính": "Nam",
@@ -612,7 +600,7 @@
       "ghi_chú": "Con trai Cụ Hoàng Văn Tố (Nhánh 3), sinh 2 người con (Đời 6)."
     },
     {
-      "id": 38,
+      "id": 37,
       "họ_tên": "Hoàng Văn Linh",
       "đời_thứ": 5,
       "giới_tính": "Nam",
@@ -622,6 +610,18 @@
       "năm_sinh": "",
       "ngày_giỗ_âm": "",
       "ghi_chú": "Con trai Cụ Hoàng Văn Tố, sinh 2 người con (Đời 6)."
+    },
+    {
+      "id": 38,
+      "họ_tên": "Hoàng Văn Bính",
+      "đời_thứ": 5,
+      "giới_tính": "Nam",
+      "cha_id": 18,
+      "mẹ_id": null,
+      "vợ_chồng": "",
+      "năm_sinh": "",
+      "ngày_giỗ_âm": "09/06 Âm lịch",
+      "ghi_chú": "Con trai Cụ Hoàng Văn Tố, mất ngày 09/06/1978."
     },
     {
       "id": 39,
